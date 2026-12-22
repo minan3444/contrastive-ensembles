@@ -1,0 +1,65 @@
+{
+ "claude": {
+  "sayim": {
+   "hatali": {
+    "soru belirsiz": 3,
+    "altın cevap şablon": 17,
+    "altın cevap uygun değil": 1,
+    "başka cevap da uygun": 40,
+    "model hatası": 14,
+    "etiketlenmedi/hatalı giriş": 0
+   },
+   "dogru": {
+    "soru belirsiz": 0,
+    "altın cevap şablon": 0,
+    "altın cevap uygun değil": 1,
+    "başka cevap da uygun": 20,
+    "model hatası": 4,
+    "etiketlenmedi/hatalı giriş": 0
+   }
+  },
+  "hatali_gruplar": {
+   "veri": 21,
+   "ölçüm": 40,
+   "model": 14
+  },
+  "karar": "baskın: ölçüm"
+ },
+ "birlesik": {
+  "sayim": {
+   "hatali": {
+    "soru belirsiz": 2,
+    "altın cevap şablon": 16,
+    "altın cevap uygun değil": 2,
+    "başka cevap da uygun": 40,
+    "model hatası": 15,
+    "etiketlenmedi/hatalı giriş": 0
+   },
+   "dogru": {
+    "soru belirsiz": 0,
+    "altın cevap şablon": 0,
+    "altın cevap uygun değil": 2,
+    "başka cevap da uygun": 19,
+    "model hatası": 4,
+    "etiketlenmedi/hatalı giriş": 0
+   }
+  },
+  "hatali_gruplar": {
+   "veri": 20,
+   "ölçüm": 40,
+   "model": 15
+  },
+  "karar": "baskın: ölçüm"
+ },
+ "uyum": {
+  "n": 8,
+  "kategori": 4,
+  "uygun_kume": 1,
+  "altin_uygun": 6,
+  "soru_durumu": 7,
+  "harf": [
+   24,
+   32
+  ]
+ }
+}

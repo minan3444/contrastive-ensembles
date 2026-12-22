@@ -1,0 +1,131 @@
+{
+  "ham_satir": 187632,
+  "huni": [
+    {
+      "adim": "soru >= 20 karakter",
+      "once": 187632,
+      "atilan": 16,
+      "sonra": 187616
+    },
+    {
+      "adim": "soru/cevapta url-eposta-telefon yok",
+      "once": 187616,
+      "atilan": 8580,
+      "sonra": 179036
+    },
+    {
+      "adim": "cevap >= 80 karakter",
+      "once": 179036,
+      "atilan": 49356,
+      "sonra": 129680
+    },
+    {
+      "adim": "yinelenen soru (ilk kalır)",
+      "once": 129680,
+      "atilan": 19268,
+      "sonra": 110412
+    },
+    {
+      "adim": "cevap > 3 kez yineleniyor (tüm kopyalar)",
+      "once": 110412,
+      "atilan": 4414,
+      "sonra": 105998
+    }
+  ],
+  "temiz_toplam": 105998,
+  "d2_konulari_cikarilan_satir": 36137,
+  "d3_icin_kalan_temiz_satir": 69861,
+  "konu_temiz_satir": {
+    "dahiliye": 12012,
+    "cocuk_sagligi": 9870,
+    "ortopedi": 6061,
+    "uroloji": 5897,
+    "genel_cerrahi": 5362,
+    "fiziksel_tip": 3584
+  },
+  "konu_temiz_benzersiz_cevap": {
+    "cocuk_sagligi": 9858,
+    "dahiliye": 11976,
+    "fiziksel_tip": 3578,
+    "genel_cerrahi": 5358,
+    "ortopedi": 5992,
+    "uroloji": 5838
+  },
+  "ek_derlem": {
+    "konu_bazinda": {
+      "cocuk_sagligi": 1000,
+      "dahiliye": 1000,
+      "genel_cerrahi": 1000,
+      "ortopedi": 1000,
+      "uroloji": 1000,
+      "fiziksel_tip": 783
+    },
+    "toplam": 5783,
+    "sha256": "d89e8b2787944f65c5bc6de9620073bcd3ad81a01743343c74c7835fdb26eea7"
+  },
+  "celdirici_aday_sayisi": 47121,
+  "celdirici_konu_dagilimi_ozet": {
+    "D3_konulari": 8545,
+    "diger_uzmanliklar": 11455
+  },
+  "sizinti_kontrol": {
+    "sorgu train&val": 0,
+    "sorgu train&test": 0,
+    "sorgu val&test": 0,
+    "pozitif train&val": 0,
+    "pozitif train&test": 0,
+    "pozitif val&test": 0,
+    "çeldirici_val & tüm pozitifler": 0,
+    "çeldirici_test & tüm pozitifler": 0,
+    "çeldirici_val & çeldirici_test": 0,
+    "ek_derlem & tüm pozitifler": 0,
+    "ek_derlem & çeldiriciler": 0,
+    "ek_derlem sorusu & seçilen sorular": 0,
+    "D2 konusu satırı (herhangi bir D3 kümesinde)": 0
+  },
+  "secim": {
+    "test": {
+      "cocuk_sagligi": 500,
+      "dahiliye": 500,
+      "fiziksel_tip": 500,
+      "genel_cerrahi": 500,
+      "ortopedi": 500,
+      "uroloji": 500
+    },
+    "val": {
+      "cocuk_sagligi": 300,
+      "dahiliye": 300,
+      "fiziksel_tip": 300,
+      "genel_cerrahi": 300,
+      "ortopedi": 300,
+      "uroloji": 300
+    },
+    "train": {
+      "cocuk_sagligi": 2000,
+      "dahiliye": 2000,
+      "fiziksel_tip": 2000,
+      "genel_cerrahi": 2000,
+      "ortopedi": 2000,
+      "uroloji": 2000
+    }
+  },
+  "secim_alt_uzmanlik_sayisi": {
+    "dahiliye": 8,
+    "cocuk_sagligi": 12,
+    "ortopedi": 2,
+    "uroloji": 2,
+    "genel_cerrahi": 6,
+    "fiziksel_tip": 3
+  },
+  "uzunluk_kelime": {
+    "soru_medyan": 57,
+    "soru_p95": 142,
+    "cevap_medyan": 24,
+    "cevap_p95": 78
+  },
+  "isim_deseni_satir": {
+    "soruda": 69,
+    "cevapta": 498
+  },
+  "cevap_merhaba_orani": 0.14648809523809525
+}

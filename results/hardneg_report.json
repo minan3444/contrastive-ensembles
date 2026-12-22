@@ -1,0 +1,20 @@
+{
+  "n_soru": 7500,
+  "corpus_pasaj": 14013,
+  "skip_top": 2,
+  "min_gap": 0.05,
+  "top_k_search": 100,
+  "fallback_sayisi": 208,
+  "fallback_orani": 0.027733333333333332,
+  "fallback_konu": {
+    "cografya_seyahat": 75,
+    "teknoloji": 58,
+    "yemek_beslenme": 75
+  },
+  "hn_rank_medyan": 3.0,
+  "poz_skor_ort": 0.7243219303647677,
+  "orijinal_neg_skor_ort": 0.5366666913032532,
+  "hn_skor_ort": 0.6230474538565728,
+  "hn_poz_fark_ort": 0.10624024733794762,
+  "hn_orijinalden_farkli_oran": 0.9546666666666667
+}

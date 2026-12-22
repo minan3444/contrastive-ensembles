@@ -1,0 +1,20 @@
+{
+  "n_soru": 7500,
+  "corpus_pasaj": 14013,
+  "marj_ort": 0.051285618257522585,
+  "marj_medyan": 0.05034494400024414,
+  "marj_p10": -0.043198698759078946,
+  "marj_p90": 0.14975805282592775,
+  "poz_1_sirada_oran": 0.7477333333333334,
+  "marj_negatif_sayi": 1892,
+  "konu_marj_negatif": {
+    "cografya_seyahat": 409,
+    "teknoloji": 647,
+    "yemek_beslenme": 836
+  },
+  "konu_marj_medyan": {
+    "cografya_seyahat": 0.0839,
+    "teknoloji": 0.0409,
+    "yemek_beslenme": 0.0295
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "n_soru": 12000,
+  "corpus_pasaj": 17742,
+  "skip_top": 2,
+  "min_gap": 0.05,
+  "top_k_search": 100,
+  "fallback_sayisi": 10175,
+  "fallback_orani": 0.8479166666666667,
+  "fallback_konu": {
+    "cocuk_sagligi": 1619,
+    "dahiliye": 1571,
+    "fiziksel_tip": 1871,
+    "genel_cerrahi": 1672,
+    "ortopedi": 1742,
+    "uroloji": 1700
+  },
+  "hn_rank_medyan": 27.0,
+  "poz_skor_ort": 0.7539613532250126,
+  "orijinal_neg_skor_ort": 0.640106201171875,
+  "hn_skor_ort": 0.7804067847500109,
+  "hn_poz_fark_ort": 0.05397246239936515,
+  "hn_orijinalden_farkli_oran": 0.15208333333333332,
+  "train_pasaj": 11959,
+  "ek_derlem_pasaj": 5783,
+  "secilen_negatif_ek_derlemden_oran": 0.33095890410958906,
+  "fallback_orani_hedef_en_cok": 0.2,
+  "fallback_hedefi_karsilandi": false,
+  "fallback_konu_orani": {
+    "cocuk_sagligi": 0.8095,
+    "dahiliye": 0.7855,
+    "fiziksel_tip": 0.9355,
+    "genel_cerrahi": 0.836,
+    "ortopedi": 0.871,
+    "uroloji": 0.85
+  }
+}

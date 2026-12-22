@@ -1,0 +1,423 @@
+{
+  "model_adi": "control",
+  "mod": "full",
+  "veri": "control",
+  "val_konusu": "tum_konular",
+  "loss": "contrastive",
+  "lr": 1e-06,
+  "hardneg": true,
+  "epoch": 3,
+  "batch_size": 32,
+  "n_soru": 2500,
+  "n_ornek": 5000,
+  "toplam_adim": 471,
+  "eval_adimi": 48,
+  "margin": 0.5,
+  "mnrl_scale": null,
+  "baz_model": "ytu-ce-cosmos/modernbert-tr-embed",
+  "revizyon": "855820e0079102805908d60d32cd9fd59c970b80",
+  "query_prompt": "Instruct: Given a web search query, retrieve relevant passages that answer the query\nQuery:",
+  "aday_kumesi": "adim 0 + duzenli adimlar + son adim",
+  "degerlendirme_suresi_sn": 23.2,
+  "adim0_val": {
+    "val_control_cosine_accuracy@10": 0.9788888888888889,
+    "val_control_cosine_precision@10": 0.09788888888888889,
+    "val_control_cosine_recall@10": 0.9788888888888889,
+    "val_control_cosine_ndcg@10": 0.9352662493925761,
+    "val_control_cosine_mrr@10": 0.9206966490299826,
+    "val_control_cosine_map@100": 0.921596385150223
+  },
+  "adim0_kosinus": {
+    "pozitif_cos": {
+      "ort": 0.7244154810905457,
+      "std": 0.07392299175262451,
+      "p5": 0.5902699828147888,
+      "medyan": 0.7305272221565247,
+      "p95": 0.8349377512931824
+    },
+    "negatif_cos": {
+      "ort": 0.5323098301887512,
+      "std": 0.09288277477025986,
+      "p5": 0.38016030192375183,
+      "medyan": 0.5328683853149414,
+      "p95": 0.6863886713981628
+    },
+    "negatif_cos>1-margin": 0.6355555555555555,
+    "poz>neg dogruluk": 0.97
+  },
+  "egitim_suresi_sn": 253.0,
+  "devam_edildi": false,
+  "adim_sayisi": 471,
+  "adim_suresi_sn": 0.537,
+  "gpu_bellek_tepe_GB": 8.55,
+  "gpu": "NVIDIA A100-SXM4-40GB",
+  "loss_egrisi": [
+    {
+      "adim": 10,
+      "loss": 0.02530198097229004
+    },
+    {
+      "adim": 20,
+      "loss": 0.02625475823879242
+    },
+    {
+      "adim": 30,
+      "loss": 0.02606540024280548
+    },
+    {
+      "adim": 40,
+      "loss": 0.02398858666419983
+    },
+    {
+      "adim": 50,
+      "loss": 0.023429828882217407
+    },
+    {
+      "adim": 60,
+      "loss": 0.0233549565076828
+    },
+    {
+      "adim": 70,
+      "loss": 0.02117871642112732
+    },
+    {
+      "adim": 80,
+      "loss": 0.024115674197673798
+    },
+    {
+      "adim": 90,
+      "loss": 0.022048366069793702
+    },
+    {
+      "adim": 100,
+      "loss": 0.02313082367181778
+    },
+    {
+      "adim": 110,
+      "loss": 0.023111793398857116
+    },
+    {
+      "adim": 120,
+      "loss": 0.02194056212902069
+    },
+    {
+      "adim": 130,
+      "loss": 0.023927949368953705
+    },
+    {
+      "adim": 140,
+      "loss": 0.02063969522714615
+    },
+    {
+      "adim": 150,
+      "loss": 0.02231961190700531
+    },
+    {
+      "adim": 160,
+      "loss": 0.02288472354412079
+    },
+    {
+      "adim": 170,
+      "loss": 0.023073843121528624
+    },
+    {
+      "adim": 180,
+      "loss": 0.022122064232826234
+    },
+    {
+      "adim": 190,
+      "loss": 0.022882133722305298
+    },
+    {
+      "adim": 200,
+      "loss": 0.021290846168994904
+    },
+    {
+      "adim": 210,
+      "loss": 0.02212524861097336
+    },
+    {
+      "adim": 220,
+      "loss": 0.020234759151935577
+    },
+    {
+      "adim": 230,
+      "loss": 0.02091910094022751
+    },
+    {
+      "adim": 240,
+      "loss": 0.02245641052722931
+    },
+    {
+      "adim": 250,
+      "loss": 0.022802352905273438
+    },
+    {
+      "adim": 260,
+      "loss": 0.021928045153617858
+    },
+    {
+      "adim": 270,
+      "loss": 0.020097635686397552
+    },
+    {
+      "adim": 280,
+      "loss": 0.020020937919616698
+    },
+    {
+      "adim": 290,
+      "loss": 0.022240819036960603
+    },
+    {
+      "adim": 300,
+      "loss": 0.021153128147125243
+    },
+    {
+      "adim": 310,
+      "loss": 0.020198963582515717
+    },
+    {
+      "adim": 320,
+      "loss": 0.021733109652996064
+    },
+    {
+      "adim": 330,
+      "loss": 0.021216224133968353
+    },
+    {
+      "adim": 340,
+      "loss": 0.020954729616642
+    },
+    {
+      "adim": 350,
+      "loss": 0.021807096898555756
+    },
+    {
+      "adim": 360,
+      "loss": 0.021210251748561858
+    },
+    {
+      "adim": 370,
+      "loss": 0.021795853972434998
+    },
+    {
+      "adim": 380,
+      "loss": 0.020698770880699158
+    },
+    {
+      "adim": 390,
+      "loss": 0.020905150473117827
+    },
+    {
+      "adim": 400,
+      "loss": 0.022005075216293336
+    },
+    {
+      "adim": 410,
+      "loss": 0.02038446217775345
+    },
+    {
+      "adim": 420,
+      "loss": 0.020860083401203156
+    },
+    {
+      "adim": 430,
+      "loss": 0.020634520053863525
+    },
+    {
+      "adim": 440,
+      "loss": 0.02252047061920166
+    },
+    {
+      "adim": 450,
+      "loss": 0.020254974067211152
+    },
+    {
+      "adim": 460,
+      "loss": 0.02044650912284851
+    },
+    {
+      "adim": 470,
+      "loss": 0.019661542773246766
+    }
+  ],
+  "val_gecmisi": [
+    {
+      "adim": 0,
+      "eval_val_control_cosine_accuracy@10": 0.9788888888888889,
+      "eval_val_control_cosine_precision@10": 0.09788888888888889,
+      "eval_val_control_cosine_recall@10": 0.9788888888888889,
+      "eval_val_control_cosine_ndcg@10": 0.9352662493925761,
+      "eval_val_control_cosine_mrr@10": 0.9206966490299826,
+      "eval_val_control_cosine_map@100": 0.921596385150223
+    },
+    {
+      "adim": 48,
+      "eval_val_control_cosine_accuracy@10": 0.98,
+      "eval_val_control_cosine_precision@10": 0.098,
+      "eval_val_control_cosine_recall@10": 0.98,
+      "eval_val_control_cosine_ndcg@10": 0.9374257994980806,
+      "eval_val_control_cosine_mrr@10": 0.9232835097001765,
+      "eval_val_control_cosine_map@100": 0.9241004428302666,
+      "eval_runtime": 8.3994,
+      "eval_samples_per_second": 0.0,
+      "eval_steps_per_second": 0.0,
+      "epoch": 0.3057324840764331
+    },
+    {
+      "adim": 96,
+      "eval_val_control_cosine_accuracy@10": 0.9811111111111112,
+      "eval_val_control_cosine_precision@10": 0.09811111111111112,
+      "eval_val_control_cosine_recall@10": 0.9811111111111112,
+      "eval_val_control_cosine_ndcg@10": 0.9374683246075769,
+      "eval_val_control_cosine_mrr@10": 0.9230489417989419,
+      "eval_val_control_cosine_map@100": 0.9237494858291576,
+      "eval_runtime": 9.1666,
+      "eval_samples_per_second": 0.0,
+      "eval_steps_per_second": 0.0,
+      "epoch": 0.6114649681528662
+    },
+    {
+      "adim": 144,
+      "eval_val_control_cosine_accuracy@10": 0.9833333333333333,
+      "eval_val_control_cosine_precision@10": 0.09833333333333333,
+      "eval_val_control_cosine_recall@10": 0.9833333333333333,
+      "eval_val_control_cosine_ndcg@10": 0.9369790214476496,
+      "eval_val_control_cosine_mrr@10": 0.9217380952380955,
+      "eval_val_control_cosine_map@100": 0.9222639862770425,
+      "eval_runtime": 9.1453,
+      "eval_samples_per_second": 0.0,
+      "eval_steps_per_second": 0.0,
+      "epoch": 0.9171974522292994
+    },
+    {
+      "adim": 192,
+      "eval_val_control_cosine_accuracy@10": 0.9822222222222222,
+      "eval_val_control_cosine_precision@10": 0.09822222222222222,
+      "eval_val_control_cosine_recall@10": 0.9822222222222222,
+      "eval_val_control_cosine_ndcg@10": 0.9355984022352051,
+      "eval_val_control_cosine_mrr@10": 0.9202089947089948,
+      "eval_val_control_cosine_map@100": 0.9208308133941973,
+      "eval_runtime": 9.2881,
+      "eval_samples_per_second": 0.0,
+      "eval_steps_per_second": 0.0,
+      "epoch": 1.2229299363057324
+    },
+    {
+      "adim": 240,
+      "eval_val_control_cosine_accuracy@10": 0.9811111111111112,
+      "eval_val_control_cosine_precision@10": 0.09811111111111112,
+      "eval_val_control_cosine_recall@10": 0.9811111111111112,
+      "eval_val_control_cosine_ndcg@10": 0.9351696120927419,
+      "eval_val_control_cosine_mrr@10": 0.9199651675485009,
+      "eval_val_control_cosine_map@100": 0.9206883942974714,
+      "eval_runtime": 12.1802,
+      "eval_samples_per_second": 0.0,
+      "eval_steps_per_second": 0.0,
+      "epoch": 1.5286624203821657
+    },
+    {
+      "adim": 288,
+      "eval_val_control_cosine_accuracy@10": 0.9811111111111112,
+      "eval_val_control_cosine_precision@10": 0.09811111111111112,
+      "eval_val_control_cosine_recall@10": 0.9811111111111112,
+      "eval_val_control_cosine_ndcg@10": 0.9351364636195266,
+      "eval_val_control_cosine_mrr@10": 0.9199329805996473,
+      "eval_val_control_cosine_map@100": 0.9206471870973783,
+      "eval_runtime": 8.9434,
+      "eval_samples_per_second": 0.0,
+      "eval_steps_per_second": 0.0,
+      "epoch": 1.8343949044585988
+    },
+    {
+      "adim": 336,
+      "eval_val_control_cosine_accuracy@10": 0.9811111111111112,
+      "eval_val_control_cosine_precision@10": 0.09811111111111112,
+      "eval_val_control_cosine_recall@10": 0.9811111111111112,
+      "eval_val_control_cosine_ndcg@10": 0.9345653634806985,
+      "eval_val_control_cosine_mrr@10": 0.9191688712522047,
+      "eval_val_control_cosine_map@100": 0.9198882254539551,
+      "eval_runtime": 8.7202,
+      "eval_samples_per_second": 0.0,
+      "eval_steps_per_second": 0.0,
+      "epoch": 2.140127388535032
+    },
+    {
+      "adim": 384,
+      "eval_val_control_cosine_accuracy@10": 0.98,
+      "eval_val_control_cosine_precision@10": 0.098,
+      "eval_val_control_cosine_recall@10": 0.98,
+      "eval_val_control_cosine_ndcg@10": 0.9335764696167576,
+      "eval_val_control_cosine_mrr@10": 0.9181719576719577,
+      "eval_val_control_cosine_map@100": 0.9190014420721415,
+      "eval_runtime": 9.3775,
+      "eval_samples_per_second": 0.0,
+      "eval_steps_per_second": 0.0,
+      "epoch": 2.445859872611465
+    },
+    {
+      "adim": 432,
+      "eval_val_control_cosine_accuracy@10": 0.98,
+      "eval_val_control_cosine_precision@10": 0.098,
+      "eval_val_control_cosine_recall@10": 0.98,
+      "eval_val_control_cosine_ndcg@10": 0.9334619074166133,
+      "eval_val_control_cosine_mrr@10": 0.9180388007054675,
+      "eval_val_control_cosine_map@100": 0.9188569276033918,
+      "eval_runtime": 9.259,
+      "eval_samples_per_second": 0.0,
+      "eval_steps_per_second": 0.0,
+      "epoch": 2.7515923566878984
+    },
+    {
+      "adim": 471,
+      "eval_val_control_cosine_accuracy@10": 0.98,
+      "eval_val_control_cosine_precision@10": 0.098,
+      "eval_val_control_cosine_recall@10": 0.98,
+      "eval_val_control_cosine_ndcg@10": 0.9334959581056428,
+      "eval_val_control_cosine_mrr@10": 0.9180758377425047,
+      "eval_val_control_cosine_map@100": 0.9188911374525409,
+      "eval_runtime": 9.0999,
+      "eval_samples_per_second": 0.0,
+      "eval_steps_per_second": 0.0,
+      "epoch": 3.0
+    }
+  ],
+  "adim0_ndcg@10": 0.9352662493925761,
+  "son_adim_ndcg@10": 0.9334959581056428,
+  "en_iyi_adim": 96,
+  "en_iyi_ndcg@10": 0.9374683246075769,
+  "kazanc_ndcg@10": 0.0022,
+  "adim0_en_iyi_olurdu": false,
+  "checkpoint_kurali": "yalniz egitilmis adimlar (>0)",
+  "en_iyi_val": {
+    "val_control_cosine_accuracy@10": 0.9822222222222222,
+    "val_control_cosine_precision@10": 0.09822222222222222,
+    "val_control_cosine_recall@10": 0.9822222222222222,
+    "val_control_cosine_ndcg@10": 0.937805546504732,
+    "val_control_cosine_mrr@10": 0.9231754850088185,
+    "val_control_cosine_map@100": 0.9237863617980775
+  },
+  "en_iyi_kosinus": {
+    "pozitif_cos": {
+      "ort": 0.7644745707511902,
+      "std": 0.06963817030191422,
+      "p5": 0.6376878023147583,
+      "medyan": 0.7704764008522034,
+      "p95": 0.8666180372238159
+    },
+    "negatif_cos": {
+      "ort": 0.5792840123176575,
+      "std": 0.09065639972686768,
+      "p5": 0.43178725242614746,
+      "medyan": 0.582640528678894,
+      "p95": 0.7308313250541687
+    },
+    "negatif_cos>1-margin": 0.8088888888888889,
+    "poz>neg dogruluk": 0.9688888888888889
+  },
+  "ortam": {
+    "torch": "2.14.1+cu130",
+    "sentence_transformers": "5.5.1",
+    "transformers": "5.5.4"
+  }
+}

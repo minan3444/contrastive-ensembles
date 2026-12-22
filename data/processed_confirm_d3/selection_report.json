@@ -1,0 +1,28 @@
+{
+  "temiz_toplam": 105998,
+  "kullanilmamis_konu": {
+    "dahiliye": 4729,
+    "cocuk_sagligi": 3486,
+    "ortopedi": 1260,
+    "uroloji": 1211,
+    "genel_cerrahi": 873
+  },
+  "secim": {
+    "cocuk_sagligi": 800,
+    "dahiliye": 800,
+    "genel_cerrahi": 800,
+    "ortopedi": 800,
+    "uroloji": 800
+  },
+  "celdirici_aday": 23121,
+  "sizinti_kontrol": {
+    "test sorusu & D3 sorulari": 0,
+    "test pozitifi & D3 pasajlari": 0,
+    "celdirici & D3 pasajlari": 0,
+    "celdirici & test pozitifi": 0,
+    "yinelenen test sorusu": 0,
+    "yinelenen test pozitifi": 0,
+    "D2 konusu": 0
+  },
+  "test_sha256": "3131abb602eb38a0e08003d5c12c5da20c7c020ed4a2cb185929b354384dd164"
+}

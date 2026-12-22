@@ -1,0 +1,42 @@
+# --- Veri: büyük ve yeniden dağıtılmamalı (ham/işlenmiş tablolar). Rapor/seçim JSON'ları repoda kalır. ---
+data/**/*.parquet
+data/raw/
+data/raw_d2/
+
+# --- Eğitilmiş modeller ve ağırlıklar (Drive'da tutulur) ---
+models/
+models_d2/
+models_d3/
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.ckpt
+
+# --- Etiket kontrol örneği: ham forum metni içerir ---
+etiket_kontrol_ornegi.md
+
+# --- Python / Node ---
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+node_modules/
+.venv/
+venv/
+
+# --- Office kilit/geçici dosyaları ve kişisel yedekler ---
+~$*
+~WRL*.tmp
+*.tmp
+*- Copy*.docx
+notlarım.docx
+
+# --- Sürüm öncesi yedekler (büyük ikili) ---
+results/*_oncesi.docx
+results/*_oncesi.pptx
+rapor_uretim/proje-sunumu-sade.pptx
+
+# --- Gizli bilgiler ---
+.env
+*.key
+*token*

@@ -1,0 +1,819 @@
+{
+ "ham_toplam": 187632,
+ "temiz_toplam": 105998,
+ "uzmanlik_sayisi": 116,
+ "uzmanliklar": [
+  {
+   "uzmanlik": "kadin-hastaliklari-ve-dogum",
+   "ham": 35897,
+   "temiz": 18906,
+   "temiz_benzersiz_cevap": 18887,
+   "tutma_orani": 0.527
+  },
+  {
+   "uzmanlik": "dahiliye-ve-ic-hastaliklari-nefroloji",
+   "ham": 7100,
+   "temiz": 6677,
+   "temiz_benzersiz_cevap": 6661,
+   "tutma_orani": 0.94
+  },
+  {
+   "uzmanlik": "beyin-ve-sinir-cerrahisi",
+   "ham": 13912,
+   "temiz": 5208,
+   "temiz_benzersiz_cevap": 4970,
+   "tutma_orani": 0.374
+  },
+  {
+   "uzmanlik": "ortopedi-ve-travmatoloji",
+   "ham": 7900,
+   "temiz": 5082,
+   "temiz_benzersiz_cevap": 5070,
+   "tutma_orani": 0.643
+  },
+  {
+   "uzmanlik": "uroloji",
+   "ham": 11620,
+   "temiz": 5010,
+   "temiz_benzersiz_cevap": 4952,
+   "tutma_orani": 0.431
+  },
+  {
+   "uzmanlik": "genel-cerrahi",
+   "ham": 7313,
+   "temiz": 4253,
+   "temiz_benzersiz_cevap": 4249,
+   "tutma_orani": 0.582
+  },
+  {
+   "uzmanlik": "kadin-hastaliklari-ve-dogum-jinekolojik-onkoloji",
+   "ham": 7640,
+   "temiz": 3648,
+   "temiz_benzersiz_cevap": 3648,
+   "tutma_orani": 0.477
+  },
+  {
+   "uzmanlik": "fiziksel-tip-ve-rehabilitasyon",
+   "ham": 4915,
+   "temiz": 3463,
+   "temiz_benzersiz_cevap": 3458,
+   "tutma_orani": 0.705
+  },
+  {
+   "uzmanlik": "kadin-hastaliklari-ve-dogum-ureme-endokrinolojisi-ve-infertilite",
+   "ham": 5061,
+   "temiz": 3442,
+   "temiz_benzersiz_cevap": 3437,
+   "tutma_orani": 0.68
+  },
+  {
+   "uzmanlik": "cocuk-sagligi-ve-hastaliklari",
+   "ham": 3837,
+   "temiz": 3020,
+   "temiz_benzersiz_cevap": 3020,
+   "tutma_orani": 0.787
+  },
+  {
+   "uzmanlik": "kulak-burun-bogaz-hastaliklari",
+   "ham": 5270,
+   "temiz": 2987,
+   "temiz_benzersiz_cevap": 2977,
+   "tutma_orani": 0.567
+  },
+  {
+   "uzmanlik": "cocuk-sagligi-ve-hastaliklari-cocuk-norolojisi",
+   "ham": 3721,
+   "temiz": 2647,
+   "temiz_benzersiz_cevap": 2646,
+   "tutma_orani": 0.711
+  },
+  {
+   "uzmanlik": "psikiyatri",
+   "ham": 3557,
+   "temiz": 2573,
+   "temiz_benzersiz_cevap": 2573,
+   "tutma_orani": 0.723
+  },
+  {
+   "uzmanlik": "plastik-rekonstruktif-ve-estetik-cerrahi",
+   "ham": 5398,
+   "temiz": 2495,
+   "temiz_benzersiz_cevap": 2492,
+   "tutma_orani": 0.462
+  },
+  {
+   "uzmanlik": "dahiliye-ve-ic-hastaliklari-endokrinoloji-ve-metabolizma-hastaliklari",
+   "ham": 3180,
+   "temiz": 2242,
+   "temiz_benzersiz_cevap": 2238,
+   "tutma_orani": 0.705
+  },
+  {
+   "uzmanlik": "dermatoloji",
+   "ham": 3698,
+   "temiz": 2009,
+   "temiz_benzersiz_cevap": 2002,
+   "tutma_orani": 0.543
+  },
+  {
+   "uzmanlik": "psikoloji",
+   "ham": 2920,
+   "temiz": 1793,
+   "temiz_benzersiz_cevap": 1788,
+   "tutma_orani": 0.614
+  },
+  {
+   "uzmanlik": "dahiliye-ve-ic-hastaliklari-gastroenteroloji",
+   "ham": 4469,
+   "temiz": 1747,
+   "temiz_benzersiz_cevap": 1735,
+   "tutma_orani": 0.391
+  },
+  {
+   "uzmanlik": "kardiyoloji",
+   "ham": 2637,
+   "temiz": 1590,
+   "temiz_benzersiz_cevap": 1584,
+   "tutma_orani": 0.603
+  },
+  {
+   "uzmanlik": "goz-hastaliklari",
+   "ham": 2382,
+   "temiz": 1399,
+   "temiz_benzersiz_cevap": 1395,
+   "tutma_orani": 0.587
+  },
+  {
+   "uzmanlik": "diyetisyen",
+   "ham": 1620,
+   "temiz": 1356,
+   "temiz_benzersiz_cevap": 1353,
+   "tutma_orani": 0.837
+  },
+  {
+   "uzmanlik": "tibbi-farmakoloji",
+   "ham": 1449,
+   "temiz": 1276,
+   "temiz_benzersiz_cevap": 1269,
+   "tutma_orani": 0.881
+  },
+  {
+   "uzmanlik": "dis-hekimi",
+   "ham": 1838,
+   "temiz": 1164,
+   "temiz_benzersiz_cevap": 1163,
+   "tutma_orani": 0.633
+  },
+  {
+   "uzmanlik": "noroloji-klinik-norofizyoloji",
+   "ham": 2447,
+   "temiz": 1147,
+   "temiz_benzersiz_cevap": 1146,
+   "tutma_orani": 0.469
+  },
+  {
+   "uzmanlik": "cocuk-sagligi-ve-hastaliklari-cocuk-gogus-hastaliklari",
+   "ham": 2777,
+   "temiz": 1126,
+   "temiz_benzersiz_cevap": 1126,
+   "tutma_orani": 0.405
+  },
+  {
+   "uzmanlik": "anestezi-ve-reanimasyon-algoloji-anestezi-ve-reanimasyon",
+   "ham": 1499,
+   "temiz": 1122,
+   "temiz_benzersiz_cevap": 1122,
+   "tutma_orani": 0.748
+  },
+  {
+   "uzmanlik": "cocuk-sagligi-ve-hastaliklari-cocuk-immunolojisi-ve-alerji-hastaliklari",
+   "ham": 2930,
+   "temiz": 1100,
+   "temiz_benzersiz_cevap": 1095,
+   "tutma_orani": 0.375
+  },
+  {
+   "uzmanlik": "ortopedi-ve-travmatoloji-el-cerrahisi-ve-mikrocerrahi",
+   "ham": 2138,
+   "temiz": 979,
+   "temiz_benzersiz_cevap": 922,
+   "tutma_orani": 0.458
+  },
+  {
+   "uzmanlik": "uroloji-androloji",
+   "ham": 2227,
+   "temiz": 887,
+   "temiz_benzersiz_cevap": 886,
+   "tutma_orani": 0.398
+  },
+  {
+   "uzmanlik": "radyoloji",
+   "ham": 958,
+   "temiz": 869,
+   "temiz_benzersiz_cevap": 869,
+   "tutma_orani": 0.907
+  },
+  {
+   "uzmanlik": "kalp-damar-cerrahisi",
+   "ham": 1768,
+   "temiz": 864,
+   "temiz_benzersiz_cevap": 863,
+   "tutma_orani": 0.489
+  },
+  {
+   "uzmanlik": "enfeksiyon-hastaliklari-ve-klinik-mikrobiyoloji",
+   "ham": 1508,
+   "temiz": 794,
+   "temiz_benzersiz_cevap": 793,
+   "tutma_orani": 0.527
+  },
+  {
+   "uzmanlik": "noroloji",
+   "ham": 1225,
+   "temiz": 791,
+   "temiz_benzersiz_cevap": 791,
+   "tutma_orani": 0.646
+  },
+  {
+   "uzmanlik": "cocuk-cerrahisi-cocuk-cerrahisi-cocuk-urolojisi",
+   "ham": 1233,
+   "temiz": 723,
+   "temiz_benzersiz_cevap": 721,
+   "tutma_orani": 0.586
+  },
+  {
+   "uzmanlik": "dahiliye-ve-ic-hastaliklari",
+   "ham": 1227,
+   "temiz": 707,
+   "temiz_benzersiz_cevap": 707,
+   "tutma_orani": 0.576
+  },
+  {
+   "uzmanlik": "cocuk-psikiyatrisi",
+   "ham": 944,
+   "temiz": 697,
+   "temiz_benzersiz_cevap": 692,
+   "tutma_orani": 0.738
+  },
+  {
+   "uzmanlik": "genel-cerrahi-cerrahi-onkoloji",
+   "ham": 1128,
+   "temiz": 614,
+   "temiz_benzersiz_cevap": 614,
+   "tutma_orani": 0.544
+  },
+  {
+   "uzmanlik": "gogus-cerrahisi",
+   "ham": 962,
+   "temiz": 595,
+   "temiz_benzersiz_cevap": 594,
+   "tutma_orani": 0.619
+  },
+  {
+   "uzmanlik": "cocuk-sagligi-ve-hastaliklari-cocuk-endokrinoloji",
+   "ham": 819,
+   "temiz": 590,
+   "temiz_benzersiz_cevap": 589,
+   "tutma_orani": 0.72
+  },
+  {
+   "uzmanlik": "kadin-hastaliklari-ve-dogum-perinatoloji",
+   "ham": 935,
+   "temiz": 498,
+   "temiz_benzersiz_cevap": 497,
+   "tutma_orani": 0.533
+  },
+  {
+   "uzmanlik": "cocuk-sagligi-ve-hastaliklari-cocuk-kardiyolojisi",
+   "ham": 794,
+   "temiz": 458,
+   "temiz_benzersiz_cevap": 458,
+   "tutma_orani": 0.577
+  },
+  {
+   "uzmanlik": "tibbi-patoloji",
+   "ham": 667,
+   "temiz": 450,
+   "temiz_benzersiz_cevap": 450,
+   "tutma_orani": 0.675
+  },
+  {
+   "uzmanlik": "genel-cerrahi-proktoloji",
+   "ham": 745,
+   "temiz": 415,
+   "temiz_benzersiz_cevap": 415,
+   "tutma_orani": 0.557
+  },
+  {
+   "uzmanlik": "dis-hekimi-ortodonti",
+   "ham": 792,
+   "temiz": 410,
+   "temiz_benzersiz_cevap": 410,
+   "tutma_orani": 0.518
+  },
+  {
+   "uzmanlik": "dahiliye-ve-ic-hastaliklari-immunoloji-ve-alerji-hastaliklari",
+   "ham": 530,
+   "temiz": 407,
+   "temiz_benzersiz_cevap": 403,
+   "tutma_orani": 0.768
+  },
+  {
+   "uzmanlik": "tibbi-onkoloji-dahiliye-ve-ic-hastaliklari",
+   "ham": 556,
+   "temiz": 369,
+   "temiz_benzersiz_cevap": 369,
+   "tutma_orani": 0.664
+  },
+  {
+   "uzmanlik": "gogus-hastaliklari",
+   "ham": 673,
+   "temiz": 308,
+   "temiz_benzersiz_cevap": 307,
+   "tutma_orani": 0.458
+  },
+  {
+   "uzmanlik": "cocuk-sagligi-ve-hastaliklari-cocuk-nefrolojisi",
+   "ham": 378,
+   "temiz": 289,
+   "temiz_benzersiz_cevap": 287,
+   "tutma_orani": 0.765
+  },
+  {
+   "uzmanlik": "cocuk-sagligi-ve-hastaliklari-cocuk-enfeksiyon-hastaliklari",
+   "ham": 395,
+   "temiz": 285,
+   "temiz_benzersiz_cevap": 285,
+   "tutma_orani": 0.722
+  },
+  {
+   "uzmanlik": "veteriner",
+   "ham": 684,
+   "temiz": 277,
+   "temiz_benzersiz_cevap": 277,
+   "tutma_orani": 0.405
+  },
+  {
+   "uzmanlik": "cocuk-cerrahisi",
+   "ham": 479,
+   "temiz": 276,
+   "temiz_benzersiz_cevap": 276,
+   "tutma_orani": 0.576
+  },
+  {
+   "uzmanlik": "cocuk-sagligi-ve-hastaliklari-cocuk-hematoloji",
+   "ham": 294,
+   "temiz": 254,
+   "temiz_benzersiz_cevap": 254,
+   "tutma_orani": 0.864
+  },
+  {
+   "uzmanlik": "dis-hekimi-agiz-dis-ve-cene-cerrahisi",
+   "ham": 496,
+   "temiz": 252,
+   "temiz_benzersiz_cevap": 252,
+   "tutma_orani": 0.508
+  },
+  {
+   "uzmanlik": "fizyoterapi",
+   "ham": 447,
+   "temiz": 246,
+   "temiz_benzersiz_cevap": 246,
+   "tutma_orani": 0.55
+  },
+  {
+   "uzmanlik": "pratisyen-hekimlik",
+   "ham": 372,
+   "temiz": 213,
+   "temiz_benzersiz_cevap": 213,
+   "tutma_orani": 0.573
+  },
+  {
+   "uzmanlik": "aile-hekimligi",
+   "ham": 297,
+   "temiz": 212,
+   "temiz_benzersiz_cevap": 212,
+   "tutma_orani": 0.714
+  },
+  {
+   "uzmanlik": "dis-hekimi-pedodonti",
+   "ham": 349,
+   "temiz": 209,
+   "temiz_benzersiz_cevap": 208,
+   "tutma_orani": 0.599
+  },
+  {
+   "uzmanlik": "romatoloji-dahiliye-ve-ic-hastaliklari",
+   "ham": 362,
+   "temiz": 188,
+   "temiz_benzersiz_cevap": 188,
+   "tutma_orani": 0.519
+  },
+  {
+   "uzmanlik": "dahiliye-ve-ic-hastaliklari-immunoloji",
+   "ham": 307,
+   "temiz": 188,
+   "temiz_benzersiz_cevap": 188,
+   "tutma_orani": 0.612
+  },
+  {
+   "uzmanlik": "akupunktur",
+   "ham": 237,
+   "temiz": 162,
+   "temiz_benzersiz_cevap": 162,
+   "tutma_orani": 0.684
+  },
+  {
+   "uzmanlik": "cocuk-cerrahisi-cocuk-cerrahisi-cocuk-urolojisi-cocuk-urolojisi-uroloji",
+   "ham": 271,
+   "temiz": 160,
+   "temiz_benzersiz_cevap": 160,
+   "tutma_orani": 0.59
+  },
+  {
+   "uzmanlik": "medikal-estetik-sertifikali-tip-doktoru",
+   "ham": 287,
+   "temiz": 146,
+   "temiz_benzersiz_cevap": 146,
+   "tutma_orani": 0.509
+  },
+  {
+   "uzmanlik": "tibbi-genetik",
+   "ham": 224,
+   "temiz": 145,
+   "temiz_benzersiz_cevap": 143,
+   "tutma_orani": 0.647
+  },
+  {
+   "uzmanlik": "anestezi-ve-reanimasyon",
+   "ham": 202,
+   "temiz": 108,
+   "temiz_benzersiz_cevap": 108,
+   "tutma_orani": 0.535
+  },
+  {
+   "uzmanlik": "noroloji-noroloji-algoloji",
+   "ham": 164,
+   "temiz": 105,
+   "temiz_benzersiz_cevap": 105,
+   "tutma_orani": 0.64
+  },
+  {
+   "uzmanlik": "dis-hekimi-periodontoloji",
+   "ham": 159,
+   "temiz": 102,
+   "temiz_benzersiz_cevap": 102,
+   "tutma_orani": 0.642
+  },
+  {
+   "uzmanlik": "fiziksel-tip-ve-rehabilitasyon-fiziksel-tip-ve-rehabilitasyon-algoloji",
+   "ham": 164,
+   "temiz": 91,
+   "temiz_benzersiz_cevap": 91,
+   "tutma_orani": 0.555
+  },
+  {
+   "uzmanlik": "radyasyon-onkolojisi",
+   "ham": 164,
+   "temiz": 83,
+   "temiz_benzersiz_cevap": 83,
+   "tutma_orani": 0.506
+  },
+  {
+   "uzmanlik": "dis-hekimi-dis-protezi-uzmani",
+   "ham": 118,
+   "temiz": 79,
+   "temiz_benzersiz_cevap": 79,
+   "tutma_orani": 0.669
+  },
+  {
+   "uzmanlik": "dis-hekimi-oral-implantoloji",
+   "ham": 125,
+   "temiz": 73,
+   "temiz_benzersiz_cevap": 73,
+   "tutma_orani": 0.584
+  },
+  {
+   "uzmanlik": "gastroenteroloji",
+   "ham": 146,
+   "temiz": 65,
+   "temiz_benzersiz_cevap": 65,
+   "tutma_orani": 0.445
+  },
+  {
+   "uzmanlik": "cocuk-gelisim-uzmani",
+   "ham": 75,
+   "temiz": 62,
+   "temiz_benzersiz_cevap": 62,
+   "tutma_orani": 0.827
+  },
+  {
+   "uzmanlik": "cocuk-sagligi-ve-hastaliklari-cocuk-genetik-hastaliklari",
+   "ham": 89,
+   "temiz": 52,
+   "temiz_benzersiz_cevap": 52,
+   "tutma_orani": 0.584
+  },
+  {
+   "uzmanlik": "genel-cerrahi-endokrin-cerrahisi",
+   "ham": 120,
+   "temiz": 51,
+   "temiz_benzersiz_cevap": 51,
+   "tutma_orani": 0.425
+  },
+  {
+   "uzmanlik": "dil-konusma-bozuklari-b",
+   "ham": 59,
+   "temiz": 49,
+   "temiz_benzersiz_cevap": 49,
+   "tutma_orani": 0.831
+  },
+  {
+   "uzmanlik": "plastik-rekonstruktif-ve-estetik-cerrahi-el-cerrahisi-ve-mikrocerrahi-plastik",
+   "ham": 168,
+   "temiz": 48,
+   "temiz_benzersiz_cevap": 46,
+   "tutma_orani": 0.286
+  },
+  {
+   "uzmanlik": "acil-tip",
+   "ham": 103,
+   "temiz": 45,
+   "temiz_benzersiz_cevap": 45,
+   "tutma_orani": 0.437
+  },
+  {
+   "uzmanlik": "geleneksel-ve-tamamlayici-tip",
+   "ham": 97,
+   "temiz": 44,
+   "temiz_benzersiz_cevap": 44,
+   "tutma_orani": 0.454
+  },
+  {
+   "uzmanlik": "algoloji",
+   "ham": 86,
+   "temiz": 41,
+   "temiz_benzersiz_cevap": 41,
+   "tutma_orani": 0.477
+  },
+  {
+   "uzmanlik": "dahiliye-ve-ic-hastaliklari-geriatri",
+   "ham": 86,
+   "temiz": 38,
+   "temiz_benzersiz_cevap": 38,
+   "tutma_orani": 0.442
+  },
+  {
+   "uzmanlik": "cocuk-sagligi-ve-hastaliklari-neonatoloji",
+   "ham": 75,
+   "temiz": 35,
+   "temiz_benzersiz_cevap": 35,
+   "tutma_orani": 0.467
+  },
+  {
+   "uzmanlik": "psikolojik-danisman",
+   "ham": 46,
+   "temiz": 34,
+   "temiz_benzersiz_cevap": 34,
+   "tutma_orani": 0.739
+  },
+  {
+   "uzmanlik": "psikoloji-aile-danismani-psikolog",
+   "ham": 62,
+   "temiz": 32,
+   "temiz_benzersiz_cevap": 31,
+   "tutma_orani": 0.516
+  },
+  {
+   "uzmanlik": "fiziksel-tip-ve-rehabilitasyon-fiziksel-tip-ve-rehabilitasyon-romatoloji",
+   "ham": 41,
+   "temiz": 30,
+   "temiz_benzersiz_cevap": 29,
+   "tutma_orani": 0.732
+  },
+  {
+   "uzmanlik": "radyoloji-uroradyoloji",
+   "ham": 34,
+   "temiz": 28,
+   "temiz_benzersiz_cevap": 28,
+   "tutma_orani": 0.824
+  },
+  {
+   "uzmanlik": "anatomi",
+   "ham": 45,
+   "temiz": 27,
+   "temiz_benzersiz_cevap": 27,
+   "tutma_orani": 0.6
+  },
+  {
+   "uzmanlik": "tibbi-biyokimya",
+   "ham": 42,
+   "temiz": 24,
+   "temiz_benzersiz_cevap": 24,
+   "tutma_orani": 0.571
+  },
+  {
+   "uzmanlik": "spor-hekimligi",
+   "ham": 56,
+   "temiz": 23,
+   "temiz_benzersiz_cevap": 23,
+   "tutma_orani": 0.411
+  },
+  {
+   "uzmanlik": "dis-hekimi-endodonti",
+   "ham": 44,
+   "temiz": 21,
+   "temiz_benzersiz_cevap": 21,
+   "tutma_orani": 0.477
+  },
+  {
+   "uzmanlik": "kalp-damar-cerrahisi-damar-cerrahisi",
+   "ham": 29,
+   "temiz": 21,
+   "temiz_benzersiz_cevap": 21,
+   "tutma_orani": 0.724
+  },
+  {
+   "uzmanlik": "genel-cerrahi-gastroenteroloji-cerrahisi",
+   "ham": 27,
+   "temiz": 17,
+   "temiz_benzersiz_cevap": 17,
+   "tutma_orani": 0.63
+  },
+  {
+   "uzmanlik": "aile-danismani",
+   "ham": 41,
+   "temiz": 15,
+   "temiz_benzersiz_cevap": 15,
+   "tutma_orani": 0.366
+  },
+  {
+   "uzmanlik": "klinik-psikolog",
+   "ham": 22,
+   "temiz": 15,
+   "temiz_benzersiz_cevap": 15,
+   "tutma_orani": 0.682
+  },
+  {
+   "uzmanlik": "dis-hekimi-restoratif-dis-tedavisi",
+   "ham": 26,
+   "temiz": 12,
+   "temiz_benzersiz_cevap": 12,
+   "tutma_orani": 0.462
+  },
+  {
+   "uzmanlik": "radyoloji-girisimsel-radyoloji",
+   "ham": 24,
+   "temiz": 12,
+   "temiz_benzersiz_cevap": 12,
+   "tutma_orani": 0.5
+  },
+  {
+   "uzmanlik": "genel-cerrahi-meme-cerrahisi",
+   "ham": 24,
+   "temiz": 12,
+   "temiz_benzersiz_cevap": 12,
+   "tutma_orani": 0.5
+  },
+  {
+   "uzmanlik": "klinik-psikolog-psikoloji-aile-danismani-psikolog",
+   "ham": 13,
+   "temiz": 12,
+   "temiz_benzersiz_cevap": 12,
+   "tutma_orani": 0.923
+  },
+  {
+   "uzmanlik": "nukleer-tip",
+   "ham": 22,
+   "temiz": 10,
+   "temiz_benzersiz_cevap": 10,
+   "tutma_orani": 0.455
+  },
+  {
+   "uzmanlik": "cocuk-sagligi-ve-hastaliklari-cocuk-romatolojisi",
+   "ham": 22,
+   "temiz": 8,
+   "temiz_benzersiz_cevap": 8,
+   "tutma_orani": 0.364
+  },
+  {
+   "uzmanlik": "psikoterapi",
+   "ham": 16,
+   "temiz": 7,
+   "temiz_benzersiz_cevap": 7,
+   "tutma_orani": 0.438
+  },
+  {
+   "uzmanlik": "dis-hekimi-koruyucu-dis-hekimlig",
+   "ham": 9,
+   "temiz": 7,
+   "temiz_benzersiz_cevap": 7,
+   "tutma_orani": 0.778
+  },
+  {
+   "uzmanlik": "dis-hekimi-oral-diagnoz-ve-radyoloji",
+   "ham": 7,
+   "temiz": 7,
+   "temiz_benzersiz_cevap": 7,
+   "tutma_orani": 1.0
+  },
+  {
+   "uzmanlik": "dil-konusma-bozuklari-b-aile-danismani",
+   "ham": 11,
+   "temiz": 6,
+   "temiz_benzersiz_cevap": 6,
+   "tutma_orani": 0.545
+  },
+  {
+   "uzmanlik": "cocuk-sagligi-ve-hastaliklari-cocuk-gastroenterolojisi",
+   "ham": 9,
+   "temiz": 6,
+   "temiz_benzersiz_cevap": 6,
+   "tutma_orani": 0.667
+  },
+  {
+   "uzmanlik": "dahiliye-ve-ic-hastaliklari-hematoloji",
+   "ham": 7,
+   "temiz": 6,
+   "temiz_benzersiz_cevap": 6,
+   "tutma_orani": 0.857
+  },
+  {
+   "uzmanlik": "klinik-psikolog-psikoloji",
+   "ham": 6,
+   "temiz": 6,
+   "temiz_benzersiz_cevap": 6,
+   "tutma_orani": 1.0
+  },
+  {
+   "uzmanlik": "gogus-hastaliklari-alerji-ve-gogus-hastaliklari",
+   "ham": 6,
+   "temiz": 6,
+   "temiz_benzersiz_cevap": 6,
+   "tutma_orani": 1.0
+  },
+  {
+   "uzmanlik": "endokrinoloji-ve-metabolizma-hastaliklari",
+   "ham": 12,
+   "temiz": 5,
+   "temiz_benzersiz_cevap": 5,
+   "tutma_orani": 0.417
+  },
+  {
+   "uzmanlik": "tibbi-onkoloji",
+   "ham": 18,
+   "temiz": 2,
+   "temiz_benzersiz_cevap": 2,
+   "tutma_orani": 0.111
+  },
+  {
+   "uzmanlik": "psikolojik-danisman-psikoloji",
+   "ham": 4,
+   "temiz": 2,
+   "temiz_benzersiz_cevap": 2,
+   "tutma_orani": 0.5
+  },
+  {
+   "uzmanlik": "pedodonti",
+   "ham": 3,
+   "temiz": 1,
+   "temiz_benzersiz_cevap": 1,
+   "tutma_orani": 0.333
+  },
+  {
+   "uzmanlik": "ergoterapi",
+   "ham": 2,
+   "temiz": 1,
+   "temiz_benzersiz_cevap": 1,
+   "tutma_orani": 0.5
+  },
+  {
+   "uzmanlik": "akupunktur-biorezonans",
+   "ham": 2,
+   "temiz": 1,
+   "temiz_benzersiz_cevap": 1,
+   "tutma_orani": 0.5
+  },
+  {
+   "uzmanlik": "pedagoji",
+   "ham": 2,
+   "temiz": 1,
+   "temiz_benzersiz_cevap": 1,
+   "tutma_orani": 0.5
+  },
+  {
+   "uzmanlik": "psikoloji-psikoonkoloji",
+   "ham": 2,
+   "temiz": 1,
+   "temiz_benzersiz_cevap": 1,
+   "tutma_orani": 0.5
+  },
+  {
+   "uzmanlik": "histoloji-ve-embriyoloji",
+   "ham": 1,
+   "temiz": 0,
+   "temiz_benzersiz_cevap": 0,
+   "tutma_orani": 0.0
+  }
+ ]
+}

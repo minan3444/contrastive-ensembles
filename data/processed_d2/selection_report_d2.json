@@ -1,0 +1,104 @@
+{
+  "ham_satir": 187632,
+  "huni": [
+    {
+      "adim": "soru >= 20 karakter",
+      "once": 187632,
+      "atilan": 16,
+      "sonra": 187616
+    },
+    {
+      "adim": "soru/cevapta url-eposta-telefon yok",
+      "once": 187616,
+      "atilan": 8580,
+      "sonra": 179036
+    },
+    {
+      "adim": "cevap >= 80 karakter",
+      "once": 179036,
+      "atilan": 49356,
+      "sonra": 129680
+    },
+    {
+      "adim": "yinelenen soru (ilk kalır)",
+      "once": 129680,
+      "atilan": 19268,
+      "sonra": 110412
+    },
+    {
+      "adim": "cevap > 3 kez yineleniyor (tüm kopyalar)",
+      "once": 110412,
+      "atilan": 4414,
+      "sonra": 105998
+    }
+  ],
+  "temiz_toplam": 105998,
+  "konu_temiz_satir": {
+    "kadin_dogum": 26494,
+    "beyin_sinir_cerrahisi": 5208,
+    "ruh_sagligi": 4435
+  },
+  "konu_temiz_benzersiz_cevap": {
+    "beyin_sinir_cerrahisi": 4970,
+    "kadin_dogum": 26469,
+    "ruh_sagligi": 4429
+  },
+  "sizinti_kontrol": {
+    "sorgu train&val": 0,
+    "sorgu train&test": 0,
+    "sorgu val&test": 0,
+    "pozitif train&val": 0,
+    "pozitif train&test": 0,
+    "pozitif val&test": 0,
+    "çeldirici_val & tüm pozitifler": 0,
+    "çeldirici_test & tüm pozitifler": 0,
+    "çeldirici_val & çeldirici_test": 0
+  },
+  "secim": {
+    "test": {
+      "beyin_sinir_cerrahisi": 500,
+      "kadin_dogum": 500,
+      "ruh_sagligi": 500
+    },
+    "val": {
+      "beyin_sinir_cerrahisi": 300,
+      "kadin_dogum": 300,
+      "ruh_sagligi": 300
+    },
+    "train": {
+      "beyin_sinir_cerrahisi": 2000,
+      "kadin_dogum": 2000,
+      "ruh_sagligi": 2000
+    }
+  },
+  "secim_uzmanlik_dagilimi": {
+    "kadin_dogum": {
+      "kadin-hastaliklari-ve-dogum": 1449,
+      "kadin-hastaliklari-ve-dogum-jinekolojik-onkoloji": 257,
+      "kadin-hastaliklari-ve-dogum-ureme-endokrinolojisi-ve-infertilite": 256,
+      "kadin-hastaliklari-ve-dogum-perinatoloji": 38
+    },
+    "beyin_sinir_cerrahisi": {
+      "beyin-ve-sinir-cerrahisi": 2000
+    },
+    "ruh_sagligi": {
+      "psikiyatri": 1208,
+      "psikoloji": 766,
+      "psikoloji-aile-danismani-psikolog": 13,
+      "psikolojik-danisman": 12,
+      "psikoloji-psikoonkoloji": 1
+    }
+  },
+  "uzunluk_kelime": {
+    "soru_medyan": 57,
+    "soru_p95": 139,
+    "cevap_medyan": 26,
+    "cevap_p95": 97
+  },
+  "isim_deseni_satir": {
+    "soruda": 23,
+    "cevapta": 891
+  },
+  "cevap_merhaba_orani": 0.29428571428571426,
+  "celdirici_aday_sayisi": 97212
+}

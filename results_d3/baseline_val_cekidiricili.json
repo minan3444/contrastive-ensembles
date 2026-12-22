@@ -1,0 +1,139 @@
+{
+  "model": "ytu-ce-cosmos/modernbert-tr-embed",
+  "revision": "855820e0079102805908d60d32cd9fd59c970b80",
+  "split": "val",
+  "k": 10,
+  "max_seq_length": 256,
+  "query_prompt": "Instruct: Given a web search query, retrieve relevant passages that answer the query\nQuery:",
+  "havuz": {
+    "soru": 1800,
+    "benzersiz_pasaj": 11784,
+    "cekidirici": 10000,
+    "cekidirici_sha256": "1a5add46714dcb42cbf277794bebc1863ec061ea9fcf2633651f64a1b2472463",
+    "soru_pasaji": 1784,
+    "benzersiz_pozitif": 1784,
+    "benzersiz_negatif": 0
+  },
+  "kirpilma": {
+    "pasaj_token_medyan": 41,
+    "pasaj_token_p99": 234,
+    "pasaj_token_max": 1927,
+    "pasaj_>max_seq": 0.007552613713509844,
+    "sorgu(prompt dahil)_token_max": 640
+  },
+  "genel": {
+    "recall": {
+      "mean": 0.2544444444444444,
+      "se": 0.010268828721998222
+    },
+    "mrr": {
+      "mean": 0.151701278659612,
+      "se": 0.007568290382389953
+    },
+    "ndcg": {
+      "mean": 0.17593404741090107,
+      "se": 0.007884960835908162
+    },
+    "n_soru": 1800
+  },
+  "konu": {
+    "dahiliye": {
+      "recall": {
+        "mean": 0.2833333333333333,
+        "se": 0.026059845940064916
+      },
+      "mrr": {
+        "mean": 0.16955687830687832,
+        "se": 0.0193828623701187
+      },
+      "ndcg": {
+        "mean": 0.19646014402559436,
+        "se": 0.020123145712397
+      },
+      "n_soru": 300
+    },
+    "cocuk_sagligi": {
+      "recall": {
+        "mean": 0.29333333333333333,
+        "se": 0.026330094490574305
+      },
+      "mrr": {
+        "mean": 0.17862830687830686,
+        "se": 0.01964997933457623
+      },
+      "ndcg": {
+        "mean": 0.2061340082171627,
+        "se": 0.020445919888825024
+      },
+      "n_soru": 300
+    },
+    "ortopedi": {
+      "recall": {
+        "mean": 0.21666666666666667,
+        "se": 0.023825046699671875
+      },
+      "mrr": {
+        "mean": 0.12743253968253968,
+        "se": 0.017576634467872228
+      },
+      "ndcg": {
+        "mean": 0.1480101590270293,
+        "se": 0.018232426160562032
+      },
+      "n_soru": 300
+    },
+    "uroloji": {
+      "recall": {
+        "mean": 0.3,
+        "se": 0.02650171951258532
+      },
+      "mrr": {
+        "mean": 0.1921137566137566,
+        "se": 0.0205505698102622
+      },
+      "ndcg": {
+        "mean": 0.21783928278287504,
+        "se": 0.02120038222493259
+      },
+      "n_soru": 300
+    },
+    "genel_cerrahi": {
+      "recall": {
+        "mean": 0.24,
+        "se": 0.02469885513168684
+      },
+      "mrr": {
+        "mean": 0.13377910052910053,
+        "se": 0.017361293941135388
+      },
+      "ndcg": {
+        "mean": 0.15862653921955286,
+        "se": 0.018264800984919873
+      },
+      "n_soru": 300
+    },
+    "fiziksel_tip": {
+      "recall": {
+        "mean": 0.19333333333333333,
+        "se": 0.02283835560647653
+      },
+      "mrr": {
+        "mean": 0.10869708994708996,
+        "se": 0.015972276115154855
+      },
+      "ndcg": {
+        "mean": 0.12853415119319217,
+        "se": 0.016868266211512103
+      },
+      "n_soru": 300
+    }
+  },
+  "ortam": {
+    "torch": "2.14.1+cu130",
+    "cuda": true,
+    "device": "cuda:0",
+    "sure_sn": 36.0,
+    "sentence_transformers": "5.5.1",
+    "transformers": "5.5.4"
+  }
+}

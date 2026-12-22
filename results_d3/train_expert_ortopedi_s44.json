@@ -1,0 +1,302 @@
+{
+  "model_adi": "expert_ortopedi_s44",
+  "tohum": 44,
+  "mod": "full",
+  "veri": "expert_ortopedi",
+  "val_konusu": "ortopedi",
+  "loss": "mnrl",
+  "lr": 2e-05,
+  "hardneg": true,
+  "subset": null,
+  "n_benzersiz_soru": 2000,
+  "epoch": 3,
+  "batch_size": 32,
+  "n_soru": 2000,
+  "n_ornek": 2000,
+  "toplam_adim": 189,
+  "eval_adimi": 19,
+  "margin": null,
+  "mnrl_scale": 20,
+  "baz_model": "ytu-ce-cosmos/modernbert-tr-embed",
+  "revizyon": "855820e0079102805908d60d32cd9fd59c970b80",
+  "query_prompt": "Instruct: Given a web search query, retrieve relevant passages that answer the query\nQuery:",
+  "aday_kumesi": "adim 0 + duzenli adimlar + son adim",
+  "degerlendirme_suresi_sn": 21.0,
+  "adim0_val": {
+    "val_expert_ortopedi_s44_cosine_accuracy@10": 0.22666666666666666,
+    "val_expert_ortopedi_s44_cosine_precision@10": 0.022666666666666665,
+    "val_expert_ortopedi_s44_cosine_recall@10": 0.22666666666666666,
+    "val_expert_ortopedi_s44_cosine_ndcg@10": 0.15640750507494283,
+    "val_expert_ortopedi_s44_cosine_mrr@10": 0.13534523809523813,
+    "val_expert_ortopedi_s44_cosine_map@100": 0.14348926406880239
+  },
+  "adim0_kosinus": {
+    "pozitif_cos": {
+      "ort": 0.7392111420631409,
+      "std": 0.07447323948144913,
+      "p5": 0.6124018430709839,
+      "medyan": 0.745710551738739,
+      "p95": 0.850233793258667
+    },
+    "negatif_cos": {
+      "ort": NaN
+    },
+    "negatif_cos>1-margin": NaN,
+    "poz>neg dogruluk": NaN
+  },
+  "egitim_suresi_sn": 235.9,
+  "devam_edildi": false,
+  "adim_sayisi": 189,
+  "adim_suresi_sn": 1.248,
+  "gpu_bellek_tepe_GB": 17.81,
+  "gpu": "NVIDIA A100-SXM4-80GB",
+  "loss_egrisi": [
+    {
+      "adim": 10,
+      "loss": 3.197482681274414
+    },
+    {
+      "adim": 20,
+      "loss": 2.823290252685547
+    },
+    {
+      "adim": 30,
+      "loss": 2.489333724975586
+    },
+    {
+      "adim": 40,
+      "loss": 2.28439998626709
+    },
+    {
+      "adim": 50,
+      "loss": 2.2404224395751955
+    },
+    {
+      "adim": 60,
+      "loss": 2.1217727661132812
+    },
+    {
+      "adim": 70,
+      "loss": 1.802511978149414
+    },
+    {
+      "adim": 80,
+      "loss": 1.5752314567565917
+    },
+    {
+      "adim": 90,
+      "loss": 1.5385621070861817
+    },
+    {
+      "adim": 100,
+      "loss": 1.7079690933227538
+    },
+    {
+      "adim": 110,
+      "loss": 1.479570484161377
+    },
+    {
+      "adim": 120,
+      "loss": 1.4023123741149903
+    },
+    {
+      "adim": 130,
+      "loss": 1.4270374298095703
+    },
+    {
+      "adim": 140,
+      "loss": 1.240079975128174
+    },
+    {
+      "adim": 150,
+      "loss": 1.0665009498596192
+    },
+    {
+      "adim": 160,
+      "loss": 1.1650747299194335
+    },
+    {
+      "adim": 170,
+      "loss": 1.1277912139892579
+    },
+    {
+      "adim": 180,
+      "loss": 1.1069823265075684
+    }
+  ],
+  "val_gecmisi": [
+    {
+      "adim": 0,
+      "eval_val_expert_ortopedi_s44_cosine_accuracy@10": 0.22666666666666666,
+      "eval_val_expert_ortopedi_s44_cosine_precision@10": 0.022666666666666665,
+      "eval_val_expert_ortopedi_s44_cosine_recall@10": 0.22666666666666666,
+      "eval_val_expert_ortopedi_s44_cosine_ndcg@10": 0.15640750507494283,
+      "eval_val_expert_ortopedi_s44_cosine_mrr@10": 0.13534523809523813,
+      "eval_val_expert_ortopedi_s44_cosine_map@100": 0.14348926406880239
+    },
+    {
+      "adim": 19,
+      "eval_val_expert_ortopedi_s44_cosine_accuracy@10": 0.2833333333333333,
+      "eval_val_expert_ortopedi_s44_cosine_precision@10": 0.02833333333333334,
+      "eval_val_expert_ortopedi_s44_cosine_recall@10": 0.2833333333333333,
+      "eval_val_expert_ortopedi_s44_cosine_ndcg@10": 0.200319142397265,
+      "eval_val_expert_ortopedi_s44_cosine_mrr@10": 0.17468783068783073,
+      "eval_val_expert_ortopedi_s44_cosine_map@100": 0.18396054657694796,
+      "eval_runtime": 9.118,
+      "eval_samples_per_second": 0.0,
+      "eval_steps_per_second": 0.0,
+      "epoch": 0.30158730158730157
+    },
+    {
+      "adim": 38,
+      "eval_val_expert_ortopedi_s44_cosine_accuracy@10": 0.29333333333333333,
+      "eval_val_expert_ortopedi_s44_cosine_precision@10": 0.029333333333333336,
+      "eval_val_expert_ortopedi_s44_cosine_recall@10": 0.29333333333333333,
+      "eval_val_expert_ortopedi_s44_cosine_ndcg@10": 0.22198622446167893,
+      "eval_val_expert_ortopedi_s44_cosine_mrr@10": 0.2000582010582011,
+      "eval_val_expert_ortopedi_s44_cosine_map@100": 0.2091113715513617,
+      "eval_runtime": 8.4654,
+      "eval_samples_per_second": 0.0,
+      "eval_steps_per_second": 0.0,
+      "epoch": 0.6031746031746031
+    },
+    {
+      "adim": 57,
+      "eval_val_expert_ortopedi_s44_cosine_accuracy@10": 0.3,
+      "eval_val_expert_ortopedi_s44_cosine_precision@10": 0.03,
+      "eval_val_expert_ortopedi_s44_cosine_recall@10": 0.3,
+      "eval_val_expert_ortopedi_s44_cosine_ndcg@10": 0.22761181211971585,
+      "eval_val_expert_ortopedi_s44_cosine_mrr@10": 0.20500264550264558,
+      "eval_val_expert_ortopedi_s44_cosine_map@100": 0.21544279124792667,
+      "eval_runtime": 9.0402,
+      "eval_samples_per_second": 0.0,
+      "eval_steps_per_second": 0.0,
+      "epoch": 0.9047619047619048
+    },
+    {
+      "adim": 76,
+      "eval_val_expert_ortopedi_s44_cosine_accuracy@10": 0.3233333333333333,
+      "eval_val_expert_ortopedi_s44_cosine_precision@10": 0.03233333333333333,
+      "eval_val_expert_ortopedi_s44_cosine_recall@10": 0.3233333333333333,
+      "eval_val_expert_ortopedi_s44_cosine_ndcg@10": 0.22935396927814963,
+      "eval_val_expert_ortopedi_s44_cosine_mrr@10": 0.2008968253968255,
+      "eval_val_expert_ortopedi_s44_cosine_map@100": 0.21067615589225644,
+      "eval_runtime": 8.9509,
+      "eval_samples_per_second": 0.0,
+      "eval_steps_per_second": 0.0,
+      "epoch": 1.2063492063492063
+    },
+    {
+      "adim": 95,
+      "eval_val_expert_ortopedi_s44_cosine_accuracy@10": 0.3,
+      "eval_val_expert_ortopedi_s44_cosine_precision@10": 0.03,
+      "eval_val_expert_ortopedi_s44_cosine_recall@10": 0.3,
+      "eval_val_expert_ortopedi_s44_cosine_ndcg@10": 0.22476545800434564,
+      "eval_val_expert_ortopedi_s44_cosine_mrr@10": 0.20161243386243394,
+      "eval_val_expert_ortopedi_s44_cosine_map@100": 0.21229531186314518,
+      "eval_runtime": 8.8989,
+      "eval_samples_per_second": 0.0,
+      "eval_steps_per_second": 0.0,
+      "epoch": 1.507936507936508
+    },
+    {
+      "adim": 114,
+      "eval_val_expert_ortopedi_s44_cosine_accuracy@10": 0.32,
+      "eval_val_expert_ortopedi_s44_cosine_precision@10": 0.032,
+      "eval_val_expert_ortopedi_s44_cosine_recall@10": 0.32,
+      "eval_val_expert_ortopedi_s44_cosine_ndcg@10": 0.23207178363395858,
+      "eval_val_expert_ortopedi_s44_cosine_mrr@10": 0.20521560846560852,
+      "eval_val_expert_ortopedi_s44_cosine_map@100": 0.21477400926692874,
+      "eval_runtime": 8.9869,
+      "eval_samples_per_second": 0.0,
+      "eval_steps_per_second": 0.0,
+      "epoch": 1.8095238095238095
+    },
+    {
+      "adim": 133,
+      "eval_val_expert_ortopedi_s44_cosine_accuracy@10": 0.31,
+      "eval_val_expert_ortopedi_s44_cosine_precision@10": 0.031000000000000003,
+      "eval_val_expert_ortopedi_s44_cosine_recall@10": 0.31,
+      "eval_val_expert_ortopedi_s44_cosine_ndcg@10": 0.22990436615399668,
+      "eval_val_expert_ortopedi_s44_cosine_mrr@10": 0.20540079365079375,
+      "eval_val_expert_ortopedi_s44_cosine_map@100": 0.21448471698819196,
+      "eval_runtime": 8.885,
+      "eval_samples_per_second": 0.0,
+      "eval_steps_per_second": 0.0,
+      "epoch": 2.111111111111111
+    },
+    {
+      "adim": 152,
+      "eval_val_expert_ortopedi_s44_cosine_accuracy@10": 0.30666666666666664,
+      "eval_val_expert_ortopedi_s44_cosine_precision@10": 0.030666666666666672,
+      "eval_val_expert_ortopedi_s44_cosine_recall@10": 0.30666666666666664,
+      "eval_val_expert_ortopedi_s44_cosine_ndcg@10": 0.23007330909716397,
+      "eval_val_expert_ortopedi_s44_cosine_mrr@10": 0.20662433862433865,
+      "eval_val_expert_ortopedi_s44_cosine_map@100": 0.2158652695749807,
+      "eval_runtime": 8.9112,
+      "eval_samples_per_second": 0.0,
+      "eval_steps_per_second": 0.0,
+      "epoch": 2.4126984126984126
+    },
+    {
+      "adim": 171,
+      "eval_val_expert_ortopedi_s44_cosine_accuracy@10": 0.29333333333333333,
+      "eval_val_expert_ortopedi_s44_cosine_precision@10": 0.029333333333333336,
+      "eval_val_expert_ortopedi_s44_cosine_recall@10": 0.29333333333333333,
+      "eval_val_expert_ortopedi_s44_cosine_ndcg@10": 0.224717743766426,
+      "eval_val_expert_ortopedi_s44_cosine_mrr@10": 0.20378174603174604,
+      "eval_val_expert_ortopedi_s44_cosine_map@100": 0.21373654302894873,
+      "eval_runtime": 8.8569,
+      "eval_samples_per_second": 0.0,
+      "eval_steps_per_second": 0.0,
+      "epoch": 2.7142857142857144
+    },
+    {
+      "adim": 189,
+      "eval_val_expert_ortopedi_s44_cosine_accuracy@10": 0.29333333333333333,
+      "eval_val_expert_ortopedi_s44_cosine_precision@10": 0.029333333333333336,
+      "eval_val_expert_ortopedi_s44_cosine_recall@10": 0.29333333333333333,
+      "eval_val_expert_ortopedi_s44_cosine_ndcg@10": 0.22584884123909976,
+      "eval_val_expert_ortopedi_s44_cosine_mrr@10": 0.2051044973544974,
+      "eval_val_expert_ortopedi_s44_cosine_map@100": 0.21520387941510932,
+      "eval_runtime": 8.8883,
+      "eval_samples_per_second": 0.0,
+      "eval_steps_per_second": 0.0,
+      "epoch": 3.0
+    }
+  ],
+  "adim0_ndcg@10": 0.15640750507494283,
+  "son_adim_ndcg@10": 0.22584884123909976,
+  "en_iyi_adim": 114,
+  "en_iyi_ndcg@10": 0.23207178363395858,
+  "kazanc_ndcg@10": 0.0757,
+  "adim0_en_iyi_olurdu": false,
+  "checkpoint_kurali": "yalniz egitilmis adimlar (>0)",
+  "en_iyi_val": {
+    "val_expert_ortopedi_s44_cosine_accuracy@10": 0.31666666666666665,
+    "val_expert_ortopedi_s44_cosine_precision@10": 0.03166666666666667,
+    "val_expert_ortopedi_s44_cosine_recall@10": 0.31666666666666665,
+    "val_expert_ortopedi_s44_cosine_ndcg@10": 0.2310634196466322,
+    "val_expert_ortopedi_s44_cosine_mrr@10": 0.20482936507936514,
+    "val_expert_ortopedi_s44_cosine_map@100": 0.2145892432255294
+  },
+  "en_iyi_kosinus": {
+    "pozitif_cos": {
+      "ort": 0.4484062194824219,
+      "std": 0.12178921699523926,
+      "p5": 0.2722686529159546,
+      "medyan": 0.4355338215827942,
+      "p95": 0.6663385033607483
+    },
+    "negatif_cos": {
+      "ort": NaN
+    },
+    "negatif_cos>1-margin": NaN,
+    "poz>neg dogruluk": NaN
+  },
+  "ortam": {
+    "torch": "2.14.1+cu130",
+    "sentence_transformers": "5.5.1",
+    "transformers": "5.5.4"
+  }
+}

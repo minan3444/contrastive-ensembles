@@ -1,0 +1,10 @@
+{
+  "val": {
+    "n": 10000,
+    "sha256": "da68904cbf62354cb5458f5c3ee5fb35bb2c418eb8a15ca4d1a0713aa4f9925b"
+  },
+  "test": {
+    "n": 10000,
+    "sha256": "e29397401dc01acb3bc00e0394bb1586e96a87118eeadbcbf9b16ff7efb51936"
+  }
+}

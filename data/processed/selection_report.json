@@ -1,0 +1,226 @@
+{
+  "kalite_filtresi": {
+    "sorgu_kurallari_benzersiz_soru": {
+      "sorgu_kelime_sayisi": 60,
+      "sorgu_tekrar_dongusu": 66,
+      "sorgu_harf_orani": 388,
+      "sorgu_url": 94
+    },
+    "pasaj_kurallari_satir": {
+      "pos_text_kelime_sayisi": 486,
+      "pos_text_tekrar_dongusu": 9180,
+      "pos_text_url": 15773,
+      "neg_text_kelime_sayisi": 705,
+      "neg_text_tekrar_dongusu": 29475,
+      "neg_text_url": 19985
+    },
+    "havuz": {
+      "train": {
+        "satir_once": 643727,
+        "satir_sonra": 591813,
+        "soru_once": 202760,
+        "soru_sonra": 195186,
+        "kuraldan_tamamen_elenen_soru": 7574
+      },
+      "val": {
+        "satir_once": 92365,
+        "satir_sonra": 85082,
+        "soru_once": 28966,
+        "soru_sonra": 27908,
+        "kuraldan_tamamen_elenen_soru": 1058
+      },
+      "test": {
+        "satir_once": 184005,
+        "satir_sonra": 169063,
+        "soru_once": 57931,
+        "soru_sonra": 55714,
+        "kuraldan_tamamen_elenen_soru": 2217
+      }
+    }
+  },
+  "sablon_siniri": {
+    "train": 375,
+    "val": 45,
+    "test": 75
+  },
+  "etiket_sayilari": {
+    "train": {
+      "havuz_soru": 195186,
+      "durum": {
+        "single": 26039,
+        "none": 167631,
+        "excluded": 1423,
+        "multi": 93
+      },
+      "tek_konu": {
+        "yemek_beslenme": 8895,
+        "cografya_seyahat": 13774,
+        "teknoloji": 3370
+      }
+    },
+    "val": {
+      "havuz_soru": 27908,
+      "durum": {
+        "single": 3672,
+        "none": 24022,
+        "excluded": 207,
+        "multi": 7
+      },
+      "tek_konu": {
+        "yemek_beslenme": 1268,
+        "teknoloji": 492,
+        "cografya_seyahat": 1912
+      }
+    },
+    "test": {
+      "havuz_soru": 55714,
+      "durum": {
+        "none": 47736,
+        "single": 7571,
+        "excluded": 386,
+        "multi": 21
+      },
+      "tek_konu": {
+        "teknoloji": 963,
+        "cografya_seyahat": 3999,
+        "yemek_beslenme": 2609
+      }
+    }
+  },
+  "coklu_eslesme": {
+    "train": {
+      "cografya_seyahat+yemek_beslenme": 62,
+      "cografya_seyahat+teknoloji": 18,
+      "teknoloji+yemek_beslenme": 13
+    },
+    "val": {
+      "cografya_seyahat+yemek_beslenme": 5,
+      "cografya_seyahat+teknoloji": 2
+    },
+    "test": {
+      "cografya_seyahat+yemek_beslenme": 14,
+      "cografya_seyahat+teknoloji": 4,
+      "teknoloji+yemek_beslenme": 3
+    }
+  },
+  "secim": {
+    "train/teknoloji": {
+      "aday": 3370,
+      "taranan": 2511,
+      "pasaj_cakismasi_ile_elenen": 0,
+      "ilk_satir_cakisti_baska_satir_alindi": 0,
+      "sablon_secilen": 375,
+      "sablon_siniri_ile_atlanan": 11,
+      "secilen": 2500
+    },
+    "train/yemek_beslenme": {
+      "aday": 8895,
+      "taranan": 2587,
+      "pasaj_cakismasi_ile_elenen": 0,
+      "ilk_satir_cakisti_baska_satir_alindi": 0,
+      "sablon_secilen": 375,
+      "sablon_siniri_ile_atlanan": 87,
+      "secilen": 2500
+    },
+    "train/cografya_seyahat": {
+      "aday": 13774,
+      "taranan": 3404,
+      "pasaj_cakismasi_ile_elenen": 0,
+      "ilk_satir_cakisti_baska_satir_alindi": 0,
+      "sablon_secilen": 375,
+      "sablon_siniri_ile_atlanan": 904,
+      "secilen": 2500
+    },
+    "test/teknoloji": {
+      "aday": 963,
+      "taranan": 554,
+      "pasaj_cakismasi_ile_elenen": 54,
+      "ilk_satir_cakisti_baska_satir_alindi": 79,
+      "sablon_secilen": 68,
+      "sablon_siniri_ile_atlanan": 0,
+      "secilen": 500
+    },
+    "test/yemek_beslenme": {
+      "aday": 2609,
+      "taranan": 572,
+      "pasaj_cakismasi_ile_elenen": 47,
+      "ilk_satir_cakisti_baska_satir_alindi": 77,
+      "sablon_secilen": 75,
+      "sablon_siniri_ile_atlanan": 25,
+      "secilen": 500
+    },
+    "test/cografya_seyahat": {
+      "aday": 3999,
+      "taranan": 756,
+      "pasaj_cakismasi_ile_elenen": 34,
+      "ilk_satir_cakisti_baska_satir_alindi": 63,
+      "sablon_secilen": 75,
+      "sablon_siniri_ile_atlanan": 222,
+      "secilen": 500
+    },
+    "val/teknoloji": {
+      "aday": 492,
+      "taranan": 341,
+      "pasaj_cakismasi_ile_elenen": 41,
+      "ilk_satir_cakisti_baska_satir_alindi": 51,
+      "sablon_secilen": 44,
+      "sablon_siniri_ile_atlanan": 0,
+      "secilen": 300
+    },
+    "val/yemek_beslenme": {
+      "aday": 1268,
+      "taranan": 362,
+      "pasaj_cakismasi_ile_elenen": 44,
+      "ilk_satir_cakisti_baska_satir_alindi": 68,
+      "sablon_secilen": 45,
+      "sablon_siniri_ile_atlanan": 18,
+      "secilen": 300
+    },
+    "val/cografya_seyahat": {
+      "aday": 1912,
+      "taranan": 465,
+      "pasaj_cakismasi_ile_elenen": 37,
+      "ilk_satir_cakisti_baska_satir_alindi": 61,
+      "sablon_secilen": 45,
+      "sablon_siniri_ile_atlanan": 128,
+      "secilen": 300
+    }
+  },
+  "train_ilk_eslesen_kelime_payi": {
+    "teknoloji": {
+      "bilgisayar": 0.15,
+      "excel": 0.07,
+      "yazılım": 0.057,
+      "telefon": 0.056
+    },
+    "yemek_beslenme": {
+      "kalori": 0.15,
+      "pişir": 0.14,
+      "gıda": 0.092,
+      "yumurta": 0.069
+    },
+    "cografya_seyahat": {
+      "ilçe": 0.143,
+      "hava\\ durumu": 0.124,
+      "nüfus": 0.115,
+      "şehir": 0.06
+    }
+  },
+  "son_sayilar": {
+    "train": {
+      "teknoloji": 2500,
+      "yemek_beslenme": 2500,
+      "cografya_seyahat": 2500
+    },
+    "test": {
+      "teknoloji": 500,
+      "yemek_beslenme": 500,
+      "cografya_seyahat": 500
+    },
+    "val": {
+      "teknoloji": 300,
+      "yemek_beslenme": 300,
+      "cografya_seyahat": 300
+    }
+  }
+}

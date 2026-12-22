@@ -1,0 +1,302 @@
+{
+  "model_adi": "expert_uroloji_s44",
+  "tohum": 44,
+  "mod": "full",
+  "veri": "expert_uroloji",
+  "val_konusu": "uroloji",
+  "loss": "mnrl",
+  "lr": 2e-05,
+  "hardneg": true,
+  "subset": null,
+  "n_benzersiz_soru": 2000,
+  "epoch": 3,
+  "batch_size": 32,
+  "n_soru": 2000,
+  "n_ornek": 2000,
+  "toplam_adim": 189,
+  "eval_adimi": 19,
+  "margin": null,
+  "mnrl_scale": 20,
+  "baz_model": "ytu-ce-cosmos/modernbert-tr-embed",
+  "revizyon": "855820e0079102805908d60d32cd9fd59c970b80",
+  "query_prompt": "Instruct: Given a web search query, retrieve relevant passages that answer the query\nQuery:",
+  "aday_kumesi": "adim 0 + duzenli adimlar + son adim",
+  "degerlendirme_suresi_sn": 21.0,
+  "adim0_val": {
+    "val_expert_uroloji_s44_cosine_accuracy@10": 0.29333333333333333,
+    "val_expert_uroloji_s44_cosine_precision@10": 0.029333333333333336,
+    "val_expert_uroloji_s44_cosine_recall@10": 0.29333333333333333,
+    "val_expert_uroloji_s44_cosine_ndcg@10": 0.22315346583162626,
+    "val_expert_uroloji_s44_cosine_mrr@10": 0.20085846560846568,
+    "val_expert_uroloji_s44_cosine_map@100": 0.20795226336867972
+  },
+  "adim0_kosinus": {
+    "pozitif_cos": {
+      "ort": 0.749483585357666,
+      "std": 0.07765266299247742,
+      "p5": 0.6226508021354675,
+      "medyan": 0.7447431087493896,
+      "p95": 0.872480034828186
+    },
+    "negatif_cos": {
+      "ort": NaN
+    },
+    "negatif_cos>1-margin": NaN,
+    "poz>neg dogruluk": NaN
+  },
+  "egitim_suresi_sn": 230.5,
+  "devam_edildi": false,
+  "adim_sayisi": 189,
+  "adim_suresi_sn": 1.22,
+  "gpu_bellek_tepe_GB": 18.13,
+  "gpu": "NVIDIA A100-SXM4-80GB",
+  "loss_egrisi": [
+    {
+      "adim": 10,
+      "loss": 2.9310066223144533
+    },
+    {
+      "adim": 20,
+      "loss": 2.568129539489746
+    },
+    {
+      "adim": 30,
+      "loss": 2.3566650390625
+    },
+    {
+      "adim": 40,
+      "loss": 2.1196537017822266
+    },
+    {
+      "adim": 50,
+      "loss": 1.9828521728515625
+    },
+    {
+      "adim": 60,
+      "loss": 1.8471426010131835
+    },
+    {
+      "adim": 70,
+      "loss": 1.6082387924194337
+    },
+    {
+      "adim": 80,
+      "loss": 1.3730741500854493
+    },
+    {
+      "adim": 90,
+      "loss": 1.4319575309753418
+    },
+    {
+      "adim": 100,
+      "loss": 1.1949240684509277
+    },
+    {
+      "adim": 110,
+      "loss": 1.3404050827026368
+    },
+    {
+      "adim": 120,
+      "loss": 1.2981444358825684
+    },
+    {
+      "adim": 130,
+      "loss": 1.192238998413086
+    },
+    {
+      "adim": 140,
+      "loss": 0.9432132720947266
+    },
+    {
+      "adim": 150,
+      "loss": 0.9705520629882812
+    },
+    {
+      "adim": 160,
+      "loss": 0.9495800018310547
+    },
+    {
+      "adim": 170,
+      "loss": 0.8817884445190429
+    },
+    {
+      "adim": 180,
+      "loss": 0.9729878425598144
+    }
+  ],
+  "val_gecmisi": [
+    {
+      "adim": 0,
+      "eval_val_expert_uroloji_s44_cosine_accuracy@10": 0.29333333333333333,
+      "eval_val_expert_uroloji_s44_cosine_precision@10": 0.029333333333333336,
+      "eval_val_expert_uroloji_s44_cosine_recall@10": 0.29333333333333333,
+      "eval_val_expert_uroloji_s44_cosine_ndcg@10": 0.22315346583162626,
+      "eval_val_expert_uroloji_s44_cosine_mrr@10": 0.20085846560846568,
+      "eval_val_expert_uroloji_s44_cosine_map@100": 0.20795226336867972
+    },
+    {
+      "adim": 19,
+      "eval_val_expert_uroloji_s44_cosine_accuracy@10": 0.3433333333333333,
+      "eval_val_expert_uroloji_s44_cosine_precision@10": 0.034333333333333334,
+      "eval_val_expert_uroloji_s44_cosine_recall@10": 0.3433333333333333,
+      "eval_val_expert_uroloji_s44_cosine_ndcg@10": 0.26486320064325125,
+      "eval_val_expert_uroloji_s44_cosine_mrr@10": 0.23999735449735454,
+      "eval_val_expert_uroloji_s44_cosine_map@100": 0.24877747094958097,
+      "eval_runtime": 8.9375,
+      "eval_samples_per_second": 0.0,
+      "eval_steps_per_second": 0.0,
+      "epoch": 0.30158730158730157
+    },
+    {
+      "adim": 38,
+      "eval_val_expert_uroloji_s44_cosine_accuracy@10": 0.36,
+      "eval_val_expert_uroloji_s44_cosine_precision@10": 0.036000000000000004,
+      "eval_val_expert_uroloji_s44_cosine_recall@10": 0.36,
+      "eval_val_expert_uroloji_s44_cosine_ndcg@10": 0.2623694575906786,
+      "eval_val_expert_uroloji_s44_cosine_mrr@10": 0.23214153439153445,
+      "eval_val_expert_uroloji_s44_cosine_map@100": 0.24178643736594205,
+      "eval_runtime": 8.638,
+      "eval_samples_per_second": 0.0,
+      "eval_steps_per_second": 0.0,
+      "epoch": 0.6031746031746031
+    },
+    {
+      "adim": 57,
+      "eval_val_expert_uroloji_s44_cosine_accuracy@10": 0.38333333333333336,
+      "eval_val_expert_uroloji_s44_cosine_precision@10": 0.03833333333333333,
+      "eval_val_expert_uroloji_s44_cosine_recall@10": 0.38333333333333336,
+      "eval_val_expert_uroloji_s44_cosine_ndcg@10": 0.2742856976588237,
+      "eval_val_expert_uroloji_s44_cosine_mrr@10": 0.24079232804232822,
+      "eval_val_expert_uroloji_s44_cosine_map@100": 0.2516435224308041,
+      "eval_runtime": 8.8475,
+      "eval_samples_per_second": 0.0,
+      "eval_steps_per_second": 0.0,
+      "epoch": 0.9047619047619048
+    },
+    {
+      "adim": 76,
+      "eval_val_expert_uroloji_s44_cosine_accuracy@10": 0.38333333333333336,
+      "eval_val_expert_uroloji_s44_cosine_precision@10": 0.03833333333333333,
+      "eval_val_expert_uroloji_s44_cosine_recall@10": 0.38333333333333336,
+      "eval_val_expert_uroloji_s44_cosine_ndcg@10": 0.275300681249834,
+      "eval_val_expert_uroloji_s44_cosine_mrr@10": 0.2418597883597885,
+      "eval_val_expert_uroloji_s44_cosine_map@100": 0.25328412222925245,
+      "eval_runtime": 8.694,
+      "eval_samples_per_second": 0.0,
+      "eval_steps_per_second": 0.0,
+      "epoch": 1.2063492063492063
+    },
+    {
+      "adim": 95,
+      "eval_val_expert_uroloji_s44_cosine_accuracy@10": 0.39,
+      "eval_val_expert_uroloji_s44_cosine_precision@10": 0.039,
+      "eval_val_expert_uroloji_s44_cosine_recall@10": 0.39,
+      "eval_val_expert_uroloji_s44_cosine_ndcg@10": 0.28695621002493854,
+      "eval_val_expert_uroloji_s44_cosine_mrr@10": 0.25522354497354505,
+      "eval_val_expert_uroloji_s44_cosine_map@100": 0.2674427588913657,
+      "eval_runtime": 8.8862,
+      "eval_samples_per_second": 0.0,
+      "eval_steps_per_second": 0.0,
+      "epoch": 1.507936507936508
+    },
+    {
+      "adim": 114,
+      "eval_val_expert_uroloji_s44_cosine_accuracy@10": 0.3933333333333333,
+      "eval_val_expert_uroloji_s44_cosine_precision@10": 0.03933333333333334,
+      "eval_val_expert_uroloji_s44_cosine_recall@10": 0.3933333333333333,
+      "eval_val_expert_uroloji_s44_cosine_ndcg@10": 0.27642260188020046,
+      "eval_val_expert_uroloji_s44_cosine_mrr@10": 0.2402235449735451,
+      "eval_val_expert_uroloji_s44_cosine_map@100": 0.2505543321488701,
+      "eval_runtime": 8.7908,
+      "eval_samples_per_second": 0.0,
+      "eval_steps_per_second": 0.0,
+      "epoch": 1.8095238095238095
+    },
+    {
+      "adim": 133,
+      "eval_val_expert_uroloji_s44_cosine_accuracy@10": 0.3933333333333333,
+      "eval_val_expert_uroloji_s44_cosine_precision@10": 0.03933333333333334,
+      "eval_val_expert_uroloji_s44_cosine_recall@10": 0.3933333333333333,
+      "eval_val_expert_uroloji_s44_cosine_ndcg@10": 0.2819217400030758,
+      "eval_val_expert_uroloji_s44_cosine_mrr@10": 0.24706349206349212,
+      "eval_val_expert_uroloji_s44_cosine_map@100": 0.25765940117400354,
+      "eval_runtime": 9.0218,
+      "eval_samples_per_second": 0.0,
+      "eval_steps_per_second": 0.0,
+      "epoch": 2.111111111111111
+    },
+    {
+      "adim": 152,
+      "eval_val_expert_uroloji_s44_cosine_accuracy@10": 0.4,
+      "eval_val_expert_uroloji_s44_cosine_precision@10": 0.04000000000000001,
+      "eval_val_expert_uroloji_s44_cosine_recall@10": 0.4,
+      "eval_val_expert_uroloji_s44_cosine_ndcg@10": 0.28316355788892233,
+      "eval_val_expert_uroloji_s44_cosine_mrr@10": 0.2467156084656085,
+      "eval_val_expert_uroloji_s44_cosine_map@100": 0.2564340744591629,
+      "eval_runtime": 8.967,
+      "eval_samples_per_second": 0.0,
+      "eval_steps_per_second": 0.0,
+      "epoch": 2.4126984126984126
+    },
+    {
+      "adim": 171,
+      "eval_val_expert_uroloji_s44_cosine_accuracy@10": 0.4,
+      "eval_val_expert_uroloji_s44_cosine_precision@10": 0.04000000000000001,
+      "eval_val_expert_uroloji_s44_cosine_recall@10": 0.4,
+      "eval_val_expert_uroloji_s44_cosine_ndcg@10": 0.2847824340147747,
+      "eval_val_expert_uroloji_s44_cosine_mrr@10": 0.24890608465608471,
+      "eval_val_expert_uroloji_s44_cosine_map@100": 0.25911062931537543,
+      "eval_runtime": 8.9936,
+      "eval_samples_per_second": 0.0,
+      "eval_steps_per_second": 0.0,
+      "epoch": 2.7142857142857144
+    },
+    {
+      "adim": 189,
+      "eval_val_expert_uroloji_s44_cosine_accuracy@10": 0.39666666666666667,
+      "eval_val_expert_uroloji_s44_cosine_precision@10": 0.039666666666666676,
+      "eval_val_expert_uroloji_s44_cosine_recall@10": 0.39666666666666667,
+      "eval_val_expert_uroloji_s44_cosine_ndcg@10": 0.2853155171630403,
+      "eval_val_expert_uroloji_s44_cosine_mrr@10": 0.2505529100529101,
+      "eval_val_expert_uroloji_s44_cosine_map@100": 0.26116356879777847,
+      "eval_runtime": 8.988,
+      "eval_samples_per_second": 0.0,
+      "eval_steps_per_second": 0.0,
+      "epoch": 3.0
+    }
+  ],
+  "adim0_ndcg@10": 0.22315346583162626,
+  "son_adim_ndcg@10": 0.2853155171630403,
+  "en_iyi_adim": 95,
+  "en_iyi_ndcg@10": 0.28695621002493854,
+  "kazanc_ndcg@10": 0.0638,
+  "adim0_en_iyi_olurdu": false,
+  "checkpoint_kurali": "yalniz egitilmis adimlar (>0)",
+  "en_iyi_val": {
+    "val_expert_uroloji_s44_cosine_accuracy@10": 0.3933333333333333,
+    "val_expert_uroloji_s44_cosine_precision@10": 0.03933333333333334,
+    "val_expert_uroloji_s44_cosine_recall@10": 0.3933333333333333,
+    "val_expert_uroloji_s44_cosine_ndcg@10": 0.2879664451749011,
+    "val_expert_uroloji_s44_cosine_mrr@10": 0.2556693121693122,
+    "val_expert_uroloji_s44_cosine_map@100": 0.2675841677045049
+  },
+  "en_iyi_kosinus": {
+    "pozitif_cos": {
+      "ort": 0.5050950050354004,
+      "std": 0.12443934381008148,
+      "p5": 0.3148171305656433,
+      "medyan": 0.5064579248428345,
+      "p95": 0.7110106945037842
+    },
+    "negatif_cos": {
+      "ort": NaN
+    },
+    "negatif_cos>1-margin": NaN,
+    "poz>neg dogruluk": NaN
+  },
+  "ortam": {
+    "torch": "2.14.1+cu130",
+    "sentence_transformers": "5.5.1",
+    "transformers": "5.5.4"
+  }
+}

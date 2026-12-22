@@ -1,0 +1,116 @@
+# Tüm sayılar ve seed'ler burada. Kod içine sabit sayı yazılmaz.
+seed: 42
+
+paths:
+  raw_dir: data/raw
+  processed_dir: data/processed
+  models_dir: models
+
+data:
+  dataset_id: newmindai/ms-marco-turkish-triplets
+  dataset_revision: 9aa65a04726340ce63be1624588dfe23187b2aea
+  columns: [query_text, pos_text, neg_text]
+  # Sorgu düzeyinde havuz bölmesi (etiketlemeden ÖNCE). Toplam 1.0 olmalı.
+  pool_fractions: {train: 0.70, val: 0.10, test: 0.20}
+  # Son kümeler (konu başına soru sayısı)
+  n_train: 2500
+  n_val: 300
+  n_test: 500
+  topics: [teknoloji, yemek_beslenme, cografya_seyahat]
+
+# Aşama 1 ölçümü için: pasaj çakışma tanısında kullanılan vekil train boyutu
+diagnostics:
+  proxy_train_queries: 7500
+
+# Çeviri/metin kalite filtresi: yalnızca metne bakan kural. Eşikler train havuzundaki
+# dağılıma bakılarak seçildi; aynı kural train, val ve test'e uygulanır.
+quality:
+  query_min_words: 2
+  query_max_words: 25
+  query_min_unique_ratio: 0.6     # >= 4 kelimelik sorgulara uygulanır (tekrar eden çeviri döngüleri)
+  query_min_alpha_ratio: 0.8      # harf+boşluk oranı (boşluk doldurma "____", sayı ağırlıklı sorgular)
+  passage_min_words: 8
+  passage_max_words: 150
+  passage_min_unique_ratio: 0.5
+  drop_urls: true
+
+# Şablon sınırı: bir konuda tek bir kalıbın payı, o kümenin kotasının en fazla bu oranı olur.
+# Aynı kural train, val ve test'e uygulanır (kota * oran, aşağı yuvarlanır).
+template_cap:
+  max_share: 0.15
+  keyword:               # normalize edilmiş kelime başı eşleşmesi
+    cografya_seyahat: ilçe
+    yemek_beslenme: kalori
+    teknoloji: bilgisayar
+
+# Etiket/çeviri doğruluğunu elle kontrol için örnek (test'ten ÖRNEK ALINMAZ)
+manual_check:
+  per_topic: 50
+  splits: [train, val]
+  seed: 42
+  out_file: etiket_kontrol_ornegi.md
+
+model:
+  id: ytu-ce-cosmos/modernbert-tr-embed
+  revision: 855820e0079102805908d60d32cd9fd59c970b80
+  # Modelin prompt'u "...Query:{text}" yer tutucusu içerir; sentence-transformers bunu biçimlendirmez, öne ekler.
+  # Bu yüzden şablon açıkça yazıldı: önek + soru. Tüm modellerde, eğitimde ve ölçümde aynı.
+  query_prompt: "Instruct: Given a web search query, retrieve relevant passages that answer the query\nQuery:"
+  max_seq_length: 256          # tüm modellerde ve değerlendirmede aynı
+
+eval:
+  k: 10
+  batch_size: 64
+  results_dir: results
+
+# Çeldirici pasajlar: değerlendirme havuzuna eklenir. Bir kez üretilir, dosyaya yazılır ve
+# TÜM modellerde (baseline, uzmanlar, genel, ensemble) aynı dosya kullanılır.
+distractors:
+  n_per_split: 10000
+  seed: 42
+  splits: [val, test]        # test için yalnız havuz kurulur, sonucu ölçülmez
+  hash_file: distractors_report.json
+
+# Eğitim: beş model (3 uzman, genel, kontrol), hepsi aynı ayarlarla
+train:
+  lr: 2.0e-5
+  batch_size: 32
+  epochs: 3
+  warmup_ratio: 0.1
+  weight_decay: 0.0
+  margin: 0.5                # ContrastiveLoss, kosinüs mesafesi
+  bf16: true
+  loss: contrastive          # kazanan ayar tanı sonucundan sonra buraya yazılır (contrastive | mnrl)
+  mnrl_scale: 20.0
+  eval_points: 10            # her eğitimde yaklaşık 10 validation değerlendirmesi (adım 0 ve son adım ayrıca aday)
+  save_total_limit: 2
+  control:                   # karışık konulu, uzman boyutunda kontrol modeli
+    n_queries: 2500
+    seed: 42
+  trial_topic: teknoloji     # deneme eğitimi: bu uzmanın verisi, 1 epoch
+  trial_epochs: 1
+
+# Çeldirici yeniden kurma kuralı (sonuç görülmeden belirlendi): baseline val nDCG@10 bu eşiğe eşit
+# veya üstündeyse çeldiriciler aynı üç konudan yeniden kurulur ve baseline tekrar ölçülür.
+distractor_rebuild:
+  trigger_baseline_val_ndcg_at_least: 0.97
+
+# TANI DENEMESİ ve KABUL KURALI — denemeler çalıştırılmadan ÖNCE yazıldı, sonradan değiştirilmez.
+# İlk deneme (ContrastiveLoss, lr 2e-5, 1 epoch, teknoloji): val nDCG@10 0,9450 -> 0,9002 (düştü).
+diagnostic:
+  primary_topic: teknoloji          # adaylar bu uzmanın verisiyle ve bu konunun val soruları ile denenir
+  confirm_topic: yemek_beslenme     # kazanan ayar burada da doğrulanır
+  # Seçim ölçütü: validation nDCG@10 (o konunun val soruları, 11.786 pasajlık ortak havuz).
+  # Aday kümesi: adım 0 (eğitimsiz), düzenli değerlendirme adımları ve SON adım.
+  min_gain_ndcg: 0.01               # "baseline'ı en az 1-2 puan geçmeli": alt sınır 1 puan kabul kuralı
+  strong_gain_ndcg: 0.02            # 2 puan ve üstü "güçlü" olarak raporlanır; 1-2 arası "zayıf"
+  # Kabul: en iyi adım > 0 VE (en iyi nDCG@10 - adım 0 nDCG@10) >= min_gain_ndcg.
+  # Birden çok aday kabul edilirse en yüksek en-iyi nDCG@10'a sahip olan kazanır.
+  # Hiçbir aday kabul edilmezse DURULUR ve kullanıcıya bildirilir; beş modele geçilmez.
+  # Kazanan, confirm_topic uzmanında da aynı kuralla (kazanç >= min_gain_ndcg) doğrulanmalı;
+  # doğrulanmazsa DURULUR ve kullanıcıya bildirilir.
+  # Eşitlikte daha erken adım (adım 0 dahil) korunur. Test'e hiçbir aşamada dokunulmaz.
+  candidates:
+    - {name: diag_contrastive_lr5e-6, loss: contrastive, lr: 5.0e-6}
+    - {name: diag_contrastive_lr1e-6, loss: contrastive, lr: 1.0e-6}
+    - {name: diag_mnrl_lr2e-5, loss: mnrl, lr: 2.0e-5}

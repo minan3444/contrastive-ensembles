@@ -1,0 +1,91 @@
+{
+  "model": "ytu-ce-cosmos/modernbert-tr-embed",
+  "revision": "855820e0079102805908d60d32cd9fd59c970b80",
+  "split": "val",
+  "k": 10,
+  "max_seq_length": 256,
+  "query_prompt": "Instruct: Given a web search query, retrieve relevant passages that answer the query\nQuery:{text}",
+  "havuz": {
+    "soru": 900,
+    "benzersiz_pasaj": 1786,
+    "benzersiz_pozitif": 898,
+    "benzersiz_negatif": 888
+  },
+  "kirpilma": {
+    "pasaj_token_medyan": 66,
+    "pasaj_token_p99": 115,
+    "pasaj_token_max": 133,
+    "pasaj_>max_seq": 0.0,
+    "sorgu(prompt dahil)_token_max": 61
+  },
+  "genel": {
+    "recall": {
+      "mean": 0.9888888888888889,
+      "se": 0.0034960098534508807
+    },
+    "mrr": {
+      "mean": 0.9396512345679012,
+      "se": 0.006533337483075594
+    },
+    "ndcg": {
+      "mean": 0.9519608065809072,
+      "se": 0.005412662503248446
+    },
+    "n_soru": 900
+  },
+  "konu": {
+    "teknoloji": {
+      "recall": {
+        "mean": 0.99,
+        "se": 0.005754160919975785
+      },
+      "mrr": {
+        "mean": 0.9409722222222223,
+        "se": 0.011107844535620191
+      },
+      "ndcg": {
+        "mean": 0.9532374845499045,
+        "se": 0.009156056165382426
+      },
+      "n_soru": 300
+    },
+    "yemek_beslenme": {
+      "recall": {
+        "mean": 0.9933333333333333,
+        "se": 0.004706155586970109
+      },
+      "mrr": {
+        "mean": 0.9279814814814816,
+        "se": 0.012034963422758043
+      },
+      "ndcg": {
+        "mean": 0.9442649525939877,
+        "se": 0.00955987560105218
+      },
+      "n_soru": 300
+    },
+    "cografya_seyahat": {
+      "recall": {
+        "mean": 0.9833333333333333,
+        "se": 0.007403535467669016
+      },
+      "mrr": {
+        "mean": 0.95,
+        "se": 0.010769075931006292
+      },
+      "ndcg": {
+        "mean": 0.9583799825988295,
+        "se": 0.00941776014714205
+      },
+      "n_soru": 300
+    }
+  },
+  "ortam": {
+    "torch": "2.6.0+cpu",
+    "cuda": false,
+    "device": "cpu",
+    "sure_sn": 235.5,
+    "sentence_transformers": "5.5.1",
+    "transformers": "5.5.4"
+  }
+}

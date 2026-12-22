@@ -1,0 +1,50 @@
+{
+  "kural": {
+    "min_gain_ndcg": 0.01,
+    "strong_gain_ndcg": 0.02
+  },
+  "adaylar": [
+    {
+      "ad": "hx_hardest2000_contrastive_lr1e-6",
+      "loss": "contrastive",
+      "lr": 1e-06,
+      "konu": "teknoloji",
+      "adim0": 0.945,
+      "son_adim": 0.9453,
+      "en_iyi_adim": 114,
+      "en_iyi": 0.9501,
+      "kazanc": 0.005,
+      "kabul": false,
+      "guc": "-"
+    },
+    {
+      "ad": "hx_oversample4_contrastive_lr1e-6",
+      "loss": "contrastive",
+      "lr": 1e-06,
+      "konu": "teknoloji",
+      "adim0": 0.945,
+      "son_adim": 0.9452,
+      "en_iyi_adim": 168,
+      "en_iyi": 0.9499,
+      "kazanc": 0.0049,
+      "kabul": false,
+      "guc": "-"
+    },
+    {
+      "ad": "hx_hardest2000_mnrl_lr5e-6",
+      "loss": "mnrl",
+      "lr": 5e-06,
+      "konu": "teknoloji",
+      "adim0": 0.945,
+      "son_adim": 0.9379,
+      "en_iyi_adim": 19,
+      "en_iyi": 0.9468,
+      "kazanc": 0.0018,
+      "kabul": false,
+      "guc": "-"
+    }
+  ],
+  "kazanan": null,
+  "dogrulama": null,
+  "sonuc": "HİÇBİR ADAY KABUL EDİLMEDİ — DURULDU. Kullanıcıya bildirilecek, beş modele geçilmez."
+}

@@ -1,0 +1,302 @@
+{
+  "model_adi": "expert_fiziksel_tip_s42",
+  "tohum": 42,
+  "mod": "full",
+  "veri": "expert_fiziksel_tip",
+  "val_konusu": "fiziksel_tip",
+  "loss": "mnrl",
+  "lr": 2e-05,
+  "hardneg": true,
+  "subset": null,
+  "n_benzersiz_soru": 2000,
+  "epoch": 3,
+  "batch_size": 32,
+  "n_soru": 2000,
+  "n_ornek": 2000,
+  "toplam_adim": 189,
+  "eval_adimi": 19,
+  "margin": null,
+  "mnrl_scale": 20,
+  "baz_model": "ytu-ce-cosmos/modernbert-tr-embed",
+  "revizyon": "855820e0079102805908d60d32cd9fd59c970b80",
+  "query_prompt": "Instruct: Given a web search query, retrieve relevant passages that answer the query\nQuery:",
+  "aday_kumesi": "adim 0 + duzenli adimlar + son adim",
+  "degerlendirme_suresi_sn": 20.9,
+  "adim0_val": {
+    "val_expert_fiziksel_tip_s42_cosine_accuracy@10": 0.19333333333333333,
+    "val_expert_fiziksel_tip_s42_cosine_precision@10": 0.019333333333333334,
+    "val_expert_fiziksel_tip_s42_cosine_recall@10": 0.19333333333333333,
+    "val_expert_fiziksel_tip_s42_cosine_ndcg@10": 0.12950300210669008,
+    "val_expert_fiziksel_tip_s42_cosine_mrr@10": 0.11002116402116405,
+    "val_expert_fiziksel_tip_s42_cosine_map@100": 0.11643275435421345
+  },
+  "adim0_kosinus": {
+    "pozitif_cos": {
+      "ort": 0.7454547882080078,
+      "std": 0.06818818300962448,
+      "p5": 0.6220455765724182,
+      "medyan": 0.7508392333984375,
+      "p95": 0.8462892770767212
+    },
+    "negatif_cos": {
+      "ort": NaN
+    },
+    "negatif_cos>1-margin": NaN,
+    "poz>neg dogruluk": NaN
+  },
+  "egitim_suresi_sn": 245.7,
+  "devam_edildi": false,
+  "adim_sayisi": 189,
+  "adim_suresi_sn": 1.3,
+  "gpu_bellek_tepe_GB": 18.11,
+  "gpu": "NVIDIA A100-SXM4-80GB",
+  "loss_egrisi": [
+    {
+      "adim": 10,
+      "loss": 3.4129318237304687
+    },
+    {
+      "adim": 20,
+      "loss": 2.7582250595092774
+    },
+    {
+      "adim": 30,
+      "loss": 2.3844350814819335
+    },
+    {
+      "adim": 40,
+      "loss": 2.243177032470703
+    },
+    {
+      "adim": 50,
+      "loss": 2.0762092590332033
+    },
+    {
+      "adim": 60,
+      "loss": 2.0121652603149416
+    },
+    {
+      "adim": 70,
+      "loss": 1.5760008811950683
+    },
+    {
+      "adim": 80,
+      "loss": 1.619032096862793
+    },
+    {
+      "adim": 90,
+      "loss": 1.4559107780456544
+    },
+    {
+      "adim": 100,
+      "loss": 1.5201530456542969
+    },
+    {
+      "adim": 110,
+      "loss": 1.4867216110229493
+    },
+    {
+      "adim": 120,
+      "loss": 1.5465678215026855
+    },
+    {
+      "adim": 130,
+      "loss": 1.144490909576416
+    },
+    {
+      "adim": 140,
+      "loss": 1.1009575843811035
+    },
+    {
+      "adim": 150,
+      "loss": 1.0488889694213868
+    },
+    {
+      "adim": 160,
+      "loss": 1.165897750854492
+    },
+    {
+      "adim": 170,
+      "loss": 1.0286759376525878
+    },
+    {
+      "adim": 180,
+      "loss": 1.021743392944336
+    }
+  ],
+  "val_gecmisi": [
+    {
+      "adim": 0,
+      "eval_val_expert_fiziksel_tip_s42_cosine_accuracy@10": 0.19333333333333333,
+      "eval_val_expert_fiziksel_tip_s42_cosine_precision@10": 0.019333333333333334,
+      "eval_val_expert_fiziksel_tip_s42_cosine_recall@10": 0.19333333333333333,
+      "eval_val_expert_fiziksel_tip_s42_cosine_ndcg@10": 0.12950300210669008,
+      "eval_val_expert_fiziksel_tip_s42_cosine_mrr@10": 0.11002116402116405,
+      "eval_val_expert_fiziksel_tip_s42_cosine_map@100": 0.11643275435421345
+    },
+    {
+      "adim": 19,
+      "eval_val_expert_fiziksel_tip_s42_cosine_accuracy@10": 0.3433333333333333,
+      "eval_val_expert_fiziksel_tip_s42_cosine_precision@10": 0.034333333333333334,
+      "eval_val_expert_fiziksel_tip_s42_cosine_recall@10": 0.3433333333333333,
+      "eval_val_expert_fiziksel_tip_s42_cosine_ndcg@10": 0.22796321716197496,
+      "eval_val_expert_fiziksel_tip_s42_cosine_mrr@10": 0.19221031746031747,
+      "eval_val_expert_fiziksel_tip_s42_cosine_map@100": 0.2015211775220693,
+      "eval_runtime": 8.9302,
+      "eval_samples_per_second": 0.0,
+      "eval_steps_per_second": 0.0,
+      "epoch": 0.30158730158730157
+    },
+    {
+      "adim": 38,
+      "eval_val_expert_fiziksel_tip_s42_cosine_accuracy@10": 0.3566666666666667,
+      "eval_val_expert_fiziksel_tip_s42_cosine_precision@10": 0.035666666666666666,
+      "eval_val_expert_fiziksel_tip_s42_cosine_recall@10": 0.3566666666666667,
+      "eval_val_expert_fiziksel_tip_s42_cosine_ndcg@10": 0.24936576168146624,
+      "eval_val_expert_fiziksel_tip_s42_cosine_mrr@10": 0.21622486772486782,
+      "eval_val_expert_fiziksel_tip_s42_cosine_map@100": 0.22615778636307166,
+      "eval_runtime": 8.8159,
+      "eval_samples_per_second": 0.0,
+      "eval_steps_per_second": 0.0,
+      "epoch": 0.6031746031746031
+    },
+    {
+      "adim": 57,
+      "eval_val_expert_fiziksel_tip_s42_cosine_accuracy@10": 0.37666666666666665,
+      "eval_val_expert_fiziksel_tip_s42_cosine_precision@10": 0.03766666666666667,
+      "eval_val_expert_fiziksel_tip_s42_cosine_recall@10": 0.37666666666666665,
+      "eval_val_expert_fiziksel_tip_s42_cosine_ndcg@10": 0.26215670717912093,
+      "eval_val_expert_fiziksel_tip_s42_cosine_mrr@10": 0.22599735449735459,
+      "eval_val_expert_fiziksel_tip_s42_cosine_map@100": 0.23696516597275075,
+      "eval_runtime": 8.7493,
+      "eval_samples_per_second": 0.0,
+      "eval_steps_per_second": 0.0,
+      "epoch": 0.9047619047619048
+    },
+    {
+      "adim": 76,
+      "eval_val_expert_fiziksel_tip_s42_cosine_accuracy@10": 0.4066666666666667,
+      "eval_val_expert_fiziksel_tip_s42_cosine_precision@10": 0.04066666666666667,
+      "eval_val_expert_fiziksel_tip_s42_cosine_recall@10": 0.4066666666666667,
+      "eval_val_expert_fiziksel_tip_s42_cosine_ndcg@10": 0.27466187116213286,
+      "eval_val_expert_fiziksel_tip_s42_cosine_mrr@10": 0.23383597883597892,
+      "eval_val_expert_fiziksel_tip_s42_cosine_map@100": 0.24420453353841973,
+      "eval_runtime": 8.792,
+      "eval_samples_per_second": 0.0,
+      "eval_steps_per_second": 0.0,
+      "epoch": 1.2063492063492063
+    },
+    {
+      "adim": 95,
+      "eval_val_expert_fiziksel_tip_s42_cosine_accuracy@10": 0.4033333333333333,
+      "eval_val_expert_fiziksel_tip_s42_cosine_precision@10": 0.04033333333333334,
+      "eval_val_expert_fiziksel_tip_s42_cosine_recall@10": 0.4033333333333333,
+      "eval_val_expert_fiziksel_tip_s42_cosine_ndcg@10": 0.2747415568357231,
+      "eval_val_expert_fiziksel_tip_s42_cosine_mrr@10": 0.2352473544973546,
+      "eval_val_expert_fiziksel_tip_s42_cosine_map@100": 0.24611538244576495,
+      "eval_runtime": 8.6769,
+      "eval_samples_per_second": 0.0,
+      "eval_steps_per_second": 0.0,
+      "epoch": 1.507936507936508
+    },
+    {
+      "adim": 114,
+      "eval_val_expert_fiziksel_tip_s42_cosine_accuracy@10": 0.41333333333333333,
+      "eval_val_expert_fiziksel_tip_s42_cosine_precision@10": 0.04133333333333333,
+      "eval_val_expert_fiziksel_tip_s42_cosine_recall@10": 0.41333333333333333,
+      "eval_val_expert_fiziksel_tip_s42_cosine_ndcg@10": 0.27517050983099206,
+      "eval_val_expert_fiziksel_tip_s42_cosine_mrr@10": 0.2331944444444445,
+      "eval_val_expert_fiziksel_tip_s42_cosine_map@100": 0.24504605439585883,
+      "eval_runtime": 8.8534,
+      "eval_samples_per_second": 0.0,
+      "eval_steps_per_second": 0.0,
+      "epoch": 1.8095238095238095
+    },
+    {
+      "adim": 133,
+      "eval_val_expert_fiziksel_tip_s42_cosine_accuracy@10": 0.4166666666666667,
+      "eval_val_expert_fiziksel_tip_s42_cosine_precision@10": 0.041666666666666664,
+      "eval_val_expert_fiziksel_tip_s42_cosine_recall@10": 0.4166666666666667,
+      "eval_val_expert_fiziksel_tip_s42_cosine_ndcg@10": 0.2762251414516722,
+      "eval_val_expert_fiziksel_tip_s42_cosine_mrr@10": 0.2338452380952382,
+      "eval_val_expert_fiziksel_tip_s42_cosine_map@100": 0.2452348597161194,
+      "eval_runtime": 8.7404,
+      "eval_samples_per_second": 0.0,
+      "eval_steps_per_second": 0.0,
+      "epoch": 2.111111111111111
+    },
+    {
+      "adim": 152,
+      "eval_val_expert_fiziksel_tip_s42_cosine_accuracy@10": 0.4066666666666667,
+      "eval_val_expert_fiziksel_tip_s42_cosine_precision@10": 0.04066666666666667,
+      "eval_val_expert_fiziksel_tip_s42_cosine_recall@10": 0.4066666666666667,
+      "eval_val_expert_fiziksel_tip_s42_cosine_ndcg@10": 0.27215476498267027,
+      "eval_val_expert_fiziksel_tip_s42_cosine_mrr@10": 0.23155687830687838,
+      "eval_val_expert_fiziksel_tip_s42_cosine_map@100": 0.2427534362908554,
+      "eval_runtime": 8.5757,
+      "eval_samples_per_second": 0.0,
+      "eval_steps_per_second": 0.0,
+      "epoch": 2.4126984126984126
+    },
+    {
+      "adim": 171,
+      "eval_val_expert_fiziksel_tip_s42_cosine_accuracy@10": 0.38333333333333336,
+      "eval_val_expert_fiziksel_tip_s42_cosine_precision@10": 0.03833333333333333,
+      "eval_val_expert_fiziksel_tip_s42_cosine_recall@10": 0.38333333333333336,
+      "eval_val_expert_fiziksel_tip_s42_cosine_ndcg@10": 0.2689805885735764,
+      "eval_val_expert_fiziksel_tip_s42_cosine_mrr@10": 0.23406481481481486,
+      "eval_val_expert_fiziksel_tip_s42_cosine_map@100": 0.24777985740409222,
+      "eval_runtime": 8.9513,
+      "eval_samples_per_second": 0.0,
+      "eval_steps_per_second": 0.0,
+      "epoch": 2.7142857142857144
+    },
+    {
+      "adim": 189,
+      "eval_val_expert_fiziksel_tip_s42_cosine_accuracy@10": 0.38666666666666666,
+      "eval_val_expert_fiziksel_tip_s42_cosine_precision@10": 0.03866666666666667,
+      "eval_val_expert_fiziksel_tip_s42_cosine_recall@10": 0.38666666666666666,
+      "eval_val_expert_fiziksel_tip_s42_cosine_ndcg@10": 0.269675267031949,
+      "eval_val_expert_fiziksel_tip_s42_cosine_mrr@10": 0.23386640211640217,
+      "eval_val_expert_fiziksel_tip_s42_cosine_map@100": 0.24728774479644525,
+      "eval_runtime": 8.3906,
+      "eval_samples_per_second": 0.0,
+      "eval_steps_per_second": 0.0,
+      "epoch": 3.0
+    }
+  ],
+  "adim0_ndcg@10": 0.12950300210669008,
+  "son_adim_ndcg@10": 0.269675267031949,
+  "en_iyi_adim": 133,
+  "en_iyi_ndcg@10": 0.2762251414516722,
+  "kazanc_ndcg@10": 0.1467,
+  "adim0_en_iyi_olurdu": false,
+  "checkpoint_kurali": "yalniz egitilmis adimlar (>0)",
+  "en_iyi_val": {
+    "val_expert_fiziksel_tip_s42_cosine_accuracy@10": 0.41333333333333333,
+    "val_expert_fiziksel_tip_s42_cosine_precision@10": 0.04133333333333333,
+    "val_expert_fiziksel_tip_s42_cosine_recall@10": 0.41333333333333333,
+    "val_expert_fiziksel_tip_s42_cosine_ndcg@10": 0.2753612113391396,
+    "val_expert_fiziksel_tip_s42_cosine_mrr@10": 0.2336309523809525,
+    "val_expert_fiziksel_tip_s42_cosine_map@100": 0.245211414639258
+  },
+  "en_iyi_kosinus": {
+    "pozitif_cos": {
+      "ort": 0.4822463095188141,
+      "std": 0.12467777729034424,
+      "p5": 0.29083651304244995,
+      "medyan": 0.4699987769126892,
+      "p95": 0.712482750415802
+    },
+    "negatif_cos": {
+      "ort": NaN
+    },
+    "negatif_cos>1-margin": NaN,
+    "poz>neg dogruluk": NaN
+  },
+  "ortam": {
+    "torch": "2.14.1+cu130",
+    "sentence_transformers": "5.5.1",
+    "transformers": "5.5.4"
+  }
+}

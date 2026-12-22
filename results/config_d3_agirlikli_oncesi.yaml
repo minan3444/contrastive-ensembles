@@ -1,0 +1,578 @@
+# Tüm sayılar ve seed'ler burada. Kod içine sabit sayı yazılmaz.
+seed: 42
+
+paths:
+  raw_dir: data/raw
+  processed_dir: data/processed
+  models_dir: models
+
+data:
+  dataset_id: newmindai/ms-marco-turkish-triplets
+  dataset_revision: 9aa65a04726340ce63be1624588dfe23187b2aea
+  columns: [query_text, pos_text, neg_text]
+  # Sorgu düzeyinde havuz bölmesi (etiketlemeden ÖNCE). Toplam 1.0 olmalı.
+  pool_fractions: {train: 0.70, val: 0.10, test: 0.20}
+  # Son kümeler (konu başına soru sayısı)
+  n_train: 2500
+  n_val: 300
+  n_test: 500
+  topics: [teknoloji, yemek_beslenme, cografya_seyahat]
+
+# Aşama 1 ölçümü için: pasaj çakışma tanısında kullanılan vekil train boyutu
+diagnostics:
+  proxy_train_queries: 7500
+
+# Çeviri/metin kalite filtresi: yalnızca metne bakan kural. Eşikler train havuzundaki
+# dağılıma bakılarak seçildi; aynı kural train, val ve test'e uygulanır.
+quality:
+  query_min_words: 2
+  query_max_words: 25
+  query_min_unique_ratio: 0.6     # >= 4 kelimelik sorgulara uygulanır (tekrar eden çeviri döngüleri)
+  query_min_alpha_ratio: 0.8      # harf+boşluk oranı (boşluk doldurma "____", sayı ağırlıklı sorgular)
+  passage_min_words: 8
+  passage_max_words: 150
+  passage_min_unique_ratio: 0.5
+  drop_urls: true
+
+# Şablon sınırı: bir konuda tek bir kalıbın payı, o kümenin kotasının en fazla bu oranı olur.
+# Aynı kural train, val ve test'e uygulanır (kota * oran, aşağı yuvarlanır).
+template_cap:
+  max_share: 0.15
+  keyword:               # normalize edilmiş kelime başı eşleşmesi
+    cografya_seyahat: ilçe
+    yemek_beslenme: kalori
+    teknoloji: bilgisayar
+
+# Etiket/çeviri doğruluğunu elle kontrol için örnek (test'ten ÖRNEK ALINMAZ)
+manual_check:
+  per_topic: 50
+  splits: [train, val]
+  seed: 42
+  out_file: etiket_kontrol_ornegi.md
+
+model:
+  id: ytu-ce-cosmos/modernbert-tr-embed
+  revision: 855820e0079102805908d60d32cd9fd59c970b80
+  # Modelin prompt'u "...Query:{text}" yer tutucusu içerir; sentence-transformers bunu biçimlendirmez, öne ekler.
+  # Bu yüzden şablon açıkça yazıldı: önek + soru. Tüm modellerde, eğitimde ve ölçümde aynı.
+  query_prompt: "Instruct: Given a web search query, retrieve relevant passages that answer the query\nQuery:"
+  max_seq_length: 256          # tüm modellerde ve değerlendirmede aynı
+
+eval:
+  k: 10
+  batch_size: 64
+  results_dir: results
+
+# Çeldirici pasajlar: değerlendirme havuzuna eklenir. Bir kez üretilir, dosyaya yazılır ve
+# TÜM modellerde (baseline, uzmanlar, genel, ensemble) aynı dosya kullanılır.
+distractors:
+  n_per_split: 10000
+  seed: 42
+  splits: [val, test]        # test için yalnız havuz kurulur, sonucu ölçülmez
+  hash_file: distractors_report.json
+
+# Eğitim: beş model (3 uzman, genel, kontrol), hepsi aynı ayarlarla
+train:
+  lr: 1.0e-6
+  batch_size: 32
+  epochs: 3
+  warmup_ratio: 0.1
+  weight_decay: 0.0
+  margin: 0.5                # ContrastiveLoss, kosinüs mesafesi
+  bf16: true
+  loss: contrastive          # SEÇENEK B ayarı (aşağıdaki option_b bölümüne bakın)
+  hardneg: true              # eğitimde orijinal negatif yerine minelenmiş zor negatif (hardneg_train.parquet)
+  select_trained_only: true # en iyi checkpoint yalnız eğitilmiş adımlar (>0) arasından; adım 0 yalnız kayıtta
+  mnrl_scale: 20.0
+  eval_points: 10            # her eğitimde yaklaşık 10 validation değerlendirmesi (adım 0 ve son adım ayrıca aday)
+  save_total_limit: 2
+  control:                   # karışık konulu, uzman boyutunda kontrol modeli
+    n_queries: 2500
+    seed: 42
+  trial_topic: teknoloji     # deneme eğitimi: bu uzmanın verisi, 1 epoch
+  trial_epochs: 1
+
+# Çeldirici yeniden kurma kuralı (sonuç görülmeden belirlendi): baseline val nDCG@10 bu eşiğe eşit
+# veya üstündeyse çeldiriciler aynı üç konudan yeniden kurulur ve baseline tekrar ölçülür.
+distractor_rebuild:
+  trigger_baseline_val_ndcg_at_least: 0.97
+
+# TANI DENEMESİ ve KABUL KURALI — denemeler çalıştırılmadan ÖNCE yazıldı, sonradan değiştirilmez.
+# İlk deneme (ContrastiveLoss, lr 2e-5, 1 epoch, teknoloji): val nDCG@10 0,9450 -> 0,9002 (düştü).
+diagnostic:
+  primary_topic: teknoloji          # adaylar bu uzmanın verisiyle ve bu konunun val soruları ile denenir
+  confirm_topic: yemek_beslenme     # kazanan ayar burada da doğrulanır
+  # Seçim ölçütü: validation nDCG@10 (o konunun val soruları, 11.786 pasajlık ortak havuz).
+  # Aday kümesi: adım 0 (eğitimsiz), düzenli değerlendirme adımları ve SON adım.
+  min_gain_ndcg: 0.01               # "baseline'ı en az 1-2 puan geçmeli": alt sınır 1 puan kabul kuralı
+  strong_gain_ndcg: 0.02            # 2 puan ve üstü "güçlü" olarak raporlanır; 1-2 arası "zayıf"
+  # Kabul: en iyi adım > 0 VE (en iyi nDCG@10 - adım 0 nDCG@10) >= min_gain_ndcg.
+  # Birden çok aday kabul edilirse en yüksek en-iyi nDCG@10'a sahip olan kazanır.
+  # Hiçbir aday kabul edilmezse DURULUR ve kullanıcıya bildirilir; beş modele geçilmez.
+  # Kazanan, confirm_topic uzmanında da aynı kuralla (kazanç >= min_gain_ndcg) doğrulanmalı;
+  # doğrulanmazsa DURULUR ve kullanıcıya bildirilir.
+  # Eşitlikte daha erken adım (adım 0 dahil) korunur. Test'e hiçbir aşamada dokunulmaz.
+  candidates:
+    - {name: diag_contrastive_lr5e-6, loss: contrastive, lr: 5.0e-6}
+    - {name: diag_contrastive_lr1e-6, loss: contrastive, lr: 1.0e-6}
+    - {name: diag_mnrl_lr2e-5, loss: mnrl, lr: 2.0e-5}
+
+# ===== TUR 2: ZOR NEGATİF MADENCİLİĞİ — denemeler çalıştırılmadan ÖNCE yazıldı, sonradan değiştirilmez =====
+# Tur 1 sonucu (results/diag_karar.json): hiçbir aday kabul edilmedi (en iyi kazançlar 0.0000, +0.0035, +0.0036).
+# Bu BİR TUR daha: kabul edilmezse seçenek B'ye geçilir (5 model, en az zarar veren ayar, sonuç dürüstçe raporlanır).
+hardneg:
+  # Madencilik YALNIZ train soruları ve train pasajlarıyla yapılır (nihai train kümesinin pozitif+negatif pasajları).
+  # Val ve test pasajlarına/sorularına dokunulmaz. Madencilikte eğitimsiz baz model ve aynı query_prompt kullanılır.
+  corpus: train_final_passages
+  skip_top: 2            # pozitif dışı en üstteki 2 pasaj atlanır (yanlış negatif riski)
+  min_gap: 0.05          # seçilen negatifin kosinüs skoru <= pozitifin skoru - 0.05 olmalı ("belirgin düşük")
+  num_negatives: 1       # kalan adaylar arasında en yüksek skorlu olan seçilir
+  top_k_search: 100      # ilk 100 aday içinde aranır; bulunamazsa o sorunun orijinal negatifi kullanılır (sayısı raporlanır)
+  out_file: hardneg_train.parquet
+  report_file: hardneg_report.json
+
+diagnostic_hardneg:
+  # Kural Tur 1 ile AYNI: ölçüt val nDCG@10 (primary_topic val soruları, 11.786 pasajlık havuz); aday kümesi adım 0,
+  # düzenli adımlar ve SON adım; kabul = en iyi adım > 0 VE kazanç >= 0.01; "güçlü" >= 0.02.
+  # Kazanan confirm_topic (yemek_beslenme) uzmanında da aynı kuralla doğrulanır. Doğrulanmazsa ya da hiçbir aday
+  # kabul edilmezse durulur ve seçenek B uygulanır. Test'e dokunulmaz.
+  min_gain_ndcg: 0.01
+  strong_gain_ndcg: 0.02
+  decision_file: diag_karar_hardneg.json
+  candidates:            # üçü de eğitimde orijinal negatif yerine MİNELENMİŞ zor negatifi kullanır
+    - {name: hn_mnrl_lr5e-6, loss: mnrl, lr: 5.0e-6, hardneg: true}
+    - {name: hn_mnrl_lr2e-5, loss: mnrl, lr: 2.0e-5, hardneg: true}
+    - {name: hn_contrastive_lr1e-6, loss: contrastive, lr: 1.0e-6, hardneg: true}
+
+# ===== SEÇENEK B (Tur 1 ve Tur 2 sonrası, kullanıcı kararı) — beş modeli "en az zarar veren" ayarla eğit =====
+# Tur 2 sonucu: hiçbir aday +0.01 geçmedi (kazançlar +0.001, 0.000, +0.005). Kullanıcı önceden: "olmazsa seçenek B".
+# Ayar seçim kuralı (sonuçlara bakılarak değil, burada tanımlandı): 6 adayın (Tur 1 + Tur 2, teknoloji val) arasından
+# SON ADIM nDCG@10'u adım 0'a en yakın (en az kayıp) olan. Test kullanılmadı. Kazanç iddiası YOKTUR.
+# Son adım farkları (son - adım0): contrastive 5e-6 -0.0265 | contrastive 1e-6 -0.0009 | mnrl 2e-5 -0.0112 |
+#   hn_mnrl 5e-6 -0.0051 | hn_mnrl 2e-5 -0.0167 | hn_contrastive 1e-6 0.0000  -> seçilen: hn_contrastive_lr1e-6
+# Not: bu seçim 300 val sorusunda, ~0.01 standart hatalı ölçümlere dayanır; farklar gürültü içinde olabilir.
+option_b:
+  chosen: hn_contrastive_lr1e-6
+  loss: contrastive
+  lr: 1.0e-6
+  hardneg: true
+  checkpoint_rule: en iyi val nDCG@10 (kendi konusu / genel için tüm konular), YALNIZ adım > 0; adım 0 ve son adım kayıtlı
+
+# ===== TUR 3 (SEÇENEK B): ZOR ÖRNEKLERLE EĞİTİM — denemeler çalıştırılmadan ÖNCE yazıldı, sonradan değiştirilmez =====
+# Kullanıcı kararı: uygun yeni veri seti bulunamadı (adım 37-38); MS MARCO-TR içinde "zor örneklerle eğitim" bir tur val'de denenir.
+# Zorluk YALNIZ train soruları ve train pasajlarıyla (14.013 pasaj) ve eğitimsiz baz modelle ölçülür. Val ve test'e dokunulmaz.
+hardex:
+  difficulty_file: train_difficulty.parquet
+  report_file: train_difficulty_report.json
+  # marj = pozitif skor - pozitif dışı en yüksek skor (kosinüs, train korpusunda); küçük/negatif = zor.
+  # marj < 0  <=>  baz model pozitifi 1. sıraya koymuyor.
+  # Her konudaki eğitim soruları eski kümeyle aynıdır (2.500/konu, sızıntı yok); yalnız hangi örneklerin/kaç kez kullanıldığı değişir.
+diagnostic_hardex:
+  # Kural Tur 1 ve Tur 2 ile AYNI: ölçüt val nDCG@10 (primary_topic val soruları, 11.786 pasajlık havuz); aday kümesi adım 0,
+  # düzenli adımlar ve SON adım; kabul = en iyi adım > 0 VE kazanç >= 0.01; "güçlü" >= 0.02.
+  # Kazanan confirm_topic (yemek_beslenme) uzmanında da aynı kuralla doğrulanır. Hiçbiri kabul edilmezse ya da doğrulama
+  # başarısızsa DURULUR: bu son tur; Deney 1'in seçenek B modelleri (zaten eğitildi) ile test aşamasına geçmek kullanıcı onayına sunulur.
+  # Eğitim soru sayısı hiçbir adayda 2.000'in altına inmez (şart: en az 2.000 soru).
+  min_gain_ndcg: 0.01
+  strong_gain_ndcg: 0.02
+  decision_file: diag_karar_hardex.json
+  candidates:            # hepsinde eğitimde minelenmiş zor negatif kullanılır (Tur 2'deki gibi)
+    - {name: hx_hardest2000_contrastive_lr1e-6, loss: contrastive, lr: 1.0e-6, hardneg: true, subset: {mode: hardest_n, n: 2000}}
+    - {name: hx_oversample4_contrastive_lr1e-6, loss: contrastive, lr: 1.0e-6, hardneg: true, subset: {mode: oversample, factor: 4}}
+    - {name: hx_hardest2000_mnrl_lr5e-6, loss: mnrl, lr: 5.0e-6, hardneg: true, subset: {mode: hardest_n, n: 2000}}
+  # hardest_n: konu başına eğitim sorularının marjı en küçük n tanesi (n/2500 oranı; general için konu başına aynı oran). 
+  # oversample: marj < 0 olan sorular eğitim kümesinde `factor` kez yer alır, diğerleri bir kez (benzersiz soru sayısı değişmez: 2.500).
+
+# ===== DENEY 2: alibayram/doktorsitesi (soru -> doktor cevabı) — baseline ölçülmeden ÖNCE yazıldı, sonradan değiştirilmez =====
+# Kullanıcı onayı: konu seti T3, temizlik kuralları ve kabul eşiği önerilen şekilde. Model sabit: ytu-ce-cosmos/modernbert-tr-embed.
+# Orijinal train/test bölmeleri KULLANILMAZ (8.209 aynı soru sızıntısı); train+test birleştirilip kendi bölmemiz yapılır.
+d2:
+  raw_dir: data/raw_d2
+  raw_files: [train-00000-of-00001.parquet, test-00000-of-00001.parquet]   # sırayla birleştirilir (yinelenenlerde ilk görülen kalır)
+  processed_dir: data/processed_d2
+  seed: 42
+  # Konu = doctor_speciality slug önekleri (etiket veri setinde hazır; anahtar kelime YOK):
+  topics:
+    kadin_dogum: [kadin-hastaliklari-ve-dogum]
+    beyin_sinir_cerrahisi: [beyin-ve-sinir-cerrahisi]
+    ruh_sagligi: [psikiyatri, psikoloji]
+  # Temizlik (hepsine aynı uygulanır; içerik/skor bakılarak ayarlanmaz):
+  clean:
+    normalize: lower_alnum          # Türkçe küçük harf, harf+rakam dışı karakterler silinir, boşluklar tek
+    drop_duplicate_questions: keep_first
+    answer_min_chars: 80
+    answer_max_duplicates: 3        # normalize cevap metni 3'ten fazla yinelenirse TÜM kopyalar atılır
+    question_min_chars: 20          # (ek kural: 2-20 karakterlik anlamsız sorular)
+    drop_url_email_phone: true      # soru VEYA cevapta; regex'ler aşağıda
+    email_regex: '[\w\.\-]+@[\w\.\-]+\.\w+'
+    url_regex: '(https?://|www\.|[\w\-]+\.(com|net|org|info|edu|gov)(\.tr)?\b)'
+    phone_regex: '(?<!\d)(?:\+?90|0)?\s?5\d{2}[\s\-]?\d{3}[\s\-]?\d{2}[\s\-]?\d{2}(?!\d)'
+  # Kotalar: konu başına; dolmazsa DURULUR, sayı düşürülmez. Eğitim ≥ 2.000 soru şartı sağlanır.
+  n_train: 2000
+  n_val: 300
+  n_test: 500
+  # Bölme birimi: aynı normalize cevap metni grubu (grup tek bölmeye gider => pasaj çakışması 0). Sıra: test, val, train.
+  # Grubun kota aşan fazlası hiçbir yerde kullanılmaz (ne eğitim ne çeldirici).
+  distractors:
+    n_per_split: 10000              # val ve test için ayrı, birbirinden ve train'den ayrık
+    hash_file: distractors_report.json
+  # KABUL EŞİĞİ (Deney 2'ye devam kararı): eğitimsiz baz modelin val nDCG@10'u (genel, 900 soru, çeldiricili havuz)
+  # <= 0.85 ise "kazanç alanı var" ve Deney 2 sürer; > 0.85 ise Deney 2'ye devam etmenin anlamı yok, durulur ve kullanıcıya bildirilir.
+  continue_if_baseline_val_ndcg_at_most: 0.85
+  # Sonraki adımlar (aynı kural): tanı turu val'de, kabul = kazanç >= +0.01 (adım 0 ve son adım aday), kazanan ikinci konuda doğrulanır.
+  # Test yalnız en sonda, tek sefer, kullanıcı onayıyla. Rapora/günlüğe soru-cevap METNİ konmaz (sağlık verisi), yalnız toplu sayılar.
+
+# ===== DENEY 2 TANI TURU — baseline ölçülmeden ÖNCE yazıldı, sonradan değiştirilmez =====
+# Tek komutla (run_d2.py) şu sırayla çalışır ve eşik kuralı koda gömülüdür:
+#  1) baseline val (çeldiricili havuz, 900 soru); genel nDCG@10 > d2.continue_if_baseline_val_ndcg_at_most (0.85) ise DURUR.
+#  2) zor negatif madenciliği (yalnız train; train pozitif pasajları korpus; skip_top/min_gap `hardneg` bölümündeki gibi).
+#     Uygun aday bulunamazsa o sorunun negatifi: aynı train korpusundan, farklı bir konudan rastgele pasaj (seed sabit, sayısı raporlanır).
+#  3) 5 aday, primary_topic uzmanında val'de (Deney 1 ile aynı kural: kabul = en iyi adım > 0 VE kazanç >= 0.01;
+#     adım 0 ve son adım aday), 4) kazanan confirm_topic uzmanında doğrulanır. Hiçbiri kabul edilmezse DURULUR, kullanıcıya bildirilir.
+#  Beş modelin tam eğitimi ve test bu komutta YOKTUR (kullanıcı onayı gerekir).
+diagnostic_d2:
+  primary_topic: beyin_sinir_cerrahisi
+  confirm_topic: ruh_sagligi
+  min_gain_ndcg: 0.01
+  strong_gain_ndcg: 0.02
+  decision_file: diag_karar_d2.json
+  candidates:            # hepsi eğitimde minelenmiş zor negatif kullanır; epoch/batch/margin `train` bölümündeki gibi (3 epoch, 32)
+    - {name: dx_contrastive_lr1e-6, loss: contrastive, lr: 1.0e-6, hardneg: true}
+    - {name: dx_contrastive_lr5e-6, loss: contrastive, lr: 5.0e-6, hardneg: true}
+    - {name: dx_contrastive_lr2e-5, loss: contrastive, lr: 2.0e-5, hardneg: true}
+    - {name: dx_mnrl_lr5e-6, loss: mnrl, lr: 5.0e-6, hardneg: true}
+    - {name: dx_mnrl_lr2e-5, loss: mnrl, lr: 2.0e-5, hardneg: true}
+
+# ===== DENEY 2: BEŞ MODELİN EĞİTİMİ — eğitim çalıştırılmadan ÖNCE yazıldı, sonradan değiştirilmez =====
+# Ayar, tanı turunun kazananıdır (diag_karar_d2.json; beyin_sinir val +0,1012, ruh_sagligi doğrulama +0,1686): MNRL, lr 2e-5.
+# Diğer her şey `train` bölümündeki gibi (3 epoch, batch 32, mnrl_scale 20, zor negatif, ~10 val değerlendirmesi).
+# Checkpoint kuralı Deney 1 seçenek B ile aynı: kendi konusunun (genel/kontrol için tüm konuların) val nDCG@10'u, YALNIZ adım > 0;
+# adım 0 ve son adım kayıtlıdır. Uzmanlar 2.000 train sorusu (kendi konusu), genel 6.000 (üç konu), kontrol rastgele 2.000 (üç konudan karışık).
+# TEST bu aşamada açılmaz; test yalnız kullanıcı onayıyla, en sonda tek kez.
+train_d2:
+  loss: mnrl
+  lr: 2.0e-5
+  hardneg: true
+
+# ===== DENEY 2: KARŞILAŞTIRMA PLANI — val ölçümünden ve test'ten ÖNCE yazıldı, sonradan değiştirilmez =====
+# Sistemler (hepsi AYNI ortak havuzda, aynı sorularla; val: 900 soru, 10.885 pasaj):
+#   baseline (eğitimsiz) | general | control | expert_kadin_dogum, expert_beyin_sinir_cerrahisi, expert_ruh_sagligi
+#   uzman_oracle   : her soru KENDİ konusunun uzmanıyla puanlanır (konu etiketi bilinir; üst sınır, yönlendirme hatası yok)
+#   ensemble_mean  : her soru üç uzmanla puanlanır, kosinüs skorlarının ortalaması alınır (yönlendirme gerekmez)
+#   ensemble_routed: yönlendirici soru metninden bir uzman seçer, skor o uzmandan alınır (gerçekçi)
+# Yönlendirici (eğitim gerektirmez, YALNIZ train soruları kullanır): baz modelle (eğitimsiz) tüm train sorularının gömmesi alınır,
+#   konu başına ortalama (merkez) hesaplanır ve normalize edilir; soru, kosinüsü en yüksek merkezin uzmanına gider.
+#   Val/test sorularındaki yönlendirici doğruluğu (ve konu bazında karışıklık) ayrıca raporlanır.
+# Metrikler: Recall@10, MRR@10, nDCG@10 (genel ve konu bazında). Ana ölçüt nDCG@10.
+# Eşli (paired) bootstrap: sorular üzerinden yeniden örnekleme, 10.000 tekrar, tohum 42, %95 yüzdelik aralığı, fark = A - B (nDCG@10 ortalaması).
+# Ana karşılaştırmalar (önceden belirlenen; çoklu karşılaştırma düzeltmesi YOK, bu yüzden açıklayıcı olarak sunulur):
+#   K1 uzman_oracle - general        (tüm sorular + konu bazında)
+#   K2 uzman_oracle - control        (veri miktarı sabit: ikisi de 2.000 soru)
+#   K3 ensemble_mean - general
+#   K4 ensemble_routed - general
+#   K5 general - baseline ; K6 general - control ; K7 ensemble_mean - uzman_oracle ; K8 ensemble_routed - uzman_oracle
+# Yorum kuralı: yalnız aralığı 0'ı DIŞLAYAN fark "fark var" diye yazılır; aksi halde "fark kanıtlanamadı". Yön hipotezi yoktur:
+#   uzmanların genelden iyi olması beklenen sonuç değildir; olmazsa olumsuz sonuç olarak dürüstçe raporlanır.
+# Val ölçümü en iyi adım seçiminde kullanıldığı için val sayıları iyimserdir; adil karşılaştırma yalnız TEST'tir (kullanıcı onayıyla, tek sefer).
+compare_d2:
+  split: val
+  bootstrap: {n: 10000, seed: 42, ci: 0.95}
+  router: {type: centroid, embed_model: baseline, source: train_queries}
+  systems: [baseline, general, control, expert_oracle, ensemble_mean, ensemble_routed]
+  out_file: compare_val.json
+
+# ===== DENEY 2: TEST DEĞERLENDİRMESİ — test açılmadan ÖNCE yazıldı (17 Aralık), sonradan değiştirilmez =====
+# Kullanıcı onayı: "Onaylıyorum, testi aç" (17 Aralık), val karşılaştırması yorumlandıktan sonra. TEK SEFER açılır.
+# Model, checkpoint (models_d2/<ad>/best; val'e göre seçilmiş), yönlendirici (train merkezleri), sistemler, K1–K8, bootstrap (10.000, tohum 42, %95),
+# yorum kuralı: `compare_d2` ile BİREBİR aynı; hiçbir şey test sonucuna göre değiştirilmez, ayar/yeniden eğitim yapılmaz.
+# Test: konu başına 500 soru (1.500), havuz = test pasajları + 10.000 sabit test çeldiricisi (val ile ayrık, sha256 doğrulanır).
+# Ödevdeki "test başarısı artışı" şartının asıl ölçüsü K5 (general - baseline) ve her eğitilmiş modelin baseline'a farkıdır:
+#   ek olarak her eğitilmiş sistemin (general, control, expert_oracle, ensemble_routed) baseline'a farkı da eşli bootstrap ile raporlanır (T1–T4).
+# Test sonucu olumsuz çıkarsa dürüstçe raporlanır; "model/hiperparametre değişimi" gerekirse yeni tur ancak kullanıcıyla konuşularak,
+#   val üzerinde ve test'in tekrar bakılan değil, yeni bir aşama olduğu açıkça işaretlenerek yapılır.
+test_d2:
+  split: test
+  approved_by_user: "2026-12-17 'Onaylıyorum, testi aç'"
+  bootstrap: {n: 10000, seed: 42, ci: 0.95}
+  extra_pairs: [[T1, general, baseline], [T2, control, baseline], [T3, expert_oracle, baseline], [T4, ensemble_routed, baseline]]
+  out_file: compare_test.json
+
+# ===== DENEY 3A: EĞİTİMSİZ BİRLEŞTİRME VARYANTLARI — val ölçümünden ÖNCE yazıldı (17 Aralık), sonradan değiştirilmez =====
+# Kapsam: kullanıcı onayı "önerinle başlayalım" (17 Aralık): önce 3A, 3B için ayrıca karar verilecek.
+# Soru: "ensemble_mean genelden kötü çıktı (D2); bu skor kalibrasyonu/yönlendirme biçiminden mi kaynaklanıyor?"
+# Veri/model: Deney 2'nin val bölmesi (900 soru, 10.885 pasaj) ve Deney 2'nin 5 eğitilmiş modeli; YENİ EĞİTİM YOK.
+# D2 TEST BÖLMESİ KULLANILMAZ (zaten açıldı; hiçbir karar/ayar için yeniden kullanılmaz). Bu aşamada test açılmaz.
+# Varyantlar (hiperparametre ızgarası önceden sabit; val'de en iyi seçilir):
+#   mean_z            : her uzmanın skoru, soru başına havuz üzerinde z-skora çevrilir (ortalama 0, sapma 1), sonra üç uzmanın ortalaması
+#   soft_raw_T        : ağırlık = softmax(kosinüs(soru, konu merkezi)/T), ham kosinüs skorlarının ağırlıklı toplamı; T ∈ {0.02, 0.05, 0.1}
+#   soft_z_T          : aynı ağırlık, z-skorlu uzman skorları; T ∈ {0.02, 0.05, 0.1}
+#   top2_mean_raw     : yönlendiricinin en yüksek 2 konusunun uzmanlarının ham skor ortalaması
+#   routed_plus_general: 0.5 * ensemble_routed skoru + 0.5 * general skoru (ham kosinüs; ağırlık ayarlanmaz)
+#   weight_avg        : üç uzmanın parametrelerinin ortalaması alınmış tek model (model çorbası); tek model olarak puanlanır
+# Referanslar (D2'den, aynı yöntemle yeniden hesaplanır): baseline, general, control, expert_oracle, ensemble_mean, ensemble_routed.
+# Birincil varyant seçim kuralı: yeni 10 varyant arasında val nDCG@10 genel ortalaması en yüksek olan (eşitlikte daha basit: listedeki ilk).
+# Birincil varyant için eşli bootstrap (10.000, tohum 42, %95): A = varyant; B ∈ {general, expert_oracle, ensemble_routed, ensemble_mean}.
+# Yorum kuralı: yalnız aralığı 0'ı DIŞLAYAN fark "fark var"; aksi halde "fark kanıtlanamadı". Seçim val üzerinde 10 adaydan yapıldığı için sonuç İYİMSERDİR.
+#   Varyant general'den "fark var" (pozitif) çıksa bile bu ancak "umut verici"dir; kanıt YENİ testte (Deney 3B) aranır. Çıkmazsa
+#   "birleştirmeyi iyileştirme kanıtlanamadı" diye raporlanır ve ensemble_mean/routed D2'deki haliyle kalır.
+# Konu bazında farklar ve yönlendirici ağırlık dağılımı (ortalama maksimum ağırlık) bilgi amaçlı raporlanır.
+compare_d3a:
+  split: val
+  experiment: d2
+  bootstrap: {n: 10000, seed: 42, ci: 0.95}
+  soft_T: [0.02, 0.05, 0.1]
+  general_mix_weight: 0.5
+  variants: [mean_z, soft_raw_0.02, soft_raw_0.05, soft_raw_0.1, soft_z_0.02, soft_z_0.05, soft_z_0.1, top2_mean_raw, routed_plus_general, weight_avg]
+  references: [baseline, general, control, expert_oracle, ensemble_mean, ensemble_routed]
+  select: {metric: ndcg, on: val, tie: first_in_list}
+  out_file: fusion_val.json
+
+# ===== DENEY 3B: KONU LİSTESİ VE VERİ KURALLARI (D3-2) — hiçbir 3B bölmesi/baseline/skor görülmeden ÖNCE yazıldı (17 Aralık) =====
+# Kullanıcı onayı: "Olur" (17 Aralık), temiz satır sayıları (results_d3/uzmanlik_sayilari.json; yalnız toplu sayılar) görüldükten sonra.
+# Seçim ölçütü (sonuç/skor görülmeden): (i) D2'nin üç konusu (kadın-doğum, beyin-sinir, ruh sağlığı) HARİÇ (D2 testi harcandı; satır çakışması istenmez),
+#   (ii) önek ailesi (D2'deki gibi alt uzmanlıklar birleştirilir) temiz satır >= 3.500. Bu ölçütü tam 6 aile karşıladı; bu yüzden
+#   "içerik uzaklığı" ölçütü (benzer-calismalar.md §5.2 ii) KULLANILMADI, ve konu seçimi başka hiçbir şeye (skor, uzaklık) bakılarak yapılmadı.
+# Temiz satır (önek ailesi toplamı): dahiliye 12.012 | cocuk_sagligi 9.870 | ortopedi 6.061 | uroloji 5.897 | genel_cerrahi 5.362 | fiziksel_tip 3.584.
+# BİLİNEN SINIRLAMALAR (sonuç yorumunda anılacak): dahiliye (8 alt uzmanlık) ve çocuk sağlığı (13 alt) içerik olarak homojen değil;
+#   ortopedi–fiziksel tıp ve üroloji–genel cerrahi–dahiliye birbirine yakın olabilir (ölçülmedi). Eşik 3.500 sonuç görülmeden sabitlendi; KBB (2.987) eşiğin altında kaldı.
+# Temizlik kuralları: `d2.clean` ile BİREBİR aynı (aynı kod mantığı, aynı regex'ler). Bölme: D2 ile aynı mantık (aynı normalize cevap grubu tek bölmeye; sıra test, val, train;
+#   kotası dolmazsa DURULUR, sayı düşürülmez). Çeldiriciler val ve test için 10.000'er, birbirinden ve seçilen pozitiflerden ayrık, sha256 kaydı.
+# Tohumlar: 3 (eğitim tohumları 42, 43, 44; veri bölme tohumu 42 sabit). Model sabit: ytu-ce-cosmos/modernbert-tr-embed.
+# HENÜZ YAZILMADI (sonraki ön kayıt, D3-3; veri hazırlama/eğitimden önce yazılacak): birincil hipotezler, Holm, birincil birleştirme varyantı
+#   (3A'dan: routed_plus_general), eğitim ayarı, zor negatif kuralı (yedek <= %20 hedefi), test kapısı.
+d3:
+  raw_dir: data/raw_d2                    # aynı ham veri (doktorsitesi train+test birleşimi)
+  raw_files: [train-00000-of-00001.parquet, test-00000-of-00001.parquet]
+  processed_dir: data/processed_d3
+  seed: 42
+  train_seeds: [42, 43, 44]
+  excluded_topics_d2: [kadin-hastaliklari-ve-dogum, beyin-ve-sinir-cerrahisi, psikiyatri, psikoloji]   # önek; D3 hiçbir satırını kullanmaz
+  min_clean_rows: 3500
+  topics:
+    dahiliye: [dahiliye-ve-ic-hastaliklari]
+    cocuk_sagligi: [cocuk-sagligi-ve-hastaliklari]
+    ortopedi: [ortopedi-ve-travmatoloji]
+    uroloji: [uroloji]
+    genel_cerrahi: [genel-cerrahi]
+    fiziksel_tip: [fiziksel-tip]
+  n_train: 2000
+  n_val: 300
+  n_test: 500
+  distractors: {n_per_split: 10000, hash_file: distractors_report.json}
+  continue_if_baseline_val_ndcg_at_most: 0.85
+
+# ===== DENEY 3B: HİPOTEZLER, İSTATİSTİK, EĞİTİM, ZOR NEGATİF, TEST KAPISI (D3-3) — veri hazırlama/baseline/eğitimden ÖNCE yazıldı (17 Aralık), sonradan değiştirilmez =====
+# Kullanıcı onayı: "Evet, D3-3 ön kaydını yaz" (17 Aralık). Konu listesi `d3` bölümünde (D3-2). Hiçbir D3 bölmesi/skoru görülmedi.
+#
+# SİSTEMLER (her tohum için; hepsi aynı ortak havuzda, aynı sorularla):
+#   baseline (eğitimsiz, tohumdan bağımsız) | general (6 konunun 12.000 train sorusu) | control (6 konudan rastgele 2.000 karışık)
+#   expert_<konu> x6 (kendi konusunun 2.000 sorusu) | expert_oracle (soru kendi konusunun uzmanıyla) | ensemble_mean (6 uzmanın kosinüs ortalaması)
+#   ensemble_routed (yönlendirici bir uzman seçer) | routed_plus_general = 0,5*ensemble_routed + 0,5*general (3A'nın birincil varyantı, AĞIRLIK SABİT 0,5, yeniden ayarlanmaz).
+#   Yönlendirici: D2 ile aynı (baz model gömmeleriyle train soru konu merkezleri, en yüksek kosinüs; yalnız train). 3A'nın diğer 9 varyantı D3'e TAŞINMAZ.
+#
+# BİRİNCİL HİPOTEZ AİLESİ (3 karşılaştırma; test, 6 konu birlikte, n = 3.000 soru; fark = A - B, nDCG@10):
+#   H1 expert_oracle - general      (uzmanlık, yönlendirme hatasız üst sınır)
+#   H2 ensemble_routed - general    (gerçekçi yönlendirmeli ensemble)
+#   H3 routed_plus_general - general (3A'dan umut veren varyant; val'de +0,0105 idi, iyimser)
+#   Yön hipotezi yok (iki yönlü). Çoklu karşılaştırma: HOLM düzeltmesi, aile hata oranı 0,05.
+#   Her karşılaştırma için iki yönlü bootstrap p değeri: p = 2*min(P(ortalama fark <= 0), P(ortalama fark >= 0)) (10.000 yeniden örnekleme), p en az 1/10.000.
+#   Karar: Holm düzeltilmiş p < 0,05 ise "fark var"; değilse "fark kanıtlanamadı". Ayrıca %95 yüzdelik aralığı raporlanır.
+#
+# SORGU DÜZEYİ BİRİM: her sorunun nDCG@10 değeri, 3 tohumun sistem skorlarının ortalaması alınarak tek sayıya indirilir (ensemble'lar tohum içinde kurulur, sonra ortalanır).
+#   Eşli bootstrap soruları yeniden örnekler (10.000, tohum 42). Tohumlar arası eğitim varyansı bu aralığa girmez; bu yüzden ek olarak TOHUM BAZINDA
+#   fark tablosu (her tohum için H1-H3 farkı) yayılımla birlikte raporlanır ve sınırlama olarak yazılır.
+# AÇIKLAYICI karşılaştırmalar (düzeltmesiz, birincil aile dışı): D2'deki K2 (oracle-control), K3 (mean-general), K5 (general-baseline), K6 (general-control), K7, K8,
+#   T1-T4 (her eğitilmiş sistem - baseline), routed_plus_general - ensemble_routed, routed_plus_general - expert_oracle, konu bazında tüm farklar.
+# PRATİK ÖNEM (açıklayıcı): önemli en küçük etki = 0,01 nDCG@10. Bir farkın %95 aralığı tamamen [-0,01, +0,01] içindeyse "etki 0,01'den küçük" diye yazılır.
+# GÜÇ (tahmin, kesin değil): n=3.000 için yarı genişlik ≈ ±0,0064 (D2 K1'den ölçeklenmiş). Daha küçük farklar ayırt edilemeyebilir; bu, sonuç yorumunda belirtilir.
+#
+# EĞİTİM AYARI (tanı turu YOK, D2'nin kazananı aynen): MNRL, scale 20, lr 2e-5, 3 epoch, batch 32, zor negatif açık, ~10 val değerlendirmesi, max_seq_length D2 ile aynı.
+#   Checkpoint: kendi konusunun (general/control için 6 konunun) val nDCG@10'u, YALNIZ adım > 0; adım 0 ve son adım kayıtlı. TEST ile checkpoint/ayar seçilmez.
+#   Her tohum (42, 43, 44) için ayrı eğitim: 6 uzman + general + control = 8 model x 3 tohum = 24 model. Epoch/lr genişletmesi, öğrenme eğrisi, ağırlık ortalaması
+#   (D3-8, D3-13, D3-14) BU ön kayıtta YOKTUR; eklenirse yeni ön kayıt (val'de) ve ayrı karar gerekir.
+#
+# ZOR NEGATİF (D2'den fark: genişletilmiş madencilik derlemi): D2'deki `hardneg` kuralları (skip_top, min_gap, baz model, yalnız train sorgusu) aynen geçerli.
+#   Madencilik derlemi = (a) 12.000 train sorusunun pozitif pasajları + (b) EK DERLEM: seçilmemiş temiz satırlardan (hiçbir bölmede ve kullanılan cevap gruplarında yok),
+#   konu başına en çok 1.000 satır (6 konu ailesinin artığından rastgele, tohum 43). Ek derlem çeldirici adaylarından ÇIKARILIR; val/test pasajları ve çeldiriciler derleme GİRMEZ.
+#   Uygun aday yoksa fallback: derlemden başka bir konudan rastgele pasaj; fallback oranı raporlanır. Hedef <= %20 (D2'de %81). Hedef aşılırsa sayı ve gerekçe
+#   raporlanır, kural sonuca göre değiştirilmez, eğitim yine yapılır (kullanıcıya bildirilir).
+#
+# DEVAM/DURMA KURALLARI: (1) baseline val nDCG@10 (6 konu, 1.800 soru) <= 0,85 ise devam; değilse DUR ve kullanıcıya bildir. (2) Herhangi bir konunun kotası dolmazsa DUR (sayı düşürülmez).
+#   (3) Sızıntı kontrolleri (sorgu/pozitif/çeldirici çakışması) 0 değilse DUR.
+#
+# TEST KAPISI: Test bölmesi tek sefer ve yalnız kullanıcının AÇIK onayıyla açılır (onay metni ve tarihi bu config'e `test_d3.approved_by_user` olarak, açılıştan önce yazılır).
+#   Test için ayrı betik (compare_test_d3.py): çıktı dosyası varsa reddeder, "x" modunda yazar; `evaluate.load_split("test")` D3 için ayrı bir ortam anahtarı ister (açılış anında eklenir).
+#   D2 testi hiçbir karar/ayar için kullanılmaz. Test sonucu olumsuz çıkarsa dürüstçe raporlanır; yeni tur yalnız kullanıcıyla konuşularak ve YENİ ön kayıt + yeni test bölmesiyle yapılır.
+compare_d3:
+  split_val: val
+  bootstrap: {n: 10000, seed: 42, ci: 0.95}
+  primary:
+    - {id: H1, a: expert_oracle, b: general}
+    - {id: H2, a: ensemble_routed, b: general}
+    - {id: H3, a: routed_plus_general, b: general}
+  correction: holm
+  alpha: 0.05
+  two_sided: true
+  practical_margin_ndcg: 0.01
+  seed_averaging: per_query_mean_over_seeds
+  per_seed_table: true
+  routed_plus_general_weight: 0.5
+  systems: [baseline, general, control, expert_oracle, ensemble_mean, ensemble_routed, routed_plus_general]
+  descriptive_pairs:
+    - [K2, expert_oracle, control]
+    - [K3, ensemble_mean, general]
+    - [K5, general, baseline]
+    - [K6, general, control]
+    - [K7, ensemble_mean, expert_oracle]
+    - [K8, ensemble_routed, expert_oracle]
+    - [T1, general, baseline]
+    - [T2, control, baseline]
+    - [T3, expert_oracle, baseline]
+    - [T4, ensemble_routed, baseline]
+    - [T5, routed_plus_general, baseline]
+    - [D1, routed_plus_general, ensemble_routed]
+    - [D2x, routed_plus_general, expert_oracle]
+  train_d3:
+    loss: mnrl
+    mnrl_scale: 20
+    lr: 2.0e-5
+    epochs: 3
+    batch_size: 32
+    hardneg: true
+    seeds: [42, 43, 44]
+    models_per_seed: 8       # 6 uzman + general + control
+  hardneg_d3:
+    extra_corpus_per_topic: 1000
+    extra_corpus_seed: 43
+    fallback_target_max: 0.20
+    rules_from: hardneg
+  continue_if_baseline_val_ndcg_at_most: 0.85
+  out_file_val: compare_val.json
+  out_dir: results_d3
+
+# ===== DENEY 3B: DEĞİŞİKLİK 1 (ön kayda ek, append-only) — zor negatif arama penceresi; eğitimden ÖNCE, hiçbir eğitilmiş model sonucu görülmeden yazıldı (18 Aralık) =====
+# Neden: `compare_d3.hardneg_d3` ile yapılan ilk madencilik (top_k_search = 100; results/ yedek: *_k100) fallback oranı %84,8 verdi; ön kayıt hedefi (≤ %20) karşılanmadı.
+#   Görülen tek şey bir veri hazırlama istatistiğidir (fallback oranı); eğitilmiş model, val/test skoru görülmedi. Olası neden: pencerenin darlığı (hipotez).
+# Değişiklik: yalnız top_k_search = 20000 (>= derlem boyutu 17.742, yani TÜM derlemde arama). skip_top (2), min_gap (0,05), baz model, sorgu istemi, derlem, fallback kuralı AYNI.
+# Kural: bu değişiklikle de fallback ≤ %20 çıkmazsa SONUÇ DEĞİŞTİRİLMEZ; sayı raporlanır ve eğitime geçilir (kullanıcıya bildirilir); başka ayar denenmez.
+# İlk madencilik sonucu (k=100) kayıt altındadır: data/processed_d3/hardneg_train_k100.parquet, hardneg_report_k100.json. Eğitimde kullanılacak olan yeni hardneg_train.parquet'tir.
+hardneg_d3_degisiklik1:
+  top_k_search: 20000
+  first_run: {top_k_search: 100, fallback_orani: 0.8479, fallback_sayisi: 10175, n_soru: 12000}
+
+# ===== DENEY 3B: TEST AÇILIŞ HAZIRLIĞI (append-only; 18 Aralık) — D3 testi AÇILMADI; bu bölüm yalnız kuralları sabitler =====
+# Yazıldığı anda bilinenler: D3 val sonuçları görüldü (H1/H2'de general üstün, H3 kanıtlanamadı); bu sonuçlara bakılarak HİÇBİR ayar, hipotez, sistem, ağırlık,
+#   checkpoint ya da kural DEĞİŞTİRİLMEDİ. Test, `compare_d3` ön kaydının (H1–H3, Holm, ağırlık 0,5, tohum ortalaması, bootstrap) AYNEN uygulanmasıdır.
+# AÇILIŞ KURALI: `approved_by_user` alanı (kullanıcının açık onay metni ve tarihi) bu bölüme, testten ÖNCE ve YALNIZ kullanıcı chat'te açıkça onay verdikten sonra eklenir.
+#   Bu alan yokken `evaluate.load_split(cfg, "test")` D3 için reddeder ve `compare_test_d3.py` çalışmaz. D2 kapısı (TEST_APPROVED) D3'te geçerli DEĞİLDİR.
+#   Ortam anahtarı `TEST_APPROVED_D3`, `approved_by_user` metninin ilk 10 karakteri (YYYY-MM-DD tarihi) ile aynı olmalıdır.
+# Çıktı: results_d3/compare_test.json ("x" modunda; dosya varsa betik çalışmaz, test ikinci kez açılmaz). Sonuç olumsuz/nötr çıksa da raporlanır, test sonucuyla yeni ayar yapılmaz.
+# Raporlanacaklar (val ile aynı): 7 sistem nDCG@10/Recall@10/MRR@10 (tohum ortalaması + tohum bazında), H1–H3 (fark, %95 aralık, p, Holm), betimsel çiftler, konu bazında farklar, yönlendirici doğruluğu.
+test_d3:
+  split: test
+  bootstrap: {n: 10000, seed: 42, ci: 0.95}
+  uses_primary_from: compare_d3          # primary, descriptive_pairs, systems, alpha, practical_margin_ndcg, seed'ler aynen
+  out_file: compare_test.json
+  n_expected: {soru: 3000, cekidirici: 10000}
+  # Kullanıcı onayı chat'te, testten ÖNCE verildi (18 Aralık 2026): "D3 testini şimdi tek sefer açmanı onaylıyorum"
+  approved_by_user: "2026-12-18 'D3 testini şimdi tek sefer açmanı onaylıyorum'"
+
+# ===== DENEY 1: TEST DEĞERLENDİRMESİ — test açılmadan ÖNCE yazıldı (18 Aralık 2026), sonradan değiştirilmez =====
+# Kullanıcı onayı chat'te (18 Aralık, "Evet, Deney 1": Deney 1 testini şimdi tek sefer açma onayı). TEK SEFER açılır.
+# Modeller: models/<ad>/best (Seçenek B eğitimi: zor negatifli ContrastiveLoss, lr 1e-6, 3 epoch; checkpoint val'e göre, adım > 0).
+#   Tur 3 (hx_*) ve tanı modelleri KULLANILMAZ. Yönlendirici, sistemler, K1–K8, T1–T4 ve bootstrap Deney 2 testiyle BİREBİR aynı;
+#   çoklu karşılaştırma düzeltmesi YOK, yön hipotezi önceden yazılmadı (Deney 2 ile aynı: sonuçlar açıklayıcı).
+# Test: konu başına 500 soru (1.500), havuz = test pasajları + 10.000 sabit test çeldiricisi (sha256 doğrulanır).
+# Ödev şartının asıl ölçüsü T1 (general - baseline) ve her eğitilmiş sistemin baseline'a farkıdır. val'de kazanç +0,001…+0,005 idi (kural +0,01
+#   geçilmedi); testte de küçük/anlamsız artış olabilir; sonuç olumsuz çıkarsa olduğu gibi raporlanır, test sonucuyla ayar/yeniden eğitim yapılmaz.
+test_d1:
+  split: test
+  systems: [baseline, general, control, expert_oracle, ensemble_mean, ensemble_routed]
+  bootstrap: {n: 10000, seed: 42, ci: 0.95}
+  extra_pairs: [[T1, general, baseline], [T2, control, baseline], [T3, expert_oracle, baseline], [T4, ensemble_routed, baseline]]
+  out_file: compare_test_d1.json
+  n_expected: {soru: 1500, cekidirici: 10000}
+  approved_by_user: "2026-12-18 'Evet, Deney 1' (Deney 1 testini şimdi tek sefer açma onayı)"
+
+# ===== DENEY 3 EK: EPOCH / ÖĞRENME HIZI TARAMASI (YALNIZ VAL) — eğitimden ÖNCE yazıldı (19 Aralık 2026), sonradan değiştirilmez =====
+# Kullanıcı kararı (19 Aralık): "Yalnız val, ön kayıtlı" + "daha fazla epoch / lr taraması". D3 TESTİ HARCANDI: bu taramada hiçbir aşamada okunmaz ve
+# hiçbir karar için kullanılmaz. Amaç: genel modelin val nDCG@10'unda ayar değişimiyle KAZANÇ var mı, ölçmek ve (kazanç varsa) raporlamak.
+# Kapsam: yalnız `general` modeli (12.000 soru; D3 val: 6 konunun karışık 1.800 sorusu, aynı havuz). Diğer ayarlar D3 ile aynı (MNRL, ölçek 20, batch 32, zor negatif,
+#   checkpoint = yalnız eğitilmiş adımlar içinde en iyi val nDCG@10). Modeller models_d3/gen_<ad>_s<tohum>; mevcut general_s* modellerine DOKUNULMAZ.
+# Referans (ep3, lr 2e-5; train_general_s*.json, en iyi adım val nDCG@10): s42 0.3103 | s43 0.3083 | s44 0.3125 | ortalama 0.3104.
+# AŞAMA 1 (tohum 42): 5 aday. Kazanç = aday en iyi val nDCG@10 - 0.3103.
+#   A ep5 lr2e-5 | B ep8 lr2e-5 | C ep3 lr1e-5 | D ep3 lr4e-5 | E ep6 lr1e-5
+# AŞAMA 2: kazancı >= +0.005 olan adaylardan en yüksek İKİSİ (birincisi ve ikincisi; tek aday varsa yalnız o) tohum 43 ve 44 ile de eğitilir.
+#   Hiçbiri +0.005'i geçmezse DURULUR, "ayar değişimiyle val kazancı yok" olarak raporlanır (5 adayın tamamı tabloda yer alır).
+# KAZANÇ KARARI (aşama 2 adayları için): 3 tohum ortalaması, aynı tohumun referansından fark; "kazanç var" = ortalama fark >= +0.005 VE 3 tohumun 3'ünde fark > 0.
+#   Aksi halde "kazanç kanıtlanamadı". Tohum SD'si ≈ 0.002; 0.005 ≈ 2 SD seçildi (sonuca bakılmadan).
+# SINIRLILIK (şimdiden yazıldı): 5 aday arasından val'de seçim iyimserdir; bu kazanç DOĞRULANMIŞ değildir. Doğrulama yeni bir val/test bölmesi ve ayrı ön kayıt ister;
+#   yapılmazsa rapor "val'de gözlenen kazanç" der, test iddiası yoktur. D3 sistem tablosu (§5.8) ve H1–H3 sonuçları bu taramayla DEĞİŞTİRİLMEZ.
+epoch_lr_d3:
+  model: general
+  stage1_seed: 42
+  stage2_seeds: [43, 44]
+  reference: {42: 0.3103, 43: 0.3083, 44: 0.3125}
+  advance_min_gain: 0.005
+  advance_top_k: 2
+  win_min_mean_gain: 0.005
+  candidates:
+    - {name: A_ep5_lr2e-5, epochs: 5, lr: 2.0e-5}
+    - {name: B_ep8_lr2e-5, epochs: 8, lr: 2.0e-5}
+    - {name: C_ep3_lr1e-5, epochs: 3, lr: 1.0e-5}
+    - {name: D_ep3_lr4e-5, epochs: 3, lr: 4.0e-5}
+    - {name: E_ep6_lr1e-5, epochs: 6, lr: 1.0e-5}
+  out_file: epoch_lr_d3.json
+
+# ===== DENEY 3 DOĞRULAMA: lr 4e-5 KAZANCI, YENİ TEST BÖLMESİ — bölme üretilmeden ve hiçbir skor görülmeden ÖNCE yazıldı (19 Aralık 2026), sonradan değiştirilmez =====
+# Kullanıcı kararı (19 Aralık): "Hazırlayalım". Gerekçe: epoch_lr_d3 taramasında D (ep3, lr 4e-5) val'de +0,0080 (tohum 42 seçim tohumu; 43-44 ortalaması +0,0059);
+#   val'de 5 adaydan seçildiği için iyimser, eski D3 testi harcandı.
+# HİPOTEZ (tek birincil karşılaştırma): D_ep3_lr4e-5 genel modeli, referans genel modelden (ep3, lr 2e-5) farklı nDCG@10 verir (iki yönlü).
+# MODELLER: yeni eğitim YOK, ayar YOK. Referans models_d3/general_s{42,43,44}; aday models_d3/gen_D_ep3_lr4e-5_s{42,43,44}; checkpoint = val ile seçilmiş mevcut "best". Baseline eğitimsiz.
+# VERİ: temizlik kuralları d2.clean ile aynı. Yalnız D3'te HİÇBİR rolde kullanılmamış satırlar: D3 train/val/test sorusu ve cevabı, ek madencilik derlemi,
+#   eski val ve test çeldiricileri HARİÇ; D2 konuları hariç. Konu başına 800 soru, 5 konu (n = 4.000). fiziksel_tip ALINMAZ (kullanılmamış satırı kalmadı:
+#   artığın tamamı ek madencilik derlemine gitmişti). Bölme tohumu 4242; aynı normalize cevap grubundan tek satır. Kota dolmazsa DUR (sayı düşürülmez).
+#   Çeldirici: kalan hiç kullanılmamış satırlardan 10.000 (tohum 4243), yeni test pozitifleriyle ayrık, sha256 kaydı. Sızıntı kontrolü 0 değilse DUR.
+# ÖLÇÜM: havuz = 4.000 pozitif + 10.000 çeldirici; k = 10; soru başına nDCG@10 üç tohum ortalaması; eşli bootstrap 10.000, tohum 42, %95 yüzdelik aralık, iki yönlü p.
+# KARAR: aralığın alt sınırı > 0 ise "kazanç doğrulandı"; üst sınır < 0 ise "aday daha kötü"; aksi halde "doğrulanamadı". Tek birincil test olduğundan Holm yok.
+#   Pratik marj 0,01 (betimsel): aralık tümüyle [-0,01, +0,01] içindeyse "etki 0,01'den küçük" de yazılır.
+# BETİMSEL (düzeltmesiz): referans - baseline, aday - baseline, tohum bazında ve konu bazında farklar, Recall@10, MRR@10.
+# GÜÇ (tahmin): beklenen etki küçük (+0,004...+0,008), yarı genişlik ≈ ±0,005-0,006; yani gerçek bir kazanç "doğrulanamadı" çıkabilir. Bu durumda n artırılmaz, yeniden denenmez.
+# KAPSAM SINIRI: yalnız genel model ve 5 konu; uzmanlar, ensemble ve H1-H3 için iddia YOK; §5.8 sonuçları değişmez.
+# TEST KAPISI: yalnız kullanıcının AÇIK onayıyla, TEK SEFER. Onay `confirm_d3.approved_by_user` olarak açılıştan önce yazılır; ortam değişkeni
+#   TEST_APPROVED_CONFIRM_D3 = o metnin ilk 10 karakteri. Çıktı dosyası varsa betik çalışmaz.
+confirm_d3:
+  processed_dir: data/processed_confirm_d3
+  topics: [dahiliye, cocuk_sagligi, ortopedi, uroloji, genel_cerrahi]
+  n_test_per_topic: 800
+  split_seed: 4242
+  distractors: {n: 10000, seed: 4243}
+  seeds: [42, 43, 44]
+  reference_model: "general_s{seed}"
+  candidate_model: "gen_D_ep3_lr4e-5_s{seed}"
+  bootstrap: {n: 10000, seed: 42, ci: 0.95}
+  practical_margin_ndcg: 0.01
+  out_file: compare_confirm_d3.json
+  # Kullanıcı onayı chat'te, testten ÖNCE verildi (19 Aralık 2026): "Evet, doğrulama testi"
+  approved_by_user: "2026-12-19 'Evet, doğrulama testi' (yeni doğrulama testini tek sefer açma onayı)"
+
+# ===== D3 HATA ANALİZİ (ön kayıt, 19 Aralık; sonuç/örnek görülmeden yazıldı). Deney değil, tanı: eğitim yok, TEST OKUNMAZ (yalnız train ve val). =====
+# Etiket kategorileri (soru başına İLK uyan): 1 soru belirsiz | 2 altın cevap şablon | 3 altın cevap uygun değil | 4 başka cevap da uygun | 5 model hatası (yalnız altın uygun).
+# Kör etiketleme: altın + modelin altın dışı ilk 3 cevabı karışık sırada, hangisi altın belli değil; hatalı ve doğru bilinen sorular karışık.
+# Yorum kuralı: hatalı grupta bir sorun sınıfı (veri = 1+2+3 | ölçüm = 4 | model = 5) > %50 ise "baskın", değilse "karışık". D4'ün ana değişikliği buna göre önerilir.
+# Sınırlama: tek etiketleyici, tıp uzmanı değil; n=75 için oranların %95 belirsizliği yaklaşık ±11 puan.
+hata_analizi:
+  split: val                 # TEST YASAK
+  model_seed_for_examples: 42
+  seeds_for_metrics: [42, 43, 44]
+  wrong_definition: "altın pasaj sırası > 10 (general, seed 42)"
+  n_wrong: 75                # konulara dengeli
+  n_correct: 25
+  n_candidates_from_model: 3
+  train_sample_per_topic: 300   # havuz: bu soruların pozitifleri + val çeldiricileri
+  sample_seed: 42
+  output_dir: results_d3/hata_analizi
+  # EK (19 Aralık, etiketler ve sorular görülmeden yazıldı): kullanıcı onayı "10 tane doldurdum.gerisi sende".
+  # Kalan satırları yapay zekâ (Claude) kör etiketler; anahtar_ACMA.json ve kullanıcının G-I sütunları etiketleme bitene kadar okunmaz.
+  # Claude 100 satırın hepsini etiketler. Birleşik sayım: kullanıcının doldurduğu satırlarda KULLANICI etiketi, diğerlerinde Claude etiketi.
+  # Uyum: ortak satırlarda kategori uyumu raporlanır (n küçük, yalnız gösterge). Raporda "yapay zekâ etiketi, insan kontrolü sınırlı" diye yazılır.

@@ -1,0 +1,16 @@
+{
+  "val": {
+    "kaynak_satir": 82197,
+    "kaynak_benzersiz_pasaj": 88300,
+    "secim_oncesi_uygun_aday": 84591,
+    "secilen": 10000,
+    "sha256": "b993b40eb85135d7fe0a613e31d2f621bbbd6a0f91d90538c51f883c98264ad0"
+  },
+  "test": {
+    "kaynak_satir": 164252,
+    "kaynak_benzersiz_pasaj": 153595,
+    "secim_oncesi_uygun_aday": 144208,
+    "secilen": 10000,
+    "sha256": "1b2f133899caf2a928fca9849325e9b428becf02a24a235d7f6b257cd577d9c2"
+  }
+}

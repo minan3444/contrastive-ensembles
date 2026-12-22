@@ -1,0 +1,94 @@
+{
+  "model": "ytu-ce-cosmos/modernbert-tr-embed",
+  "revision": "855820e0079102805908d60d32cd9fd59c970b80",
+  "split": "val",
+  "k": 10,
+  "max_seq_length": 256,
+  "query_prompt": "Instruct: Given a web search query, retrieve relevant passages that answer the query\nQuery:",
+  "havuz": {
+    "soru": 900,
+    "benzersiz_pasaj": 11786,
+    "cekidirici": 10000,
+    "cekidirici_sha256": "b993b40eb85135d7fe0a613e31d2f621bbbd6a0f91d90538c51f883c98264ad0",
+    "soru_pasaji": 1786,
+    "benzersiz_pozitif": 898,
+    "benzersiz_negatif": 888
+  },
+  "kirpilma": {
+    "pasaj_token_medyan": 65,
+    "pasaj_token_p99": 112,
+    "pasaj_token_max": 1812,
+    "pasaj_>max_seq": 8.484642796538266e-05,
+    "sorgu(prompt dahil)_token_max": 58
+  },
+  "genel": {
+    "recall": {
+      "mean": 0.9788888888888889,
+      "se": 0.004794489803843644
+    },
+    "mrr": {
+      "mean": 0.9235101410934745,
+      "se": 0.007422370681141711
+    },
+    "ndcg": {
+      "mean": 0.9373432487504414,
+      "se": 0.0063884431190576385
+    },
+    "n_soru": 900
+  },
+  "konu": {
+    "teknoloji": {
+      "recall": {
+        "mean": 0.9833333333333333,
+        "se": 0.007403535467669016
+      },
+      "mrr": {
+        "mean": 0.9322354497354498,
+        "se": 0.011916414968934166
+      },
+      "ndcg": {
+        "mean": 0.9451328071520263,
+        "se": 0.010150888478138598
+      },
+      "n_soru": 300
+    },
+    "yemek_beslenme": {
+      "recall": {
+        "mean": 0.98,
+        "se": 0.008096409047527363
+      },
+      "mrr": {
+        "mean": 0.9053134920634922,
+        "se": 0.014050997650105597
+      },
+      "ndcg": {
+        "mean": 0.9237678962604586,
+        "se": 0.011813715063137916
+      },
+      "n_soru": 300
+    },
+    "cografya_seyahat": {
+      "recall": {
+        "mean": 0.9733333333333334,
+        "se": 0.00931707454688573
+      },
+      "mrr": {
+        "mean": 0.9329814814814813,
+        "se": 0.012483439305230914
+      },
+      "ndcg": {
+        "mean": 0.9431290428388394,
+        "se": 0.011162131337033232
+      },
+      "n_soru": 300
+    }
+  },
+  "ortam": {
+    "torch": "2.14.1+cu130",
+    "cuda": true,
+    "device": "cuda:0",
+    "sure_sn": 42.2,
+    "sentence_transformers": "5.5.1",
+    "transformers": "5.5.4"
+  }
+}

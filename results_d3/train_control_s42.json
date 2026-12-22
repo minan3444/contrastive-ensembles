@@ -1,0 +1,302 @@
+{
+  "model_adi": "control_s42",
+  "tohum": 42,
+  "mod": "full",
+  "veri": "control",
+  "val_konusu": "tum_konular",
+  "loss": "mnrl",
+  "lr": 2e-05,
+  "hardneg": true,
+  "subset": null,
+  "n_benzersiz_soru": 2000,
+  "epoch": 3,
+  "batch_size": 32,
+  "n_soru": 2000,
+  "n_ornek": 2000,
+  "toplam_adim": 189,
+  "eval_adimi": 19,
+  "margin": null,
+  "mnrl_scale": 20,
+  "baz_model": "ytu-ce-cosmos/modernbert-tr-embed",
+  "revizyon": "855820e0079102805908d60d32cd9fd59c970b80",
+  "query_prompt": "Instruct: Given a web search query, retrieve relevant passages that answer the query\nQuery:",
+  "aday_kumesi": "adim 0 + duzenli adimlar + son adim",
+  "degerlendirme_suresi_sn": 25.2,
+  "adim0_val": {
+    "val_control_s42_cosine_accuracy@10": 0.26222222222222225,
+    "val_control_s42_cosine_precision@10": 0.026222222222222223,
+    "val_control_s42_cosine_recall@10": 0.26222222222222225,
+    "val_control_s42_cosine_ndcg@10": 0.18196739867805525,
+    "val_control_s42_cosine_mrr@10": 0.15718805114638437,
+    "val_control_s42_cosine_map@100": 0.16487587959065605
+  },
+  "adim0_kosinus": {
+    "pozitif_cos": {
+      "ort": 0.7515944838523865,
+      "std": 0.071600042283535,
+      "p5": 0.6277725100517273,
+      "medyan": 0.7557069659233093,
+      "p95": 0.8581399917602539
+    },
+    "negatif_cos": {
+      "ort": NaN
+    },
+    "negatif_cos>1-margin": NaN,
+    "poz>neg dogruluk": NaN
+  },
+  "egitim_suresi_sn": 247.0,
+  "devam_edildi": false,
+  "adim_sayisi": 189,
+  "adim_suresi_sn": 1.307,
+  "gpu_bellek_tepe_GB": 18.07,
+  "gpu": "NVIDIA A100-SXM4-80GB",
+  "loss_egrisi": [
+    {
+      "adim": 10,
+      "loss": 2.5936473846435546
+    },
+    {
+      "adim": 20,
+      "loss": 2.1305103302001953
+    },
+    {
+      "adim": 30,
+      "loss": 1.6869686126708985
+    },
+    {
+      "adim": 40,
+      "loss": 1.5351800918579102
+    },
+    {
+      "adim": 50,
+      "loss": 1.5318171501159668
+    },
+    {
+      "adim": 60,
+      "loss": 1.5089056015014648
+    },
+    {
+      "adim": 70,
+      "loss": 1.0861610412597655
+    },
+    {
+      "adim": 80,
+      "loss": 1.0568471908569337
+    },
+    {
+      "adim": 90,
+      "loss": 1.0225576400756835
+    },
+    {
+      "adim": 100,
+      "loss": 0.8636673927307129
+    },
+    {
+      "adim": 110,
+      "loss": 0.9990113258361817
+    },
+    {
+      "adim": 120,
+      "loss": 0.9334762573242188
+    },
+    {
+      "adim": 130,
+      "loss": 0.8279600143432617
+    },
+    {
+      "adim": 140,
+      "loss": 0.6311849117279053
+    },
+    {
+      "adim": 150,
+      "loss": 0.5855671405792237
+    },
+    {
+      "adim": 160,
+      "loss": 0.6174850463867188
+    },
+    {
+      "adim": 170,
+      "loss": 0.5836527347564697
+    },
+    {
+      "adim": 180,
+      "loss": 0.6751105308532714
+    }
+  ],
+  "val_gecmisi": [
+    {
+      "adim": 0,
+      "eval_val_control_s42_cosine_accuracy@10": 0.26222222222222225,
+      "eval_val_control_s42_cosine_precision@10": 0.026222222222222223,
+      "eval_val_control_s42_cosine_recall@10": 0.26222222222222225,
+      "eval_val_control_s42_cosine_ndcg@10": 0.18196739867805525,
+      "eval_val_control_s42_cosine_mrr@10": 0.15718805114638437,
+      "eval_val_control_s42_cosine_map@100": 0.16487587959065605
+    },
+    {
+      "adim": 19,
+      "eval_val_control_s42_cosine_accuracy@10": 0.33666666666666667,
+      "eval_val_control_s42_cosine_precision@10": 0.03366666666666667,
+      "eval_val_control_s42_cosine_recall@10": 0.33666666666666667,
+      "eval_val_control_s42_cosine_ndcg@10": 0.23397692111352555,
+      "eval_val_control_s42_cosine_mrr@10": 0.20202006172839504,
+      "eval_val_control_s42_cosine_map@100": 0.21141351772083744,
+      "eval_runtime": 10.2692,
+      "eval_samples_per_second": 0.0,
+      "eval_steps_per_second": 0.0,
+      "epoch": 0.30158730158730157
+    },
+    {
+      "adim": 38,
+      "eval_val_control_s42_cosine_accuracy@10": 0.35555555555555557,
+      "eval_val_control_s42_cosine_precision@10": 0.035555555555555556,
+      "eval_val_control_s42_cosine_recall@10": 0.35555555555555557,
+      "eval_val_control_s42_cosine_ndcg@10": 0.24218850318488847,
+      "eval_val_control_s42_cosine_mrr@10": 0.20725925925925925,
+      "eval_val_control_s42_cosine_map@100": 0.21688261081995122,
+      "eval_runtime": 9.9101,
+      "eval_samples_per_second": 0.0,
+      "eval_steps_per_second": 0.0,
+      "epoch": 0.6031746031746031
+    },
+    {
+      "adim": 57,
+      "eval_val_control_s42_cosine_accuracy@10": 0.37333333333333335,
+      "eval_val_control_s42_cosine_precision@10": 0.037333333333333336,
+      "eval_val_control_s42_cosine_recall@10": 0.37333333333333335,
+      "eval_val_control_s42_cosine_ndcg@10": 0.25543885085095824,
+      "eval_val_control_s42_cosine_mrr@10": 0.21906283068783064,
+      "eval_val_control_s42_cosine_map@100": 0.228915474376899,
+      "eval_runtime": 10.2245,
+      "eval_samples_per_second": 0.0,
+      "eval_steps_per_second": 0.0,
+      "epoch": 0.9047619047619048
+    },
+    {
+      "adim": 76,
+      "eval_val_control_s42_cosine_accuracy@10": 0.37777777777777777,
+      "eval_val_control_s42_cosine_precision@10": 0.03777777777777778,
+      "eval_val_control_s42_cosine_recall@10": 0.37777777777777777,
+      "eval_val_control_s42_cosine_ndcg@10": 0.26265416462068,
+      "eval_val_control_s42_cosine_mrr@10": 0.2270958994708992,
+      "eval_val_control_s42_cosine_map@100": 0.23717273272480668,
+      "eval_runtime": 10.2538,
+      "eval_samples_per_second": 0.0,
+      "eval_steps_per_second": 0.0,
+      "epoch": 1.2063492063492063
+    },
+    {
+      "adim": 95,
+      "eval_val_control_s42_cosine_accuracy@10": 0.365,
+      "eval_val_control_s42_cosine_precision@10": 0.03649999999999999,
+      "eval_val_control_s42_cosine_recall@10": 0.365,
+      "eval_val_control_s42_cosine_ndcg@10": 0.25645674438177657,
+      "eval_val_control_s42_cosine_mrr@10": 0.2228377425044089,
+      "eval_val_control_s42_cosine_map@100": 0.2336381165912784,
+      "eval_runtime": 10.0775,
+      "eval_samples_per_second": 0.0,
+      "eval_steps_per_second": 0.0,
+      "epoch": 1.507936507936508
+    },
+    {
+      "adim": 114,
+      "eval_val_control_s42_cosine_accuracy@10": 0.3711111111111111,
+      "eval_val_control_s42_cosine_precision@10": 0.037111111111111116,
+      "eval_val_control_s42_cosine_recall@10": 0.3711111111111111,
+      "eval_val_control_s42_cosine_ndcg@10": 0.25960599084373864,
+      "eval_val_control_s42_cosine_mrr@10": 0.22523280423280398,
+      "eval_val_control_s42_cosine_map@100": 0.23580936497447283,
+      "eval_runtime": 10.1024,
+      "eval_samples_per_second": 0.0,
+      "eval_steps_per_second": 0.0,
+      "epoch": 1.8095238095238095
+    },
+    {
+      "adim": 133,
+      "eval_val_control_s42_cosine_accuracy@10": 0.36833333333333335,
+      "eval_val_control_s42_cosine_precision@10": 0.03683333333333333,
+      "eval_val_control_s42_cosine_recall@10": 0.36833333333333335,
+      "eval_val_control_s42_cosine_ndcg@10": 0.25646758198612524,
+      "eval_val_control_s42_cosine_mrr@10": 0.2220194003527335,
+      "eval_val_control_s42_cosine_map@100": 0.23273645383124372,
+      "eval_runtime": 10.084,
+      "eval_samples_per_second": 0.0,
+      "eval_steps_per_second": 0.0,
+      "epoch": 2.111111111111111
+    },
+    {
+      "adim": 152,
+      "eval_val_control_s42_cosine_accuracy@10": 0.3616666666666667,
+      "eval_val_control_s42_cosine_precision@10": 0.036166666666666666,
+      "eval_val_control_s42_cosine_recall@10": 0.3616666666666667,
+      "eval_val_control_s42_cosine_ndcg@10": 0.2540937173052338,
+      "eval_val_control_s42_cosine_mrr@10": 0.2210414462081127,
+      "eval_val_control_s42_cosine_map@100": 0.23180254007402015,
+      "eval_runtime": 11.9888,
+      "eval_samples_per_second": 0.0,
+      "eval_steps_per_second": 0.0,
+      "epoch": 2.4126984126984126
+    },
+    {
+      "adim": 171,
+      "eval_val_control_s42_cosine_accuracy@10": 0.365,
+      "eval_val_control_s42_cosine_precision@10": 0.03649999999999999,
+      "eval_val_control_s42_cosine_recall@10": 0.365,
+      "eval_val_control_s42_cosine_ndcg@10": 0.2552374069634659,
+      "eval_val_control_s42_cosine_mrr@10": 0.22165013227513214,
+      "eval_val_control_s42_cosine_map@100": 0.23225174018750355,
+      "eval_runtime": 10.179,
+      "eval_samples_per_second": 0.0,
+      "eval_steps_per_second": 0.0,
+      "epoch": 2.7142857142857144
+    },
+    {
+      "adim": 189,
+      "eval_val_control_s42_cosine_accuracy@10": 0.365,
+      "eval_val_control_s42_cosine_precision@10": 0.036500000000000005,
+      "eval_val_control_s42_cosine_recall@10": 0.365,
+      "eval_val_control_s42_cosine_ndcg@10": 0.2549482752669292,
+      "eval_val_control_s42_cosine_mrr@10": 0.2212277336860669,
+      "eval_val_control_s42_cosine_map@100": 0.23182127588621024,
+      "eval_runtime": 10.146,
+      "eval_samples_per_second": 0.0,
+      "eval_steps_per_second": 0.0,
+      "epoch": 3.0
+    }
+  ],
+  "adim0_ndcg@10": 0.18196739867805525,
+  "son_adim_ndcg@10": 0.2549482752669292,
+  "en_iyi_adim": 76,
+  "en_iyi_ndcg@10": 0.26265416462068,
+  "kazanc_ndcg@10": 0.0807,
+  "adim0_en_iyi_olurdu": false,
+  "checkpoint_kurali": "yalniz egitilmis adimlar (>0)",
+  "en_iyi_val": {
+    "val_control_s42_cosine_accuracy@10": 0.37833333333333335,
+    "val_control_s42_cosine_precision@10": 0.03783333333333333,
+    "val_control_s42_cosine_recall@10": 0.37833333333333335,
+    "val_control_s42_cosine_ndcg@10": 0.26228864291880516,
+    "val_control_s42_cosine_mrr@10": 0.22647861552028195,
+    "val_control_s42_cosine_map@100": 0.23646093747590205
+  },
+  "en_iyi_kosinus": {
+    "pozitif_cos": {
+      "ort": 0.5460675954818726,
+      "std": 0.1302349865436554,
+      "p5": 0.3256978988647461,
+      "medyan": 0.5445901155471802,
+      "p95": 0.7563983201980591
+    },
+    "negatif_cos": {
+      "ort": NaN
+    },
+    "negatif_cos>1-margin": NaN,
+    "poz>neg dogruluk": NaN
+  },
+  "ortam": {
+    "torch": "2.14.1+cu130",
+    "sentence_transformers": "5.5.1",
+    "transformers": "5.5.4"
+  }
+}

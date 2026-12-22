@@ -1,0 +1,302 @@
+{
+  "model_adi": "expert_cocuk_sagligi_s44",
+  "tohum": 44,
+  "mod": "full",
+  "veri": "expert_cocuk_sagligi",
+  "val_konusu": "cocuk_sagligi",
+  "loss": "mnrl",
+  "lr": 2e-05,
+  "hardneg": true,
+  "subset": null,
+  "n_benzersiz_soru": 2000,
+  "epoch": 3,
+  "batch_size": 32,
+  "n_soru": 2000,
+  "n_ornek": 2000,
+  "toplam_adim": 189,
+  "eval_adimi": 19,
+  "margin": null,
+  "mnrl_scale": 20,
+  "baz_model": "ytu-ce-cosmos/modernbert-tr-embed",
+  "revizyon": "855820e0079102805908d60d32cd9fd59c970b80",
+  "query_prompt": "Instruct: Given a web search query, retrieve relevant passages that answer the query\nQuery:",
+  "aday_kumesi": "adim 0 + duzenli adimlar + son adim",
+  "degerlendirme_suresi_sn": 21.2,
+  "adim0_val": {
+    "val_expert_cocuk_sagligi_s44_cosine_accuracy@10": 0.3233333333333333,
+    "val_expert_cocuk_sagligi_s44_cosine_precision@10": 0.03233333333333334,
+    "val_expert_cocuk_sagligi_s44_cosine_recall@10": 0.3233333333333333,
+    "val_expert_cocuk_sagligi_s44_cosine_ndcg@10": 0.21825866227043278,
+    "val_expert_cocuk_sagligi_s44_cosine_mrr@10": 0.18584391534391545,
+    "val_expert_cocuk_sagligi_s44_cosine_map@100": 0.19354978430395864
+  },
+  "adim0_kosinus": {
+    "pozitif_cos": {
+      "ort": 0.7654076814651489,
+      "std": 0.06566710770130157,
+      "p5": 0.6561456918716431,
+      "medyan": 0.7688146829605103,
+      "p95": 0.8610124588012695
+    },
+    "negatif_cos": {
+      "ort": NaN
+    },
+    "negatif_cos>1-margin": NaN,
+    "poz>neg dogruluk": NaN
+  },
+  "egitim_suresi_sn": 233.1,
+  "devam_edildi": false,
+  "adim_sayisi": 189,
+  "adim_suresi_sn": 1.233,
+  "gpu_bellek_tepe_GB": 18.11,
+  "gpu": "NVIDIA A100-SXM4-80GB",
+  "loss_egrisi": [
+    {
+      "adim": 10,
+      "loss": 2.7565614700317385
+    },
+    {
+      "adim": 20,
+      "loss": 2.0839006423950197
+    },
+    {
+      "adim": 30,
+      "loss": 1.7507879257202148
+    },
+    {
+      "adim": 40,
+      "loss": 1.4322280883789062
+    },
+    {
+      "adim": 50,
+      "loss": 1.3929195404052734
+    },
+    {
+      "adim": 60,
+      "loss": 1.4199633598327637
+    },
+    {
+      "adim": 70,
+      "loss": 1.0593464851379395
+    },
+    {
+      "adim": 80,
+      "loss": 0.9708990097045899
+    },
+    {
+      "adim": 90,
+      "loss": 0.9044257164001465
+    },
+    {
+      "adim": 100,
+      "loss": 0.8847903251647949
+    },
+    {
+      "adim": 110,
+      "loss": 0.9229761123657226
+    },
+    {
+      "adim": 120,
+      "loss": 0.8985017776489258
+    },
+    {
+      "adim": 130,
+      "loss": 0.767121696472168
+    },
+    {
+      "adim": 140,
+      "loss": 0.628355884552002
+    },
+    {
+      "adim": 150,
+      "loss": 0.6776084899902344
+    },
+    {
+      "adim": 160,
+      "loss": 0.5749743461608887
+    },
+    {
+      "adim": 170,
+      "loss": 0.5544188022613525
+    },
+    {
+      "adim": 180,
+      "loss": 0.611796760559082
+    }
+  ],
+  "val_gecmisi": [
+    {
+      "adim": 0,
+      "eval_val_expert_cocuk_sagligi_s44_cosine_accuracy@10": 0.3233333333333333,
+      "eval_val_expert_cocuk_sagligi_s44_cosine_precision@10": 0.03233333333333334,
+      "eval_val_expert_cocuk_sagligi_s44_cosine_recall@10": 0.3233333333333333,
+      "eval_val_expert_cocuk_sagligi_s44_cosine_ndcg@10": 0.21825866227043278,
+      "eval_val_expert_cocuk_sagligi_s44_cosine_mrr@10": 0.18584391534391545,
+      "eval_val_expert_cocuk_sagligi_s44_cosine_map@100": 0.19354978430395864
+    },
+    {
+      "adim": 19,
+      "eval_val_expert_cocuk_sagligi_s44_cosine_accuracy@10": 0.4166666666666667,
+      "eval_val_expert_cocuk_sagligi_s44_cosine_precision@10": 0.04166666666666667,
+      "eval_val_expert_cocuk_sagligi_s44_cosine_recall@10": 0.4166666666666667,
+      "eval_val_expert_cocuk_sagligi_s44_cosine_ndcg@10": 0.283359787024774,
+      "eval_val_expert_cocuk_sagligi_s44_cosine_mrr@10": 0.2419761904761905,
+      "eval_val_expert_cocuk_sagligi_s44_cosine_map@100": 0.250670088409711,
+      "eval_runtime": 8.8379,
+      "eval_samples_per_second": 0.0,
+      "eval_steps_per_second": 0.0,
+      "epoch": 0.30158730158730157
+    },
+    {
+      "adim": 38,
+      "eval_val_expert_cocuk_sagligi_s44_cosine_accuracy@10": 0.4066666666666667,
+      "eval_val_expert_cocuk_sagligi_s44_cosine_precision@10": 0.04066666666666666,
+      "eval_val_expert_cocuk_sagligi_s44_cosine_recall@10": 0.4066666666666667,
+      "eval_val_expert_cocuk_sagligi_s44_cosine_ndcg@10": 0.2880836396770098,
+      "eval_val_expert_cocuk_sagligi_s44_cosine_mrr@10": 0.2509140211640212,
+      "eval_val_expert_cocuk_sagligi_s44_cosine_map@100": 0.2624528295573392,
+      "eval_runtime": 8.7208,
+      "eval_samples_per_second": 0.0,
+      "eval_steps_per_second": 0.0,
+      "epoch": 0.6031746031746031
+    },
+    {
+      "adim": 57,
+      "eval_val_expert_cocuk_sagligi_s44_cosine_accuracy@10": 0.42,
+      "eval_val_expert_cocuk_sagligi_s44_cosine_precision@10": 0.042,
+      "eval_val_expert_cocuk_sagligi_s44_cosine_recall@10": 0.42,
+      "eval_val_expert_cocuk_sagligi_s44_cosine_ndcg@10": 0.29582114423519307,
+      "eval_val_expert_cocuk_sagligi_s44_cosine_mrr@10": 0.25617989417989423,
+      "eval_val_expert_cocuk_sagligi_s44_cosine_map@100": 0.26803060911968807,
+      "eval_runtime": 8.864,
+      "eval_samples_per_second": 0.0,
+      "eval_steps_per_second": 0.0,
+      "epoch": 0.9047619047619048
+    },
+    {
+      "adim": 76,
+      "eval_val_expert_cocuk_sagligi_s44_cosine_accuracy@10": 0.43666666666666665,
+      "eval_val_expert_cocuk_sagligi_s44_cosine_precision@10": 0.04366666666666666,
+      "eval_val_expert_cocuk_sagligi_s44_cosine_recall@10": 0.43666666666666665,
+      "eval_val_expert_cocuk_sagligi_s44_cosine_ndcg@10": 0.3041757801556021,
+      "eval_val_expert_cocuk_sagligi_s44_cosine_mrr@10": 0.2627328042328043,
+      "eval_val_expert_cocuk_sagligi_s44_cosine_map@100": 0.2739209632800234,
+      "eval_runtime": 8.9138,
+      "eval_samples_per_second": 0.0,
+      "eval_steps_per_second": 0.0,
+      "epoch": 1.2063492063492063
+    },
+    {
+      "adim": 95,
+      "eval_val_expert_cocuk_sagligi_s44_cosine_accuracy@10": 0.43333333333333335,
+      "eval_val_expert_cocuk_sagligi_s44_cosine_precision@10": 0.043333333333333335,
+      "eval_val_expert_cocuk_sagligi_s44_cosine_recall@10": 0.43333333333333335,
+      "eval_val_expert_cocuk_sagligi_s44_cosine_ndcg@10": 0.3076540153515435,
+      "eval_val_expert_cocuk_sagligi_s44_cosine_mrr@10": 0.26847883597883604,
+      "eval_val_expert_cocuk_sagligi_s44_cosine_map@100": 0.2802929083792383,
+      "eval_runtime": 9.0209,
+      "eval_samples_per_second": 0.0,
+      "eval_steps_per_second": 0.0,
+      "epoch": 1.507936507936508
+    },
+    {
+      "adim": 114,
+      "eval_val_expert_cocuk_sagligi_s44_cosine_accuracy@10": 0.43333333333333335,
+      "eval_val_expert_cocuk_sagligi_s44_cosine_precision@10": 0.043333333333333335,
+      "eval_val_expert_cocuk_sagligi_s44_cosine_recall@10": 0.43333333333333335,
+      "eval_val_expert_cocuk_sagligi_s44_cosine_ndcg@10": 0.31475254174677986,
+      "eval_val_expert_cocuk_sagligi_s44_cosine_mrr@10": 0.27762433862433866,
+      "eval_val_expert_cocuk_sagligi_s44_cosine_map@100": 0.2892969845546632,
+      "eval_runtime": 8.914,
+      "eval_samples_per_second": 0.0,
+      "eval_steps_per_second": 0.0,
+      "epoch": 1.8095238095238095
+    },
+    {
+      "adim": 133,
+      "eval_val_expert_cocuk_sagligi_s44_cosine_accuracy@10": 0.43,
+      "eval_val_expert_cocuk_sagligi_s44_cosine_precision@10": 0.043000000000000003,
+      "eval_val_expert_cocuk_sagligi_s44_cosine_recall@10": 0.43,
+      "eval_val_expert_cocuk_sagligi_s44_cosine_ndcg@10": 0.30464906778988826,
+      "eval_val_expert_cocuk_sagligi_s44_cosine_mrr@10": 0.2655132275132276,
+      "eval_val_expert_cocuk_sagligi_s44_cosine_map@100": 0.2772438308883575,
+      "eval_runtime": 8.7577,
+      "eval_samples_per_second": 0.0,
+      "eval_steps_per_second": 0.0,
+      "epoch": 2.111111111111111
+    },
+    {
+      "adim": 152,
+      "eval_val_expert_cocuk_sagligi_s44_cosine_accuracy@10": 0.42333333333333334,
+      "eval_val_expert_cocuk_sagligi_s44_cosine_precision@10": 0.042333333333333334,
+      "eval_val_expert_cocuk_sagligi_s44_cosine_recall@10": 0.42333333333333334,
+      "eval_val_expert_cocuk_sagligi_s44_cosine_ndcg@10": 0.30352222742022944,
+      "eval_val_expert_cocuk_sagligi_s44_cosine_mrr@10": 0.26606481481481487,
+      "eval_val_expert_cocuk_sagligi_s44_cosine_map@100": 0.2781720286824863,
+      "eval_runtime": 8.9136,
+      "eval_samples_per_second": 0.0,
+      "eval_steps_per_second": 0.0,
+      "epoch": 2.4126984126984126
+    },
+    {
+      "adim": 171,
+      "eval_val_expert_cocuk_sagligi_s44_cosine_accuracy@10": 0.43333333333333335,
+      "eval_val_expert_cocuk_sagligi_s44_cosine_precision@10": 0.043333333333333335,
+      "eval_val_expert_cocuk_sagligi_s44_cosine_recall@10": 0.43333333333333335,
+      "eval_val_expert_cocuk_sagligi_s44_cosine_ndcg@10": 0.30526412311266293,
+      "eval_val_expert_cocuk_sagligi_s44_cosine_mrr@10": 0.2658809523809525,
+      "eval_val_expert_cocuk_sagligi_s44_cosine_map@100": 0.27707907341563165,
+      "eval_runtime": 9.0422,
+      "eval_samples_per_second": 0.0,
+      "eval_steps_per_second": 0.0,
+      "epoch": 2.7142857142857144
+    },
+    {
+      "adim": 189,
+      "eval_val_expert_cocuk_sagligi_s44_cosine_accuracy@10": 0.43333333333333335,
+      "eval_val_expert_cocuk_sagligi_s44_cosine_precision@10": 0.043333333333333335,
+      "eval_val_expert_cocuk_sagligi_s44_cosine_recall@10": 0.43333333333333335,
+      "eval_val_expert_cocuk_sagligi_s44_cosine_ndcg@10": 0.3036579364293839,
+      "eval_val_expert_cocuk_sagligi_s44_cosine_mrr@10": 0.26355687830687846,
+      "eval_val_expert_cocuk_sagligi_s44_cosine_map@100": 0.2748326815799403,
+      "eval_runtime": 9.049,
+      "eval_samples_per_second": 0.0,
+      "eval_steps_per_second": 0.0,
+      "epoch": 3.0
+    }
+  ],
+  "adim0_ndcg@10": 0.21825866227043278,
+  "son_adim_ndcg@10": 0.3036579364293839,
+  "en_iyi_adim": 114,
+  "en_iyi_ndcg@10": 0.31475254174677986,
+  "kazanc_ndcg@10": 0.0965,
+  "adim0_en_iyi_olurdu": false,
+  "checkpoint_kurali": "yalniz egitilmis adimlar (>0)",
+  "en_iyi_val": {
+    "val_expert_cocuk_sagligi_s44_cosine_accuracy@10": 0.43666666666666665,
+    "val_expert_cocuk_sagligi_s44_cosine_precision@10": 0.04366666666666667,
+    "val_expert_cocuk_sagligi_s44_cosine_recall@10": 0.43666666666666665,
+    "val_expert_cocuk_sagligi_s44_cosine_ndcg@10": 0.3137478375882117,
+    "val_expert_cocuk_sagligi_s44_cosine_mrr@10": 0.2753650793650794,
+    "val_expert_cocuk_sagligi_s44_cosine_map@100": 0.2868028237149136
+  },
+  "en_iyi_kosinus": {
+    "pozitif_cos": {
+      "ort": 0.5105035901069641,
+      "std": 0.13268868625164032,
+      "p5": 0.27818676829338074,
+      "medyan": 0.5166022181510925,
+      "p95": 0.7330936789512634
+    },
+    "negatif_cos": {
+      "ort": NaN
+    },
+    "negatif_cos>1-margin": NaN,
+    "poz>neg dogruluk": NaN
+  },
+  "ortam": {
+    "torch": "2.14.1+cu130",
+    "sentence_transformers": "5.5.1",
+    "transformers": "5.5.4"
+  }
+}

@@ -1,0 +1,153 @@
+{
+  "model_adi": "trial",
+  "mod": "trial",
+  "n_soru": 2500,
+  "n_cift": 5000,
+  "val_konusu": "teknoloji",
+  "baz_model": "ytu-ce-cosmos/modernbert-tr-embed",
+  "revizyon": "855820e0079102805908d60d32cd9fd59c970b80",
+  "query_prompt": "Instruct: Given a web search query, retrieve relevant passages that answer the query\nQuery:",
+  "degerlendirme_suresi_sn": 22.5,
+  "adim0_val": {
+    "val_trial_cosine_accuracy@10": 0.9833333333333333,
+    "val_trial_cosine_precision@10": 0.09833333333333331,
+    "val_trial_cosine_recall@10": 0.9833333333333333,
+    "val_trial_cosine_ndcg@10": 0.9450296048469651,
+    "val_trial_cosine_mrr@10": 0.9320687830687833,
+    "val_trial_cosine_map@100": 0.9330130758449724
+  },
+  "adim0_kosinus": {
+    "pozitif_cos": {
+      "ort": 0.7184522151947021,
+      "std": 0.0670228973031044,
+      "p5": 0.6012839674949646,
+      "medyan": 0.7240780591964722,
+      "p95": 0.8196538090705872
+    },
+    "negatif_cos": {
+      "ort": 0.5390831232070923,
+      "std": 0.086252860724926,
+      "p5": 0.39502856135368347,
+      "medyan": 0.5406327247619629,
+      "p95": 0.6773645877838135
+    },
+    "negatif_cos>1-margin (kayba katkı veren)": 0.68,
+    "pozitif_cos<1 (kayba katkı veren)": 1.0,
+    "poz>neg dogruluk": 0.9666666666666667
+  },
+  "egitim_suresi_sn": 33.0,
+  "devam_edildi": false,
+  "adim_sayisi": 157,
+  "adim_suresi_sn": 0.21,
+  "cift_per_sn": 151.5,
+  "gpu_bellek_tepe_GB": 8.59,
+  "gpu": "NVIDIA A100-SXM4-40GB",
+  "loss_egrisi": [
+    {
+      "adim": 10,
+      "loss": 0.019721589982509613
+    },
+    {
+      "adim": 20,
+      "loss": 0.018363890051841737
+    },
+    {
+      "adim": 30,
+      "loss": 0.017757341265678406
+    },
+    {
+      "adim": 40,
+      "loss": 0.01624129116535187
+    },
+    {
+      "adim": 50,
+      "loss": 0.014793020486831666
+    },
+    {
+      "adim": 60,
+      "loss": 0.01575600802898407
+    },
+    {
+      "adim": 70,
+      "loss": 0.014843468368053437
+    },
+    {
+      "adim": 80,
+      "loss": 0.016269303858280182
+    },
+    {
+      "adim": 90,
+      "loss": 0.015004310011863708
+    },
+    {
+      "adim": 100,
+      "loss": 0.015740379691123962
+    },
+    {
+      "adim": 110,
+      "loss": 0.01451917141675949
+    },
+    {
+      "adim": 120,
+      "loss": 0.01472545564174652
+    },
+    {
+      "adim": 130,
+      "loss": 0.014291293919086456
+    },
+    {
+      "adim": 140,
+      "loss": 0.015679553151130676
+    },
+    {
+      "adim": 150,
+      "loss": 0.015150840580463409
+    }
+  ],
+  "val_gecmisi": [
+    {
+      "adim": 157,
+      "eval_val_trial_cosine_accuracy@10": 0.9566666666666667,
+      "eval_val_trial_cosine_precision@10": 0.09566666666666665,
+      "eval_val_trial_cosine_recall@10": 0.9566666666666667,
+      "eval_val_trial_cosine_ndcg@10": 0.9002058243893782,
+      "eval_val_trial_cosine_mrr@10": 0.881702380952381,
+      "eval_val_trial_cosine_map@100": 0.8831574062615105,
+      "eval_runtime": 7.835,
+      "eval_samples_per_second": 0.0,
+      "eval_steps_per_second": 0.0
+    }
+  ],
+  "son_val": {
+    "val_trial_cosine_accuracy@10": 0.9566666666666667,
+    "val_trial_cosine_precision@10": 0.09566666666666665,
+    "val_trial_cosine_recall@10": 0.9566666666666667,
+    "val_trial_cosine_ndcg@10": 0.9002058243893782,
+    "val_trial_cosine_mrr@10": 0.881702380952381,
+    "val_trial_cosine_map@100": 0.8831574062615105
+  },
+  "son_kosinus": {
+    "pozitif_cos": {
+      "ort": 0.8200882077217102,
+      "std": 0.07571910321712494,
+      "p5": 0.676532506942749,
+      "medyan": 0.8295480608940125,
+      "p95": 0.9314836859703064
+    },
+    "negatif_cos": {
+      "ort": 0.6079012155532837,
+      "std": 0.1040942519903183,
+      "p5": 0.43671420216560364,
+      "medyan": 0.611457347869873,
+      "p95": 0.7796705961227417
+    },
+    "negatif_cos>1-margin (kayba katkı veren)": 0.85,
+    "pozitif_cos<1 (kayba katkı veren)": 1.0,
+    "poz>neg dogruluk": 0.96
+  },
+  "ortam": {
+    "torch": "2.14.1+cu130",
+    "sentence_transformers": "5.5.1",
+    "transformers": "5.5.4"
+  }
+}

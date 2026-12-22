@@ -1,0 +1,159 @@
+# Tüm sayılar ve seed'ler burada. Kod içine sabit sayı yazılmaz.
+seed: 42
+
+paths:
+  raw_dir: data/raw
+  processed_dir: data/processed
+  models_dir: models
+
+data:
+  dataset_id: newmindai/ms-marco-turkish-triplets
+  dataset_revision: 9aa65a04726340ce63be1624588dfe23187b2aea
+  columns: [query_text, pos_text, neg_text]
+  # Sorgu düzeyinde havuz bölmesi (etiketlemeden ÖNCE). Toplam 1.0 olmalı.
+  pool_fractions: {train: 0.70, val: 0.10, test: 0.20}
+  # Son kümeler (konu başına soru sayısı)
+  n_train: 2500
+  n_val: 300
+  n_test: 500
+  topics: [teknoloji, yemek_beslenme, cografya_seyahat]
+
+# Aşama 1 ölçümü için: pasaj çakışma tanısında kullanılan vekil train boyutu
+diagnostics:
+  proxy_train_queries: 7500
+
+# Çeviri/metin kalite filtresi: yalnızca metne bakan kural. Eşikler train havuzundaki
+# dağılıma bakılarak seçildi; aynı kural train, val ve test'e uygulanır.
+quality:
+  query_min_words: 2
+  query_max_words: 25
+  query_min_unique_ratio: 0.6     # >= 4 kelimelik sorgulara uygulanır (tekrar eden çeviri döngüleri)
+  query_min_alpha_ratio: 0.8      # harf+boşluk oranı (boşluk doldurma "____", sayı ağırlıklı sorgular)
+  passage_min_words: 8
+  passage_max_words: 150
+  passage_min_unique_ratio: 0.5
+  drop_urls: true
+
+# Şablon sınırı: bir konuda tek bir kalıbın payı, o kümenin kotasının en fazla bu oranı olur.
+# Aynı kural train, val ve test'e uygulanır (kota * oran, aşağı yuvarlanır).
+template_cap:
+  max_share: 0.15
+  keyword:               # normalize edilmiş kelime başı eşleşmesi
+    cografya_seyahat: ilçe
+    yemek_beslenme: kalori
+    teknoloji: bilgisayar
+
+# Etiket/çeviri doğruluğunu elle kontrol için örnek (test'ten ÖRNEK ALINMAZ)
+manual_check:
+  per_topic: 50
+  splits: [train, val]
+  seed: 42
+  out_file: etiket_kontrol_ornegi.md
+
+model:
+  id: ytu-ce-cosmos/modernbert-tr-embed
+  revision: 855820e0079102805908d60d32cd9fd59c970b80
+  # Modelin prompt'u "...Query:{text}" yer tutucusu içerir; sentence-transformers bunu biçimlendirmez, öne ekler.
+  # Bu yüzden şablon açıkça yazıldı: önek + soru. Tüm modellerde, eğitimde ve ölçümde aynı.
+  query_prompt: "Instruct: Given a web search query, retrieve relevant passages that answer the query\nQuery:"
+  max_seq_length: 256          # tüm modellerde ve değerlendirmede aynı
+
+eval:
+  k: 10
+  batch_size: 64
+  results_dir: results
+
+# Çeldirici pasajlar: değerlendirme havuzuna eklenir. Bir kez üretilir, dosyaya yazılır ve
+# TÜM modellerde (baseline, uzmanlar, genel, ensemble) aynı dosya kullanılır.
+distractors:
+  n_per_split: 10000
+  seed: 42
+  splits: [val, test]        # test için yalnız havuz kurulur, sonucu ölçülmez
+  hash_file: distractors_report.json
+
+# Eğitim: beş model (3 uzman, genel, kontrol), hepsi aynı ayarlarla
+train:
+  lr: 1.0e-6
+  batch_size: 32
+  epochs: 3
+  warmup_ratio: 0.1
+  weight_decay: 0.0
+  margin: 0.5                # ContrastiveLoss, kosinüs mesafesi
+  bf16: true
+  loss: contrastive          # SEÇENEK B ayarı (aşağıdaki option_b bölümüne bakın)
+  hardneg: true              # eğitimde orijinal negatif yerine minelenmiş zor negatif (hardneg_train.parquet)
+  select_trained_only: true # en iyi checkpoint yalnız eğitilmiş adımlar (>0) arasından; adım 0 yalnız kayıtta
+  mnrl_scale: 20.0
+  eval_points: 10            # her eğitimde yaklaşık 10 validation değerlendirmesi (adım 0 ve son adım ayrıca aday)
+  save_total_limit: 2
+  control:                   # karışık konulu, uzman boyutunda kontrol modeli
+    n_queries: 2500
+    seed: 42
+  trial_topic: teknoloji     # deneme eğitimi: bu uzmanın verisi, 1 epoch
+  trial_epochs: 1
+
+# Çeldirici yeniden kurma kuralı (sonuç görülmeden belirlendi): baseline val nDCG@10 bu eşiğe eşit
+# veya üstündeyse çeldiriciler aynı üç konudan yeniden kurulur ve baseline tekrar ölçülür.
+distractor_rebuild:
+  trigger_baseline_val_ndcg_at_least: 0.97
+
+# TANI DENEMESİ ve KABUL KURALI — denemeler çalıştırılmadan ÖNCE yazıldı, sonradan değiştirilmez.
+# İlk deneme (ContrastiveLoss, lr 2e-5, 1 epoch, teknoloji): val nDCG@10 0,9450 -> 0,9002 (düştü).
+diagnostic:
+  primary_topic: teknoloji          # adaylar bu uzmanın verisiyle ve bu konunun val soruları ile denenir
+  confirm_topic: yemek_beslenme     # kazanan ayar burada da doğrulanır
+  # Seçim ölçütü: validation nDCG@10 (o konunun val soruları, 11.786 pasajlık ortak havuz).
+  # Aday kümesi: adım 0 (eğitimsiz), düzenli değerlendirme adımları ve SON adım.
+  min_gain_ndcg: 0.01               # "baseline'ı en az 1-2 puan geçmeli": alt sınır 1 puan kabul kuralı
+  strong_gain_ndcg: 0.02            # 2 puan ve üstü "güçlü" olarak raporlanır; 1-2 arası "zayıf"
+  # Kabul: en iyi adım > 0 VE (en iyi nDCG@10 - adım 0 nDCG@10) >= min_gain_ndcg.
+  # Birden çok aday kabul edilirse en yüksek en-iyi nDCG@10'a sahip olan kazanır.
+  # Hiçbir aday kabul edilmezse DURULUR ve kullanıcıya bildirilir; beş modele geçilmez.
+  # Kazanan, confirm_topic uzmanında da aynı kuralla (kazanç >= min_gain_ndcg) doğrulanmalı;
+  # doğrulanmazsa DURULUR ve kullanıcıya bildirilir.
+  # Eşitlikte daha erken adım (adım 0 dahil) korunur. Test'e hiçbir aşamada dokunulmaz.
+  candidates:
+    - {name: diag_contrastive_lr5e-6, loss: contrastive, lr: 5.0e-6}
+    - {name: diag_contrastive_lr1e-6, loss: contrastive, lr: 1.0e-6}
+    - {name: diag_mnrl_lr2e-5, loss: mnrl, lr: 2.0e-5}
+
+# ===== TUR 2: ZOR NEGATİF MADENCİLİĞİ — denemeler çalıştırılmadan ÖNCE yazıldı, sonradan değiştirilmez =====
+# Tur 1 sonucu (results/diag_karar.json): hiçbir aday kabul edilmedi (en iyi kazançlar 0.0000, +0.0035, +0.0036).
+# Bu BİR TUR daha: kabul edilmezse seçenek B'ye geçilir (5 model, en az zarar veren ayar, sonuç dürüstçe raporlanır).
+hardneg:
+  # Madencilik YALNIZ train soruları ve train pasajlarıyla yapılır (nihai train kümesinin pozitif+negatif pasajları).
+  # Val ve test pasajlarına/sorularına dokunulmaz. Madencilikte eğitimsiz baz model ve aynı query_prompt kullanılır.
+  corpus: train_final_passages
+  skip_top: 2            # pozitif dışı en üstteki 2 pasaj atlanır (yanlış negatif riski)
+  min_gap: 0.05          # seçilen negatifin kosinüs skoru <= pozitifin skoru - 0.05 olmalı ("belirgin düşük")
+  num_negatives: 1       # kalan adaylar arasında en yüksek skorlu olan seçilir
+  top_k_search: 100      # ilk 100 aday içinde aranır; bulunamazsa o sorunun orijinal negatifi kullanılır (sayısı raporlanır)
+  out_file: hardneg_train.parquet
+  report_file: hardneg_report.json
+
+diagnostic_hardneg:
+  # Kural Tur 1 ile AYNI: ölçüt val nDCG@10 (primary_topic val soruları, 11.786 pasajlık havuz); aday kümesi adım 0,
+  # düzenli adımlar ve SON adım; kabul = en iyi adım > 0 VE kazanç >= 0.01; "güçlü" >= 0.02.
+  # Kazanan confirm_topic (yemek_beslenme) uzmanında da aynı kuralla doğrulanır. Doğrulanmazsa ya da hiçbir aday
+  # kabul edilmezse durulur ve seçenek B uygulanır. Test'e dokunulmaz.
+  min_gain_ndcg: 0.01
+  strong_gain_ndcg: 0.02
+  decision_file: diag_karar_hardneg.json
+  candidates:            # üçü de eğitimde orijinal negatif yerine MİNELENMİŞ zor negatifi kullanır
+    - {name: hn_mnrl_lr5e-6, loss: mnrl, lr: 5.0e-6, hardneg: true}
+    - {name: hn_mnrl_lr2e-5, loss: mnrl, lr: 2.0e-5, hardneg: true}
+    - {name: hn_contrastive_lr1e-6, loss: contrastive, lr: 1.0e-6, hardneg: true}
+
+# ===== SEÇENEK B (Tur 1 ve Tur 2 sonrası, kullanıcı kararı) — beş modeli "en az zarar veren" ayarla eğit =====
+# Tur 2 sonucu: hiçbir aday +0.01 geçmedi (kazançlar +0.001, 0.000, +0.005). Kullanıcı önceden: "olmazsa seçenek B".
+# Ayar seçim kuralı (sonuçlara bakılarak değil, burada tanımlandı): 6 adayın (Tur 1 + Tur 2, teknoloji val) arasından
+# SON ADIM nDCG@10'u adım 0'a en yakın (en az kayıp) olan. Test kullanılmadı. Kazanç iddiası YOKTUR.
+# Son adım farkları (son - adım0): contrastive 5e-6 -0.0265 | contrastive 1e-6 -0.0009 | mnrl 2e-5 -0.0112 |
+#   hn_mnrl 5e-6 -0.0051 | hn_mnrl 2e-5 -0.0167 | hn_contrastive 1e-6 0.0000  -> seçilen: hn_contrastive_lr1e-6
+# Not: bu seçim 300 val sorusunda, ~0.01 standart hatalı ölçümlere dayanır; farklar gürültü içinde olabilir.
+option_b:
+  chosen: hn_contrastive_lr1e-6
+  loss: contrastive
+  lr: 1.0e-6
+  hardneg: true
+  checkpoint_rule: en iyi val nDCG@10 (kendi konusu / genel için tüm konular), YALNIZ adım > 0; adım 0 ve son adım kayıtlı
