@@ -822,7 +822,9 @@ pres.addSection({ title: "Tartışma" });
     s.addText(a, { x: L + 1.2, y, w: 10.8, h: 0.6, isTextBox: true, margin: 0, valign: "middle", fontSize: 24, bold: true, color: C.background1 });
     s.addText(b, { x: L + 1.2, y: y + 0.62, w: 10.8, h: 0.55, isTextBox: true, margin: 0, valign: "top", fontSize: 17, color: C.accent4 });
   });
-  s.addText("Sorular?", { x: L, y: 6.2, w: 6, h: 0.6, isTextBox: true, margin: 0, fontSize: 26, bold: true, color: C.accent2, valign: "middle" });
+  s.addText("Sorular?", { x: L, y: 6.2, w: 3.5, h: 0.6, isTextBox: true, margin: 0, fontSize: 26, bold: true, color: C.accent2, valign: "middle" });
+  s.addText([{ text: "Kod ve sonuçlar: ", options: { color: C.accent4 } }, { text: "github.com/minan3444/contrastive-ensembles", options: { color: C.background1, bold: true, hyperlink: { url: "https://github.com/minan3444/contrastive-ensembles" } } }],
+    { x: L + 3.6, y: 6.2, w: CW - 3.6, h: 0.6, isTextBox: true, margin: 0, fontSize: 18, align: "right", valign: "middle", objectName: "GitHub bağlantısı" });
   s.addNotes("Üç cümlelik özet: ince ayar iyileşme payı olan veride işe yarıyor; uzmanlar bu kurguda genel modeli geçemedi; uzman ve genel skorlarını karıştırmak küçük ama gerçek bir kazanç sağladı. Nedenleri hipotez olarak sunuldu, ayrıştırılmadı.");
 }
 

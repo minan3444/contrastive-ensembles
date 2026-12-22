@@ -66,6 +66,7 @@ REFS = {
     "bootstrap": "B. Efron and R. J. Tibshirani, An Introduction to the Bootstrap. New York, NY, USA: Chapman & Hall, 1993.",
     "holm": "S. Holm, “A simple sequentially rejective multiple test procedure,” Scand. J. Statist., vol. 6, no. 2, pp. 65–70, 1979.",
     "amasyali": "M. F. Amasyalı, “Kolektif öğrenme: Kararların birleştirilmesi,” Kolektif Öğrenme Ders Notları, Yıldız Teknik Üniversitesi, 2020.",
+    "github": "minan3444, “contrastive-ensembles: Konu uzmanı gömme modelleri ve genel model karşılaştırması,” GitHub deposu, 2026. [Çevrimiçi]. Erişim: https://github.com/minan3444/contrastive-ensembles",
 }
 _order = []
 
@@ -620,6 +621,7 @@ body("Hazır bir Türkçe gömme modelinin ince ayarı, iyileşme payı olan sa�
      "görünmektedir (betimsel gözlem; ayrıca sınanmadı).")
 body("<b>Sonraki adımlar:</b> eşit veriyle genel–uzman kontrolü, genel + kontrol karışımı, uzmanların 4e-5 ile yeniden eğitilmesi "
      "(önceden kaydedilmiş bir kuralla, kullanılmamış bir testte) ve karışımın gecikme/bellek maliyetinin ölçülmesi.")
+body(f"Kod, yapılandırma dosyaları ve sonuç dosyaları açık depoda paylaşılmıştır {cite('github')}.")
 
 h1("Kaynakça")
 for i, k in enumerate(_order, start=1):

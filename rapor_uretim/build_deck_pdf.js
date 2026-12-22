@@ -243,6 +243,7 @@ function columns(s, labels, values, colors, max) {
   s.background = { color: INK };
   txt(s, "Teşekkürler", { x: 0.8, y: 2.5, w: 11.7, h: 1.2, fontFace: HEAD, fontSize: 54, bold: true, color: WHITE, align: "center", valign: "bottom" });
   txt(s, "Sorularınız?", { x: 0.8, y: 4.0, w: 11.7, h: 0.7, fontSize: 28, color: SOFT, align: "center" });
+  txt(s, "Kod ve sonuçlar: github.com/minan3444/contrastive-ensembles", { x: 0.8, y: 5.4, w: 11.7, h: 0.6, fontSize: 20, color: WHITE, align: "center" });
 }
 
 pres.writeFile({ fileName: OUT }).then(() => console.log("yazıldı:", OUT));
