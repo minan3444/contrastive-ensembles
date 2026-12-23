@@ -210,7 +210,7 @@ ABSTRACT = (
 )
 KEYWORDS = "Anahtar Kelimeler—bilgi getirme, gömme modeli, karşıt öğrenme, uzman topluluğu, Türkçe, ince ayar"
 
-AUTHOR = ("Ad Soyad\n<i>Bölüm / Program</i>\n<i>Üniversite veya Kurum</i>\nŞehir, Türkiye\ne-posta adresi")
+AUTHOR = ("Mehmet İnan\n<i>Elektronik ve Haberleşme Mühendisliği/ Haberleşme</i>\n<i>Yıldız Teknik Üniversitesi</i>\nİstanbul, Türkiye\nmehmet.inan@std.yildiz.edu.tr")
 
 
 def build_body():
@@ -454,6 +454,18 @@ def build_body():
         "D3'te 0,0255 [0,0194; 0,0316] düşüktür; yani aynı veri miktarında konuya odaklanmak fayda sağlamıştır. Genel "
         "model de kontrolden iyidir (D2: +0,0237, D3: +0,0353); bu kıyaslar düzeltmesiz ve betimseldir."))
     b.append(body(
+        "D3'te konu bazında da hiçbir uzman genel modeli geçmedi (Tablo IV). Fark dahiliye ve çocuk sağlığında 0,001, "
+        "diğer dört konuda 0,008 ile 0,020 arasındadır. Konu bazındaki bu karşılaştırma betimseldir."))
+    d3s = d3["sistemler_tohum_ortalamasi"]
+    t_konu = [["Konu", "Baseline", "Kontrol", "Uzman", "Genel"]]
+    for key, name in (("dahiliye", "Dahiliye"), ("cocuk_sagligi", "Çocuk sağlığı"), ("ortopedi", "Ortopedi"),
+                      ("uroloji", "Üroloji"), ("genel_cerrahi", "Genel cerrahi"), ("fiziksel_tip", "Fiziksel tıp")):
+        t_konu.append([name] + [fmt(d3s[x]["konu"][key]["ndcg"]["mean"], 4)
+                                for x in ("baseline", "control", "expert_oracle", "general")])
+    b.append(table("D3 Konu Bazında Test nDCG@10", [74, 40, 40, 40, 40], t_konu,
+                   aligns=["start", "center", "center", "center", "center"], bold_cells={(r, 4) for r in range(1, 7)},
+                   notes="Konu başına 500 soru, üç tohum ortalaması. “Uzman”, konunun kendi uzmanıdır."))
+    b.append(body(
         "Şekil 4, D2'de her uzmanın her konudaki sonucunu gösterir. Her uzman kendi konusunda en iyisidir ve baseline'a "
         "göre kazancı +0,106 (kadın-doğum), +0,111 (beyin-sinir) ve +0,132 (ruh sağlığı) düzeyindedir. Konu dışı "
         "uzmanlar da baseline'ı geçer (örneğin kadın-doğum sorularında beyin-sinir uzmanı 0,221, baseline 0,168); "
@@ -476,7 +488,7 @@ def build_body():
         t4.append([k, name, f"{fmt(x['fark'], 4, True)} [{fmt(x['ci_alt'], 4, True)}; {fmt(x['ci_ust'], 4, True)}]",
                    fmt(x["p_holm"], 4)])
     b.append(body(
-        "Tablo IV, D3'ün önceden kaydedilmiş hipotezlerini verir. H3'te yönlendirmeli uzman ile genel modelin eşit "
+        "Tablo V, D3'ün önceden kaydedilmiş hipotezlerini verir. H3'te yönlendirmeli uzman ile genel modelin eşit "
         "ağırlıklı karışımı genelden +0,0095 iyidir; üç tohumda da fark aynı yöndedir (+0,008 ile +0,012). Ancak bu fark "
         "0,01'lik pratik marjın altındadır: istatistiksel olarak ayrışan ama küçük bir kazançtır. D3 doğrulamasında aynı "
         "karşılaştırma ayrışmamıştı (+0,0035 [−0,0021; +0,0089])."))
@@ -524,7 +536,7 @@ def build_body():
                     "aralıklar tek başına anlamlılık kanıtı sayılmaz."))
     b.append(bullet("<i>Ayar önceden yazıldı.</i> Yöntem ve T ölçümden önce kaydedildi ve D3 testine bakılarak değiştirilmedi; "
                     "bu, seçim hatası riskini azaltır, ortadan kaldırmaz."))
-    b.append(body("Bu nedenle sonuç, ana bulguları değiştirmeyen tamamlayıcı bir gözlemdir (Tablo V)."))
+    b.append(body("Bu nedenle sonuç, ana bulguları değiştirmeyen tamamlayıcı bir gözlemdir (Tablo VI)."))
     def _row(name, key, tur, src=None):
         nd = ndcg(d3, key, "sistemler_tohum_ortalamasi")
         if key == "general":
@@ -547,7 +559,7 @@ def build_body():
     b.append(body(
         "Testler tamamlandıktan sonra, yalnızca D3'ün genel modeli için epoch sayısı ve öğrenme hızı tarandı. Tasarım "
         "eğitimden önce kaydedildi ve yalnızca doğrulama bölmesi kullanıldı; D3 testi bu taramada okunmadı. Beş aday "
-        "tohum 42'de denendi; referansı en az +0,005 geçen aday tohum 43 ve 44 ile yinelendi (Tablo VI). Eşiği yalnızca "
+        "tohum 42'de denendi; referansı en az +0,005 geçen aday tohum 43 ve 44 ile yinelendi (Tablo VII). Eşiği yalnızca "
         "4e-5 öğrenme hızlı aday geçti: üç tohum ortalamasında +0,0080, üçünde de pozitif. Epoch sayısını 5 veya 8'e "
         "çıkarmak eşiği geçen bir kazanç getirmedi; 1e-5'lik adaylar referansın altında kaldı."))
     b.append(table("D3 Genel Modeli: Epoch ve Öğrenme Hızı Taraması (Doğrulama)", [78, 32, 42, 54, 38], [
@@ -577,7 +589,7 @@ def build_body():
         "Kazanç yeni sorularda doğrulandı: aralığın alt sınırı 0'ın üstündedir ve üç tohumun üçünde de fark pozitiftir "
         "(+0,0054 ile +0,0190 arasında). Etki küçüktür (göreli yaklaşık %4) ve alt sınır 0,01'lik pratik marjın "
         "altındadır. Konu bazında (düzeltmesiz) ortopedide aralık 0'ı içerir. Sonuç yalnızca genel model içindir; "
-        "uzmanlar bu ayarla eğitilmediğinden Tablo III ve IV'teki karşılaştırmalar 2e-5 ayarına aittir."))
+        "uzmanlar bu ayarla eğitilmediğinden Tablo III–V'teki karşılaştırmalar 2e-5 ayarına aittir."))
 
     # ---- VI. TARTIŞMA
     b.append(h1("Tartışma"))

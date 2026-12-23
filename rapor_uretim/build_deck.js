@@ -543,6 +543,29 @@ pres.addSection({ title: "Bulgular" });
 }
 
 // =============================================================================
+// 11b  D3 konu bazında
+// =============================================================================
+{
+  const s = slide("ICERIK", "Bulgular", "Hiçbir konuda uzman genel modeli geçemedi",
+    "Ortalama bir konuyu gizliyor olabilir mi diye altı konuya ayrı ayrı baktık. Eğitim her konuda baseline'ın üstüne çıkardı. Kendi uzmanı dahiliye ve çocuk sağlığında genelle neredeyse eşit, diğer dört konuda 0,008 ile 0,020 geride. Konu bazındaki aralıklar düzeltmesiz: yalnız ürolojide aralık sıfırın altında, −0,020 [−0,036; −0,005].");
+  const topics = [["dahiliye", "Dahiliye"], ["cocuk_sagligi", "Çocuk sağlığı"], ["ortopedi", "Ortopedi"],
+    ["uroloji", "Üroloji"], ["genel_cerrahi", "Genel cerrahi"], ["fiziksel_tip", "Fiziksel tıp"]];
+  const series = [["baseline", "baseline"], ["control", "kontrol"], ["expert_oracle", "kendi uzmanı"], ["general", "genel"]]
+    .map(([k, name]) => ({ name, labels: topics.map((t) => t[1]), values: topics.map(([t]) => d3[K3][k].konu[t].ndcg.mean) }));
+  s.addChart(pres.charts.BAR, series, {
+    x: L, y: 1.6, w: CW, h: 4.25, barDir: "col", barGrouping: "clustered", chartColors: ["9AA2A8", "C9CDD1", "6E9FB2", "1F5F73"],
+    valAxisHidden: true, valAxisMinVal: 0, valAxisMaxVal: 0.39, valGridLine: { style: "none" }, catGridLine: { style: "none" },
+    showValue: true, dataLabelFormatCode: "0.000", dataLabelPosition: "outEnd", dataLabelFontSize: 10,
+    dataLabelColor: "1B2B34", dataLabelFontFace: "+mn-lt", catAxisLabelFontSize: 14, catAxisLabelColor: "1B2B34",
+    catAxisLabelFontFace: "+mn-lt", barGapWidthPct: 40, showLegend: true, legendPos: "t", legendFontSize: 14,
+    legendColor: "1B2B34", legendFontFace: "+mn-lt", showTitle: false, objectName: "Konu bazında nDCG@10 grafiği",
+  });
+  card(s, L, 6.0, CW, 0.8, "Konu bazında sonuç şeridi", C.accent1);
+  txt(s, "Eğitim her konuda kazandırdı; uzman − genel farkı 0,001 ile 0,020 arasında genelin lehine (betimsel).",
+    { x: L + 0.35, y: 6.0, w: CW - 0.7, h: 0.8, valign: "middle", fontSize: 18, bold: true, color: C.background1 });
+}
+
+// =============================================================================
 // 12  D3 hipotezler
 // =============================================================================
 {
